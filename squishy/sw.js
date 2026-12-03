@@ -5,7 +5,7 @@
 // Al subir cambios, subir VERSION (y VERSION_JUEGO en js/main.js, que se ve
 // en la pantalla de título para saber qué versión está corriendo).
 // =====================================================================
-const VERSION = 8;
+const VERSION = 9;
 const CACHE = 'roma-squishies-v' + VERSION;
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest',

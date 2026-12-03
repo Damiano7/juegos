@@ -70,8 +70,8 @@ PARA TOCAR COSAS (carpeta js/)
 - ui.js        : fondo de noche, botones, globos de diálogo, brillitos.
 - arte/fondos/ : fondos dibujados (jpg 1080 x 1920). El juego los detecta solo: si una imagen
                  no está, se usa el fondo dibujado por código. Nombres: titulo, mapa_pueblo, mapa_bosque,
-                 mapa_cementerio, mapa_castillo, busqueda_pueblo, nivel_bao, nivel_dumpling,
-                 nivel_manteca, estante.
+                 mapa_cementerio, mapa_castillo, busqueda_pueblo/bosque/cementerio, nivel_bao,
+                 nivel_dumpling, nivel_manteca, nivel_gatito/murcielago/gelatina/arana, estante.
 - arte/GUIA_FONDOS_GEMINI.md : cómo pedirle los fondos a Gemini (con arte/referencias/ de ejemplo).
 - guardado.js  : progreso guardado. Para empezar de cero: en la consola, Guardado.borrarTodo()
 

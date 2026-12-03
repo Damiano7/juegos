@@ -14,8 +14,9 @@ class EscenaEstante extends Phaser.Scene {
     Musica.tocar('titulo');
 
     // ----- El cuarto (imagen dibujada si está; si no, por código) -----
+    const hayImagen = ponerFondo(this, 'estante');   // primero la imagen, así lo demás queda encima
     const g = this.add.graphics();
-    if (!ponerFondo(this, 'estante')) {
+    if (!hayImagen) {
       g.fillStyle(0x8a5fb8, 1); g.fillRect(0, 0, W, H);
       g.fillStyle(0x9a6fc8, 1); for (let x = 0; x < W; x += 120) g.fillRect(x, 0, 60, H * 0.8);   // empapelado a rayas
       g.fillStyle(0x7a4a2b, 1); g.fillRect(0, H * 0.8, W, H * 0.2);                                 // piso de madera

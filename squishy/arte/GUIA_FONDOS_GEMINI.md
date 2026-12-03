@@ -10,7 +10,7 @@ Todo es tierno, nada da miedo.
 - Los personajes (Roma, los squishies, botones, textos) los dibuja el juego por código, **encima** del fondo.
 
 ## Qué hay que hacer
-10 imágenes de **fondo** (solo escenario, sin personajes), una por pantalla.
+10 imágenes de **fondo** (y 6 más para la Fase 2, al final) (solo escenario, sin personajes), una por pantalla.
 Guardar cada una en **`squishy/arte/fondos/<nombre>.jpg`** con el nombre exacto de la lista.
 El juego las detecta solo: si el archivo está, lo usa; si no, usa el fondo dibujado por código.
 
@@ -116,6 +116,46 @@ Despejado: el centro y el centro-abajo de la imagen (ahí van el squishy y una t
 ```
 El cuarto de una nena de noche: pared lila con papel tapiz de estrellitas, una ventana con la luna arriba a la derecha, lucecitas colgando, una alfombra redonda y una cama en una esquina; piso de madera abajo.
 Despejado: la pared del centro (desde arriba del todo hasta casi el piso) tiene que quedar lisa, porque ahí el juego pone tres estantes con los squishies. Sin estantes en la imagen.
+```
+
+## Fondos nuevos (Fase 2: Bosque y Cementerio)
+Mismas reglas y mismo Estilo base. Archivos: `busqueda_bosque.jpg`, `busqueda_cementerio.jpg`,
+`nivel_gatito.jpg`, `nivel_murcielago.jpg`, `nivel_gelatina.jpg`, `nivel_arana.jpg`.
+
+### busqueda_bosque
+```
+Un claro del bosque de noche visto de frente, a la altura de los ojos: en la mitad de arriba, pinos redondeados y el cielo con luna; en la mitad de abajo, pasto violeta oscuro.
+Despejado: toda la mitad de abajo tiene que quedar lisa y vacía, porque ahí el juego pone un árbol hueco, un hongo, un tronco, una piedra y un arbusto.
+```
+
+### busqueda_cementerio
+```
+Un cementerio tierno de noche visto de frente, a la altura de los ojos: en la mitad de arriba, una reja baja, árboles secos lejanos y el cielo con luna; en la mitad de abajo, pasto gris lila con niebla suave.
+Despejado: toda la mitad de abajo tiene que quedar lisa y vacía, porque ahí el juego pone una cripta, lápidas, un árbol seco y una calabaza.
+```
+
+### nivel_gatito
+```
+Un rincón del bosque de noche con un tronco caído, hongos que brillan y luciérnagas; al fondo, pinos redondeados.
+Despejado: el centro (ahí va el gatito) y la franja de abajo del centro (ahí van cuatro almohadones de colores).
+```
+
+### nivel_murcielago
+```
+El cielo del bosque de noche desde un claro: luna grande, nubes suaves, copas de pinos solo en los bordes de abajo y de los costados.
+Despejado: casi toda la imagen (el murciélago vuela por todos lados), sobre todo del medio para arriba.
+```
+
+### nivel_gelatina
+```
+El cementerio tierno de noche con niebla lila, faroles con velitas y florcitas; al fondo, una reja baja y árboles secos.
+Despejado: toda la parte del medio y de abajo (ahí el juego pone nueve tumbas con agujeros).
+```
+
+### nivel_arana
+```
+La esquina de una cripta antigua y tierna de noche, con columnas a los costados, velitas y florcitas; al fondo, la luna.
+Despejado: casi toda la imagen, sobre todo el centro (ahí el juego dibuja una telaraña grande con capullos).
 ```
 
 ## Después
