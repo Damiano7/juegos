@@ -243,15 +243,18 @@ function sacudirPantalla(escena, ms = 500, fuerza = 18) {
 }
 
 // ---------- Fondos dibujados (imágenes de Gemini) ----------
-// Para usar una imagen nueva: guardarla en arte/fondos/<nombre>.jpg y agregar el nombre acá.
-// Si un nombre no está en la lista, se usa el fondo dibujado por código.
-const FONDOS_LISTOS = [
-  // 'titulo', 'mapa_pueblo', 'mapa_bosque', 'mapa_cementerio', 'mapa_castillo',
-  // 'busqueda_pueblo', 'nivel_bao', 'nivel_dumpling', 'nivel_manteca', 'estante',
+// El juego intenta cargar estas imágenes de arte/fondos/<nombre>.jpg.
+// Las que estén, se usan; las que falten, se reemplazan por el fondo dibujado por código.
+// (No hace falta tocar nada al agregar una imagen: alcanza con ponerla en la carpeta.)
+const FONDOS = [
+  'titulo', 'mapa_pueblo', 'mapa_bosque', 'mapa_cementerio', 'mapa_castillo',
+  'busqueda_pueblo', 'nivel_bao', 'nivel_dumpling', 'nivel_manteca', 'estante',
 ];
 
 function cargarFondos(escena) {
-  for (const n of FONDOS_LISTOS) escena.load.image('fondo_' + n, 'arte/fondos/' + n + '.jpg?v=' + VERSION_JUEGO);
+  for (const n of FONDOS) escena.load.image('fondo_' + n, 'arte/fondos/' + n + '.jpg?v=' + VERSION_JUEGO);
+  // si falta alguna, no pasa nada: se usa el fondo dibujado
+  escena.load.on('loaderror', (archivo) => { if (archivo.key && archivo.key.startsWith('fondo_')) console.info('Fondo no disponible (se usa el dibujado):', archivo.key); });
 }
 
 // Pone la imagen cubriendo toda la pantalla (se recorta arriba si el celular es más largo).

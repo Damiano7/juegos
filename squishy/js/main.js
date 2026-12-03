@@ -3,11 +3,33 @@
 // y se estira a lo alto si el celular es más largo (modo EXPAND).
 // =====================================================================
 // Número de versión que se ve abajo en la pantalla de título (igual que VERSION en sw.js)
-const VERSION_JUEGO = 6;
+const VERSION_JUEGO = 7;
 
 Guardado.cargar();
 
+// Ajusta el contenedor del juego al pedazo de pantalla que REALMENTE se ve.
+// (En algunos Android, al abrir o recargar en modo app, el navegador cuenta de más
+// y el juego quedaba cortado abajo.)
+function altoVisible() {
+  const vv = window.visualViewport;
+  return Math.round(Math.min(vv ? vv.height : innerHeight, innerHeight, document.documentElement.clientHeight || innerHeight));
+}
+function ajustarContenedor() {
+  const c = document.getElementById('juego');
+  const w = Math.round(vv() ? window.visualViewport.width : innerWidth), h = altoVisible();
+  if (c.style.height !== h + 'px' || c.style.width !== w + 'px') {
+    c.style.width = w + 'px'; c.style.height = h + 'px';
+    if (window.game && window.game.scale) window.game.scale.refresh();
+  }
+}
+function vv() { return !!window.visualViewport; }
+window.addEventListener('resize', ajustarContenedor);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', ajustarContenedor);
+// por las dudas, se revisa cada medio segundo (es muy barato)
+setInterval(ajustarContenedor, 500);
+
 function arrancar() {
+  ajustarContenedor();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'juego',

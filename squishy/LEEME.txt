@@ -57,10 +57,11 @@ PARA TOCAR COSAS (carpeta js/)
 - escenas/mapa.js, busqueda.js, estante.js : el mapa, la linterna y el cuarto.
 - sonido.js    : los sonidos (se fabrican solos, no hay archivos de audio).
 - ui.js        : fondo de noche, botones, globos de diálogo, brillitos.
-                 FONDOS_LISTOS: las imágenes de fondo que ya están en arte/fondos/.
-- arte/fondos/ : fondos dibujados (jpg 1080 x 1920). Si una imagen no está, se usa el fondo
-                 dibujado por código. Nombres: titulo, mapa_pueblo, mapa_bosque, mapa_cementerio,
-                 mapa_castillo, busqueda_pueblo, nivel_bao, nivel_dumpling, nivel_manteca, estante.
+- arte/fondos/ : fondos dibujados (jpg 1080 x 1920). El juego los detecta solo: si una imagen
+                 no está, se usa el fondo dibujado por código. Nombres: titulo, mapa_pueblo, mapa_bosque,
+                 mapa_cementerio, mapa_castillo, busqueda_pueblo, nivel_bao, nivel_dumpling,
+                 nivel_manteca, estante.
+- arte/GUIA_FONDOS_GEMINI.md : cómo pedirle los fondos a Gemini (con arte/referencias/ de ejemplo).
 - guardado.js  : progreso guardado. Para empezar de cero: en la consola, Guardado.borrarTodo()
 
 LICENCIAS
