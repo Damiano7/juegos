@@ -15,7 +15,7 @@ class EscenaJefe extends EscenaNivel {
   constructor() { super('jefe'); }
 
   create() {
-    this.montar({ nivelId: 'calabazon', numero: 9, corazones: 3, titulo: '¡Pelea final!\nCalabazón' });
+    this.montar({ nivelId: 'calabazon', numero: 9, corazones: 3, titulo: '¡Pelea final!\nCalabazón', oscurecer: 0.45 });
     const W = this.W, H = this.H;
     this.fase = 0;
     this.baseY = H * 0.43;
@@ -34,7 +34,7 @@ class EscenaJefe extends EscenaNivel {
     this.events.once('shutdown', () => this.events.off('update', alActualizar));
 
     // Presentación
-    this.time.delayedCall(300, () => { this.reirse(); this.globo.decir('¡JAJAJA! ¿Rescataste a todos\nmis squishies? ¡Ahora vas\na ver, Roma!', 3000); });
+    this.time.delayedCall(300, () => { this.reirse(); this.globo.decir('¡JAJAJA! ¿Rescataste\na todos mis squishies?\n¡Ahora vas a ver, Roma!', 3000); });
     this.time.delayedCall(3400, () => this.empezarFase1());
   }
 

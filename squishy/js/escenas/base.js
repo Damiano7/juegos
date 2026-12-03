@@ -6,7 +6,7 @@
 class EscenaNivel extends Phaser.Scene {
 
   // opciones: { nivelId, numero, corazones, luna }
-  montar({ nivelId, numero, corazones = 5, luna = [0.16, 0.33], titulo = null }) {
+  montar({ nivelId, numero, corazones = 5, luna = [0.16, 0.33], titulo = null, oscurecer = 0 }) {
     const W = this.scale.width, H = this.scale.height;
     this.W = W; this.H = H;
     this.nivel = nivelPorId(nivelId);
@@ -15,6 +15,7 @@ class EscenaNivel extends Phaser.Scene {
     this.ganado = false;
     this.ocupado = false;
     fondoNoche(this, { luna, imagen: 'nivel_' + nivelId });
+    if (oscurecer) this.add.rectangle(0, 0, W, H, 0x1a0b3a, oscurecer).setOrigin(0);   // para que el personaje resalte sobre el fondo
     Musica.tocar(this.nivel.zona);
 
     iconoCasa(this, 90, 90, () => irAEscena(this, 'mapa'));
