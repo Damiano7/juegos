@@ -1,9 +1,11 @@
 // =====================================================================
-// SERVICE WORKER: guarda una copia del juego en el celular para que
-// ande sin internet. CADA VEZ QUE SE SUBAN CAMBIOS, subir VERSION en 1
-// (así el celular baja la versión nueva).
+// SERVICE WORKER: permite jugar sin internet.
+// Con internet: SIEMPRE trae la versión más nueva del servidor (y la guarda).
+// Sin internet: usa la última copia guardada en el celular.
+// Al subir cambios, subir VERSION (y VERSION_JUEGO en js/main.js, que se ve
+// en la pantalla de título para saber qué versión está corriendo).
 // =====================================================================
-const VERSION = 2;
+const VERSION = 3;
 const CACHE = 'roma-squishies-v' + VERSION;
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest',
@@ -13,8 +15,11 @@ const ARCHIVOS = [
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-maskable-512.png',
 ];
 
+// Instalar: baja todo de nuevo (sin usar copias viejas del navegador)
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -23,10 +28,25 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
-// Primero la copia guardada (rápido y sin internet); si no está, la red.
+// Sin el "?v=..." para que cada archivo tenga una sola copia guardada
+function sinVersion(url) { const u = new URL(url); u.search = ''; return u.href; }
+
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((guardado) => guardado || fetch(e.request))
-  );
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      // Primero el servidor (máximo 4 segundos), preguntando siempre si hay algo nuevo
+      const ctrl = new AbortController();
+      const corte = setTimeout(() => ctrl.abort(), 4000);
+      const resp = await fetch(e.request.url, { cache: 'no-cache', signal: ctrl.signal });
+      clearTimeout(corte);
+      if (resp.ok) cache.put(sinVersion(e.request.url), resp.clone());
+      return resp;
+    } catch (err) {
+      // Sin internet: la copia guardada
+      const guardado = await cache.match(sinVersion(e.request.url)) || await caches.match(e.request, { ignoreSearch: true });
+      return guardado || Response.error();
+    }
+  })());
 });

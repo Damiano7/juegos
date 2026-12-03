@@ -2,6 +2,9 @@
 // ARRANQUE: crea el juego en vertical. El tamaño base es 1080 x 1920
 // y se estira a lo alto si el celular es más largo (modo EXPAND).
 // =====================================================================
+// Número de versión que se ve abajo en la pantalla de título (igual que VERSION en sw.js)
+const VERSION_JUEGO = 3;
+
 Guardado.cargar();
 
 function arrancar() {

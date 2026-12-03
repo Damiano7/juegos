@@ -24,10 +24,13 @@ CÓMO SE JUEGA
 - El progreso se guarda solo en el celular.
 
 CUANDO SE CAMBIA ALGO Y SE VUELVE A SUBIR
-- Abrir sw.js y subir el número de VERSION (1 → 2 → 3...).
-  Si no, el celular sigue mostrando la copia vieja que guardó.
-  Con la versión nueva, el juego se recarga solo una vez al abrirlo.
-- También conviene subir el ?v=1 de los scripts en index.html.
+- Con internet, el juego SIEMPRE trae la versión más nueva del servidor.
+  Sin internet, usa la última copia que guardó.
+- Abajo a la izquierda de la pantalla de título se ve la versión (v3, v4...),
+  para saber qué versión está corriendo en el celular.
+- Al subir cambios: subir VERSION en sw.js y VERSION_JUEGO en js/main.js (el mismo número),
+  y el ?v= de los scripts en index.html.
+- .htaccess le pide a Hostinger que no guarde copias viejas de html/js.
 
 PARA TOCAR COSAS (carpeta js/)
 - roma.js      : el dibujo de Roma. Colores en COLORES_ROMA (pelo, remera, zapatillas...).

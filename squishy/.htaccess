@@ -1,0 +1,6 @@
+# Que el navegador y Hostinger siempre pregunten si hay una versión nueva del juego
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -67,6 +67,7 @@ class EscenaTitulo extends Phaser.Scene {
     this.botonJugar = boton(this, W / 2, H * 0.935, '¡JUGAR!', () => this.jugar(), { ancho: 560, alto: 160, tam: 84 });
     this.tweens.add({ targets: this.botonJugar, scale: 1.06, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     iconoSonido(this, W - 90, 90);
+    this.add.text(24, H - 20, 'v' + VERSION_JUEGO, estiloTexto(34, '#c9a7ff')).setOrigin(0, 1).setAlpha(0.8);
 
     entrarConFundido(this);
   }

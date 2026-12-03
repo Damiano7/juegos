@@ -21,14 +21,14 @@
 <body>
   <div id="juego"></div>
   <script src="lib/phaser.min.js"></script>
-  <script src="js/sonido.js?v=2"></script>
-  <script src="js/guardado.js?v=2"></script>
-  <script src="js/ui.js?v=2"></script>
-  <script src="js/squishy.js?v=2"></script>
-  <script src="js/roma.js?v=2"></script>
-  <script src="js/escenas/inicio.js?v=2"></script>
-  <script src="js/escenas/bao.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/sonido.js?v=3"></script>
+  <script src="js/guardado.js?v=3"></script>
+  <script src="js/ui.js?v=3"></script>
+  <script src="js/squishy.js?v=3"></script>
+  <script src="js/roma.js?v=3"></script>
+  <script src="js/escenas/inicio.js?v=3"></script>
+  <script src="js/escenas/bao.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
   <script>
     // Para que se pueda instalar y jugar sin internet (sólo funciona en https)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -38,7 +38,7 @@
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (habiaVersion && !recargado) { recargado = true; location.reload(); }
       });
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
     }
   </script>
 </body>
