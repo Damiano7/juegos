@@ -175,6 +175,7 @@ class Squishy {
 
   // Física en pasos chiquitos y fijos: así no se descontrola aunque el celular vaya lento
   paso(dt, dtReal) {
+    if (this.destruido) return;  // por si lo borraron en medio de este mismo cuadro
     this.t += dt;
     // El apriete crece mientras se mantiene el dedo (con el reloj real), y baja rápido al soltar
     if (this.mientrasApreto) this.apriete = Math.min(1, this.aprieteInicial + (performance.now() - this.tInicio) / 550);

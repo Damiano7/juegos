@@ -12,16 +12,19 @@ class EscenaMapa extends Phaser.Scene {
   create() {
     const W = this.scale.width, H = this.scale.height;
     this.W = W; this.H = H;
-    const ALTO = Math.round(H * 3.3);
-    this.ALTO = ALTO;
+    // El mapa son 4 zonas de igual alto, de abajo hacia arriba: Pueblo, Bosque, Cementerio, Castillo
+    const Z = Math.round(W * 1920 / 1080);
+    const ALTO = 4 * Z;
+    this.Z = Z; this.ALTO = ALTO;
     this.cameras.main.setBounds(0, 0, W, ALTO);
 
     this.dibujarFondo(W, ALTO);
 
     // ----- Paradas del camino (de abajo hacia arriba, en zigzag) -----
     const xs = [0.3, 0.7, 0.32, 0.7, 0.3, 0.7, 0.32, 0.68, 0.5];
+    const ys = [0.3, 0.58, 0.86, 1.3, 1.7, 2.3, 2.7, 3.25, 3.62];   // en "zonas" desde abajo
     this.paradas = NIVELES.map((n, i) => ({
-      nivel: n, i, x: W * xs[i], y: ALTO - H * 0.42 - i * H * 0.33,
+      nivel: n, i, x: W * xs[i], y: ALTO - ys[i] * Z,
     }));
     this.dibujarCamino();
     this.disponible = indiceDisponible();
@@ -51,8 +54,24 @@ class EscenaMapa extends Phaser.Scene {
   }
 
   // ---------- Dibujo ----------
+  carteles() {
+    const W = this.W, Z = this.Z, A = this.ALTO;
+    this.cartel(W * 0.74, A - Z * 0.38, 'Pueblo Blandito');
+    this.cartel(W * 0.74, A - Z * 1.08, 'Bosque Oscuro');
+    this.cartel(W * 0.74, A - Z * 2.0, 'Cementerio');
+    this.cartel(W * 0.28, A - Z * 2.98, 'Castillo de Calabazón');
+  }
+
   dibujarFondo(W, ALTO) {
-    const H = this.H;
+    const H = this.Z;  // en el fondo dibujado, las medidas van por zona
+    // Si están las 4 imágenes de zonas, se apilan de abajo hacia arriba (cada una 1080 x 1920)
+    const zonas = ['mapa_pueblo', 'mapa_bosque', 'mapa_cementerio', 'mapa_castillo'];
+    if (zonas.every((z) => this.textures.exists('fondo_' + z))) {
+      const altoZona = W * 1920 / 1080;
+      zonas.forEach((z, i) => ponerFondo(this, z, { y: ALTO - altoZona * (i + 1), alto: altoZona }));
+      this.carteles();
+      return;
+    }
     this.add.image(0, 0, 'cielo').setOrigin(0).setDisplaySize(W, ALTO);
     const rnd = new Phaser.Math.RandomDataGenerator(['mapa']);
     for (let i = 0; i < 90; i++) {
@@ -62,30 +81,30 @@ class EscenaMapa extends Phaser.Scene {
     const g = this.add.graphics();
     // Pueblo (abajo): casitas con ventanas prendidas
     const yP = ALTO - H * 0.05;
-    g.fillStyle(0x2b1152, 1); g.fillRect(0, ALTO - H * 0.95, W, H * 0.95);
+    g.fillStyle(0x2b1152, 1); g.fillRect(0, ALTO - H, W, H);
     g.fillStyle(0x3a1a6b, 1);
     for (let k = 0; k < 6; k++) {
-      const x = (k % 2 ? 0.86 : 0.1) * W + (k > 3 ? 0 : 0), y = ALTO - H * (0.15 + k * 0.13);
+      const y = ALTO - H * (0.12 + k * 0.22);
       if (k > 3) continue;
       this.casita(g, k % 2 ? W * 0.88 : W * 0.1, y, 1);
     }
     // Bosque: arbolitos
     const yB = ALTO - H * 1.05;
     for (let k = 0; k < 9; k++) {
-      const x = (k % 2 ? 0.08 : 0.92) * W + rnd.between(-30, 30), y = yB - k * H * 0.08;
+      const x = (k % 2 ? 0.08 : 0.92) * W + rnd.between(-30, 30), y = yB - k * H * 0.095;
       g.fillStyle(0x1e4a3a, 1); g.fillTriangle(x - 70, y, x + 70, y, x, y - 190);
       g.fillStyle(0x163a2d, 1); g.fillTriangle(x - 55, y - 80, x + 55, y - 80, x, y - 230);
       g.fillStyle(0x3b2414, 1); g.fillRect(x - 12, y, 24, 40);
     }
     // Cementerio: tumbas
-    const yC = ALTO - H * 1.75;
+    const yC = ALTO - H * 2.05;
     for (let k = 0; k < 8; k++) {
-      const x = (k % 2 ? 0.1 : 0.9) * W + rnd.between(-25, 25), y = yC - k * H * 0.07;
+      const x = (k % 2 ? 0.1 : 0.9) * W + rnd.between(-25, 25), y = yC - k * H * 0.1;
       g.fillStyle(0x6b6488, 1); g.fillRoundedRect(x - 40, y - 90, 80, 100, { tl: 40, tr: 40, bl: 4, br: 4 });
       g.fillStyle(0x4a4466, 1); g.fillRect(x - 6, y - 70, 12, 46); g.fillRect(x - 20, y - 58, 40, 12);
     }
     // Castillo de Calabazón (arriba)
-    const cx = W / 2, cy = H * 0.5;
+    const cx = W / 2, cy = ALTO - H * 3.62 - 150;
     g.fillStyle(0x1a0b3a, 1);
     g.fillRect(cx - 260, cy - 120, 520, 260);
     for (const dx of [-260, 180]) { g.fillRect(cx + dx, cy - 300, 80, 440); g.fillTriangle(cx + dx - 20, cy - 300, cx + dx + 100, cy - 300, cx + dx + 40, cy - 420); }
@@ -93,11 +112,7 @@ class EscenaMapa extends Phaser.Scene {
     g.fillStyle(0xffb03a, 0.9);
     for (const [dx, dy] of [[-200, -40], [140, -40], [-20, -260], [-230, -230], [210, -230]]) g.fillRect(cx + dx, cy + dy, 36, 50);
     g.fillStyle(0x8b3fd0, 1); g.fillTriangle(cx, cy - 520, cx + 70, cy - 500, cx, cy - 480);
-    // Carteles de cada zona
-    this.cartel(W * 0.66, ALTO - H * 0.24, 'Pueblo Blandito');
-    this.cartel(W * 0.5, yB + H * 0.02, 'Bosque Oscuro');
-    this.cartel(W * 0.5, yC + H * 0.05, 'Cementerio');
-    this.cartel(W * 0.5, cy + 230, 'Castillo de Calabazón');
+    this.carteles();
   }
 
   casita(g, x, y, s) {

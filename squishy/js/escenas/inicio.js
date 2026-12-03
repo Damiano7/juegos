@@ -8,6 +8,7 @@ class EscenaCarga extends Phaser.Scene {
     const t = this.add.text(W / 2, H / 2, 'Cargando...', estiloTexto(64)).setOrigin(0.5);
     this.load.on('progress', (p) => t.setText('Cargando... ' + Math.round(p * 100) + '%'));
     cargarRoma(this, 1.3);
+    cargarFondos(this);
   }
   create() {
     crearTexturasBase(this);
@@ -23,7 +24,7 @@ class EscenaTitulo extends Phaser.Scene {
 
   create() {
     const W = this.scale.width, H = this.scale.height;
-    fondoNoche(this);
+    fondoNoche(this, { imagen: 'titulo' });
 
     // ----- Título -----
     const roma = this.add.text(W / 2, H * 0.14, 'ROMA', estiloTexto(210, COLORES.amarillo, '#5a1f00')).setOrigin(0.5);
@@ -82,7 +83,12 @@ class EscenaTitulo extends Phaser.Scene {
     try {
       const doc = document.documentElement;
       if (!document.fullscreenElement && doc.requestFullscreen && !window.matchMedia('(display-mode: fullscreen)').matches) {
-        doc.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('portrait').catch(() => {})).catch(() => {});
+        // esperar a que termine de agrandarse la pantalla antes de armar el mapa
+        const fin = doc.requestFullscreen({ navigationUI: 'hide' })
+          .then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {}); })
+          .then(() => new Promise((r) => setTimeout(r, 350)));
+        Promise.race([fin.catch(() => {}), new Promise((r) => setTimeout(r, 900))]).then(() => irAEscena(this, 'mapa'));
+        return;
       }
     } catch (e) { /* nada */ }
     irAEscena(this, 'mapa');

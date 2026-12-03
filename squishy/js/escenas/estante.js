@@ -12,17 +12,19 @@ class EscenaEstante extends Phaser.Scene {
     this.W = W; this.H = H;
     this.vivo = null;
 
-    // ----- El cuarto -----
+    // ----- El cuarto (imagen dibujada si está; si no, por código) -----
     const g = this.add.graphics();
-    g.fillStyle(0x8a5fb8, 1); g.fillRect(0, 0, W, H);
-    g.fillStyle(0x9a6fc8, 1); for (let x = 0; x < W; x += 120) g.fillRect(x, 0, 60, H * 0.8);   // empapelado a rayas
-    g.fillStyle(0x7a4a2b, 1); g.fillRect(0, H * 0.8, W, H * 0.2);                                 // piso de madera
-    g.fillStyle(0x6a3f24, 1); for (let x = 0; x < W; x += 180) g.fillRect(x, H * 0.8, 6, H * 0.2);
-    // ventana con la luna
-    g.fillStyle(0xffffff, 1); g.fillRoundedRect(W * 0.62, H * 0.04, 300, 240, 20);
-    g.fillStyle(0x1a0b3a, 1); g.fillRect(W * 0.62 + 16, H * 0.04 + 16, 268, 208);
-    g.fillStyle(0xfff4c9, 1); g.fillCircle(W * 0.62 + 200, H * 0.04 + 80, 40);
-    g.fillStyle(0xffffff, 1); g.fillRect(W * 0.62 + 144, H * 0.04 + 16, 12, 208); g.fillRect(W * 0.62 + 16, H * 0.04 + 114, 268, 12);
+    if (!ponerFondo(this, 'estante')) {
+      g.fillStyle(0x8a5fb8, 1); g.fillRect(0, 0, W, H);
+      g.fillStyle(0x9a6fc8, 1); for (let x = 0; x < W; x += 120) g.fillRect(x, 0, 60, H * 0.8);   // empapelado a rayas
+      g.fillStyle(0x7a4a2b, 1); g.fillRect(0, H * 0.8, W, H * 0.2);                                 // piso de madera
+      g.fillStyle(0x6a3f24, 1); for (let x = 0; x < W; x += 180) g.fillRect(x, H * 0.8, 6, H * 0.2);
+      // ventana con la luna
+      g.fillStyle(0xffffff, 1); g.fillRoundedRect(W * 0.62, H * 0.04, 300, 240, 20);
+      g.fillStyle(0x1a0b3a, 1); g.fillRect(W * 0.62 + 16, H * 0.04 + 16, 268, 208);
+      g.fillStyle(0xfff4c9, 1); g.fillCircle(W * 0.62 + 200, H * 0.04 + 80, 40);
+      g.fillStyle(0xffffff, 1); g.fillRect(W * 0.62 + 144, H * 0.04 + 16, 12, 208); g.fillRect(W * 0.62 + 16, H * 0.04 + 114, 268, 12);
+    }
 
     this.add.text(W * 0.32, H * 0.085, 'El estante\nde Roma', estiloTexto(76, COLORES.amarillo, '#5a1f00', { lineSpacing: -10 })).setOrigin(0.5);
 
@@ -53,9 +55,13 @@ class EscenaEstante extends Phaser.Scene {
     iconoSonido(this, 90, 240);
 
     this.input.on('pointerdown', (p) => this.tocar(p));
+
+    // De vez en cuando alguno salta solito o mira a los demás
+    this.time.addEvent({ delay: 1800, loop: true, callback: () => this.saltitoAlAzar() });
     entrarConFundido(this);
   }
 
+  // ---------- Toques ----------
   tocar(p) {
     Sonido.despertar();
     const l = this.lugares.find((q) => Math.abs(p.x - q.x) < 160 && p.y < q.y + 30 && p.y > q.y - 260);
@@ -69,29 +75,108 @@ class EscenaEstante extends Phaser.Scene {
     // Si ya está vivo, él mismo se encarga del apretón
     if (this.vivo && this.vivo.l === l) {
       if (this._volver) this._volver.remove();
-      if (!this.vivo.s.mientrasApreto) this.vivo.s.empezar(p);
+      if (!this.vivo.s.mientrasApreto && !this.vivo.animando) this.vivo.s.empezar(p);
       return;
     }
     // Se vuelve "vivo" para apretarlo
     this.terminarVivo(true);
     const s = new Squishy(this, l.x, l.y, l.n.buena, l.escala);
     s.alApretar = () => { Sonido.apretar(); Vibrar.apretar(); };
-    s.alSoltar = () => {
-      Sonido.soltar(); Vibrar.soltar();
-      brillitos(this, l.x, l.y - 120, 6, [0xff7eb6, 0xffffff]);
-      if (this._volver) this._volver.remove();
-      this._volver = this.time.delayedCall(1600, () => this.terminarVivo());
+    s.alSoltar = (fuerza) => {
+      Vibrar.soltar();
+      if (fuerza < 0.35) this.reaccionar(l);   // toquecito: hace algo
+      else { Sonido.soltar(); this.decirle(l, Phaser.Utils.Array.GetRandom(['¡Qué rico apretón!', '¡Ahhh, me encanta!', '¡Más, más!'])); brillitos(this, l.x, l.y - 120, 8, [0xff7eb6, 0xffffff]); }
+      this.programarVuelta();
     };
     l.img.setVisible(false);
-    this.vivo = { s, l };
+    this.vivo = { s, l, animando: false };
     s.empezar(p);
+  }
+
+  programarVuelta() {
+    if (this._volver) this._volver.remove();
+    this._volver = this.time.delayedCall(2600, () => this.terminarVivo());
   }
 
   terminarVivo(forzar = false) {
     if (!this.vivo) return;
-    if (this.vivo.s.mientrasApreto && !forzar) return;
+    if ((this.vivo.s.mientrasApreto || this.vivo.animando) && !forzar) { this.programarVuelta(); return; }
+    this.tweens.killTweensOf(this.vivo.s.img);
     this.vivo.l.img.setVisible(true);
     this.vivo.s.destruir();
     this.vivo = null;
   }
+
+  // ---------- Reacciones (cada squishy tiene su personalidad) ----------
+  reaccionar(l) {
+    const v = this.vivo;
+    if (!v || v.l !== l || v.animando) return;
+    l.mimos = (l.mimos || 0) + 1;
+    if (l.mimos % 5 === 0) { this.fiesta(l); return; }
+    const per = PERSONALIDADES[l.n.id] || PERSONALIDADES.otro;
+    const img = v.s.img, e = l.escala;
+    v.animando = true;
+    const fin = () => { img.setScale(e).setAngle(0).setY(l.y); v.animando = false; };
+    Sonido.tono({ tipo: 'triangle', de: per.tono, a: per.tono * 1.5, dur: 0.15, vol: 0.18 });
+    this.decirle(l, Phaser.Utils.Array.GetRandom(per.frases));
+    if (per.anim === 'rebotes') {
+      v.s.sacudir(0.7);
+      this.tweens.add({ targets: img, y: l.y - 90, duration: 170, yoyo: true, repeat: 2, ease: 'Quad.Out', onRepeat: () => Sonido.plop(), onComplete: fin });
+    } else if (per.anim === 'estirar') {
+      this.tweens.add({ targets: img, scaleY: e * 1.35, scaleX: e * 0.82, duration: 380, yoyo: true, hold: 350, ease: 'Sine.InOut', onComplete: () => { v.s.sacudir(0.8); fin(); } });
+    } else if (per.anim === 'derretir') {
+      this.tweens.add({ targets: img, scaleY: e * 0.55, scaleX: e * 1.4, duration: 450, yoyo: true, hold: 500, ease: 'Sine.InOut', onComplete: () => { v.s.sacudir(1); fin(); } });
+    } else {
+      this.tweens.add({ targets: img, angle: 360, duration: 600, ease: 'Back.Out', onComplete: fin });
+    }
+    brillitos(this, l.x, l.y - 120, 6, [0xffffff, 0xffe14d]);
+  }
+
+  // Cada 5 toques: ¡fiesta! Gira, salta alto y todos los demás saltan también
+  fiesta(l) {
+    const v = this.vivo, img = v.s.img;
+    v.animando = true;
+    Sonido.festejo(); Vibrar.transformar();
+    this.decirle(l, '¡FIESTA SQUISHY!');
+    this.tweens.add({ targets: img, y: l.y - 220, angle: 360, duration: 500, yoyo: true, ease: 'Quad.Out', onComplete: () => { img.setAngle(0).setY(l.y); v.s.sacudir(1.2); v.animando = false; } });
+    brillitos(this, l.x, l.y - 150, 40);
+    this.lugares.forEach((o, i) => {
+      if (o === l || !o.rescatado) return;
+      this.tweens.add({ targets: o.img, y: o.y - 70, duration: 200, yoyo: true, repeat: 2, delay: 150 + i * 60, ease: 'Quad.Out' });
+    });
+    this.roma.festejar(2);
+  }
+
+  saltitoAlAzar() {
+    const quietos = this.lugares.filter((o) => o.rescatado && o.img.visible && !this.tweens.isTweening(o.img));
+    if (!quietos.length) return;
+    const o = Phaser.Utils.Array.GetRandom(quietos);
+    const e = o.escala;
+    this.tweens.add({ targets: o.img, scaleY: e * 0.85, scaleX: e * 1.1, duration: 110, yoyo: true, onComplete: () => {
+      this.tweens.add({ targets: o.img, y: o.y - 40, duration: 180, yoyo: true, ease: 'Quad.Out' });
+    } });
+  }
+
+  // Globito chiquito arriba del squishy
+  decirle(l, texto) {
+    if (this.globito) this.globito.destroy();
+    const t = this.add.text(0, 0, texto, estiloTexto(40, COLORES.tinta, '#ffffff', { strokeThickness: 0, shadow: {} })).setOrigin(0.5);
+    const w = t.width + 50, h = t.height + 34;
+    const g = this.add.graphics();
+    g.fillStyle(0xffffff, 1); g.fillRoundedRect(-w / 2, -h / 2, w, h, 28);
+    g.fillTriangle(-16, h / 2 - 2, 16, h / 2 - 2, 0, h / 2 + 26);
+    const x = Phaser.Math.Clamp(l.x, w / 2 + 20, this.W - w / 2 - 20);
+    const c = this.add.container(x, l.y - 250, [g, t]).setDepth(60).setScale(0.3);
+    this.globito = c;
+    this.tweens.add({ targets: c, scale: 1, duration: 260, ease: 'Back.Out' });
+    this.time.delayedCall(1500, () => { if (this.globito === c) this.tweens.add({ targets: c, alpha: 0, duration: 250, onComplete: () => c.destroy() }); });
+  }
 }
+
+// Cómo reacciona cada squishy cuando lo tocás (frases, animación y tono de voz)
+const PERSONALIDADES = {
+  bao: { anim: 'estirar', tono: 520, frases: ['Zzz... ¿eh? ¡Hola!', '¡Me despertaste!', 'Soy suavecito', '*bostezo*'] },
+  dumpling: { anim: 'rebotes', tono: 660, frases: ['¡Boing boing!', '¡Ya no soy momia!', '¡Cosquillas!', '¡Jiji!'] },
+  manteca: { anim: 'derretir', tono: 440, frases: ['¡No me derritas!', '¿Hay tostadas?', '¡Soy re untable!', '¡Ay, qué calor!'] },
+  otro: { anim: 'girar', tono: 600, frases: ['¡Hola, Roma!', '¡Gracias!'] },
+};

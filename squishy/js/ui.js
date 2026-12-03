@@ -53,8 +53,9 @@ function crearTexturasBase(escena) {
 }
 
 // ---------- Fondo de noche de Halloween ----------
-function fondoNoche(escena, { colinas = true, luna = [0.8, 0.4] } = {}) {
+function fondoNoche(escena, { colinas = true, luna = [0.8, 0.4], imagen = null } = {}) {
   const W = escena.scale.width, H = escena.scale.height;
+  if (imagen && ponerFondo(escena, imagen)) return;   // hay imagen dibujada: se usa esa
   escena.add.image(0, 0, 'cielo').setOrigin(0).setDisplaySize(W, H);
   // estrellas que titilan
   const rnd = new Phaser.Math.RandomDataGenerator(['roma']);
@@ -209,6 +210,7 @@ function brillitos(escena, x, y, cantidad = 30, colores = [0xffe14d, 0xff7eb6, 0
 // ---------- Fundidos entre pantallas (rectángulo propio, no el de la cámara) ----------
 function entrarConFundido(escena, ms = 380) {
   escena._saliendo = false;
+  escena.ultimoTam = { w: escena.scale.width, h: escena.scale.height };  // para rearmarla si cambia la pantalla
   const r = escena.add.rectangle(0, 0, escena.scale.width, escena.scale.height, 0x1a0b3a).setOrigin(0).setDepth(1000);
   escena.tweens.add({ targets: r, alpha: 0, duration: ms, onComplete: () => r.destroy() });
 }
@@ -238,4 +240,26 @@ function sacudirPantalla(escena, ms = 500, fuerza = 18) {
       if (k <= 0) { cam.setScroll(0, 0); ev.remove(); }
     },
   });
+}
+
+// ---------- Fondos dibujados (imágenes de Gemini) ----------
+// Para usar una imagen nueva: guardarla en arte/fondos/<nombre>.jpg y agregar el nombre acá.
+// Si un nombre no está en la lista, se usa el fondo dibujado por código.
+const FONDOS_LISTOS = [
+  // 'titulo', 'mapa_pueblo', 'mapa_bosque', 'mapa_cementerio', 'mapa_castillo',
+  // 'busqueda_pueblo', 'nivel_bao', 'nivel_dumpling', 'nivel_manteca', 'estante',
+];
+
+function cargarFondos(escena) {
+  for (const n of FONDOS_LISTOS) escena.load.image('fondo_' + n, 'arte/fondos/' + n + '.jpg?v=' + VERSION_JUEGO);
+}
+
+// Pone la imagen cubriendo toda la pantalla (se recorta arriba si el celular es más largo).
+// Devuelve false si esa imagen no está, para usar el fondo dibujado.
+function ponerFondo(escena, nombre, { x = 0, y = 0, ancho = escena.scale.width, alto = escena.scale.height, abajo = true } = {}) {
+  const clave = 'fondo_' + nombre;
+  if (!escena.textures.exists(clave)) return false;
+  const img = escena.add.image(x + ancho / 2, abajo ? y + alto : y, clave).setOrigin(0.5, abajo ? 1 : 0);
+  img.setScale(Math.max(ancho / img.width, alto / img.height));
+  return img;
 }

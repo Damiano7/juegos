@@ -19,7 +19,8 @@ CÓMO SE JUEGA
   Los que ya rescataste se pueden volver a jugar (van directo al juego, sin linterna).
 - Búsqueda con linterna: mover el dedo alumbra. Seguir las huellas de baba violeta y
   tocar el lugar donde está escondido (a veces se ven sus ojitos rojos).
-- Mi estante: los rescatados aparecen en el cuarto de Roma y se pueden apretar.
+- Mi estante: los rescatados aparecen en el cuarto de Roma. Un toquecito: hacen algo y dicen
+  una frase (cada uno tiene su personalidad). Mantener: se aprietan. Cada 5 toques: ¡fiesta!
 - Nivel 1, Bao Fantasma ("Apretón justo"): mantener apretado al fantasma hace subir la
   barra de fuerza. Hay que SOLTAR cuando está en la zona verde.
   Antes de lo verde = muy flojito. Si la barra llega arriba = se escapa y aparece en otro lado.
@@ -56,6 +57,10 @@ PARA TOCAR COSAS (carpeta js/)
 - escenas/mapa.js, busqueda.js, estante.js : el mapa, la linterna y el cuarto.
 - sonido.js    : los sonidos (se fabrican solos, no hay archivos de audio).
 - ui.js        : fondo de noche, botones, globos de diálogo, brillitos.
+                 FONDOS_LISTOS: las imágenes de fondo que ya están en arte/fondos/.
+- arte/fondos/ : fondos dibujados (jpg 1080 x 1920). Si una imagen no está, se usa el fondo
+                 dibujado por código. Nombres: titulo, mapa_pueblo, mapa_bosque, mapa_cementerio,
+                 mapa_castillo, busqueda_pueblo, nivel_bao, nivel_dumpling, nivel_manteca, estante.
 - guardado.js  : progreso guardado. Para empezar de cero: en la consola, Guardado.borrarTodo()
 
 LICENCIAS

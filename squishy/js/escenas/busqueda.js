@@ -17,13 +17,15 @@ class EscenaBusqueda extends Phaser.Scene {
     this.encontrado = false;
 
     // ----- La calle del pueblo -----
-    fondoNoche(this, { colinas: false, luna: [0.82, 0.12] });
-    const g = this.add.graphics();
-    g.fillStyle(0x2a1e45, 1); g.fillRect(0, H * 0.38, W, H * 0.62);       // vereda
-    g.fillStyle(0x342657, 1);
-    for (let y = H * 0.42; y < H; y += 150) for (let x = (y / 150) % 2 ? 0 : 90; x < W; x += 180) g.fillRect(x, y, 170, 140);
-    g.fillStyle(0x1d1433, 1); g.fillRect(0, H * 0.36, W, H * 0.03);        // cordón
-    this.farol(W * 0.08, H * 0.5);
+    if (!ponerFondo(this, 'busqueda_' + (this.nivel.zona || 'pueblo'))) {
+      fondoNoche(this, { colinas: false, luna: [0.82, 0.12] });
+      const g = this.add.graphics();
+      g.fillStyle(0x2a1e45, 1); g.fillRect(0, H * 0.38, W, H * 0.62);       // vereda
+      g.fillStyle(0x342657, 1);
+      for (let y = H * 0.42; y < H; y += 150) for (let x = (y / 150) % 2 ? 0 : 90; x < W; x += 180) g.fillRect(x, y, 170, 140);
+      g.fillStyle(0x1d1433, 1); g.fillRect(0, H * 0.36, W, H * 0.03);        // cordón
+      this.farol(W * 0.08, H * 0.5);
+    }
 
     // ----- Escondites -----
     const lugares = [
