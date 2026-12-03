@@ -100,9 +100,9 @@ class EscenaManteca extends EscenaNivel {
     c.clearRect(0, 0, T_TOSTADA, T_TOSTADA); this.capa.refresh();
     this.celdas.forEach((q) => { q.ok = false; });
     this.untada = 0;
-    this.tiempo = r.tiempo; this.restante = r.tiempo;
+    this.tiempo = r.tiempo * dif().tiempo; this.restante = this.tiempo;
     this.gotasPendientes = [];
-    for (let k = 0; k < r.gotas; k++) this.gotasPendientes.push(r.tiempo * (0.85 - (k + 0.5) * 0.7 / r.gotas));
+    for (let k = 0; k < r.gotas; k++) this.gotasPendientes.push(this.tiempo * (0.85 - (k + 0.5) * 0.7 / r.gotas));
     this.frio.setAlpha(0);
     this.tostada.setAlpha(1).setScale(1).setAngle(0);
     this.tostada.x = this.W + 400;

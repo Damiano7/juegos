@@ -134,12 +134,12 @@ class EscenaArana extends EscenaNivel {
     this.frio = Math.max(0, this.frio - dt);
     const img = this.squishy.img;
     const libres = this.capullos.filter((c) => c.libre).length;
-    const vel = 150 + libres * 50;
+    const vel = (150 + libres * 50) * dif().vel;
     if (!this.destino || Phaser.Math.Distance.Between(img.x, img.y, this.destino.x, this.destino.y) < 20) {
       if (this.destino && this.destino.capullo) {
         // llegó a un capullo: se queda tejiendo un ratito
         this.tejiendo += dt;
-        if (this.tejiendo < 0.9 - libres * 0.1) return;
+        if (this.tejiendo < (0.9 - libres * 0.1) * dif().tiempo) return;
         this.tejerUno(this.destino.capullo);
       }
       this.tejiendo = 0;

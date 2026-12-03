@@ -126,7 +126,7 @@ class EscenaJefe extends EscenaNivel {
     this.textoTiempo.setText('¡Aguantá! ' + Math.max(0, Math.ceil(this.restante)));
     this.proximaGota -= dt;
     const avance = 1 - this.restante / FASE1_SEGUNDOS;
-    if (this.proximaGota <= 0) { this.nuevaGota(); this.proximaGota = 0.75 - avance * 0.4; }
+    if (this.proximaGota <= 0) { this.nuevaGota(); this.proximaGota = (0.75 - avance * 0.4) * dif().tiempo; }
 
     for (const g of [...this.gotas]) {
       g.t += dt;

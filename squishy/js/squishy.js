@@ -209,6 +209,9 @@ class Squishy {
     this.vsx -= 1.6 * this.apriete;
     const max = this.aprieteMax;
     this.dedo = null;
+    // cada squishy tiene su vocecita al soltarlo
+    const quien = this.nombreApariencia.split('_')[0];
+    Sonido.voz(quien, this.nombreApariencia.endsWith('halloween') || quien === 'calabazon' && this.nombreApariencia === 'calabazon');
     if (this.alSoltar) this.alSoltar(max);
   }
 

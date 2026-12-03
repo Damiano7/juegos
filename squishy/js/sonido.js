@@ -66,9 +66,30 @@ const Sonido = {
     notas.forEach((n, i) => this.tono({ de: n, a: n * 1.01, dur: 0.3, vol: 0.14, retraso: i * 0.08 }));
     this.tono({ tipo: 'triangle', de: 262, a: 523, dur: 0.6, vol: 0.12, retraso: 0.1 });
   },
+  // Voz de cada squishy al soltarlo (los embrujados hablan más grave)
+  voz(quien, malo = false) {
+    const v = VOCES[quien] || VOCES.otro;
+    const b = v.base * (malo ? 0.7 : 1);
+    this.tono({ tipo: v.tipo, de: b, a: b * v.sube, dur: 0.11, vol: v.vol });
+    this.tono({ tipo: v.tipo, de: b * v.sube, a: b * v.baja, dur: 0.14, vol: v.vol * 0.9, retraso: 0.09 });
+  },
   festejo() {
     [784, 988, 1175, 1568].forEach((n, i) => this.tono({ tipo: 'triangle', de: n, dur: 0.18, vol: 0.16, retraso: 0.5 + i * 0.1 }));
   },
+};
+
+// Cómo suena cada squishy: tipo de onda, nota base, y cómo sube y baja ("miau", "boing"...)
+const VOCES = {
+  bao: { tipo: 'sine', base: 520, sube: 1.25, baja: 0.9, vol: 0.16 },
+  dumpling: { tipo: 'triangle', base: 640, sube: 1.5, baja: 1.1, vol: 0.16 },
+  manteca: { tipo: 'sine', base: 430, sube: 1.15, baja: 0.75, vol: 0.18 },
+  gatito: { tipo: 'triangle', base: 820, sube: 1.45, baja: 0.85, vol: 0.15 },
+  murcielago: { tipo: 'square', base: 1300, sube: 1.3, baja: 1.6, vol: 0.05 },
+  gelatina: { tipo: 'sine', base: 300, sube: 1.6, baja: 0.8, vol: 0.2 },
+  arana: { tipo: 'triangle', base: 740, sube: 0.8, baja: 1.3, vol: 0.15 },
+  caramelo: { tipo: 'sine', base: 1000, sube: 1.3, baja: 1.6, vol: 0.13 },
+  calabazon: { tipo: 'square', base: 190, sube: 1.3, baja: 0.8, vol: 0.06 },
+  otro: { tipo: 'sine', base: 600, sube: 1.3, baja: 1, vol: 0.15 },
 };
 
 // Vibración (en Android funciona; en iPhone el navegador la ignora)
@@ -87,7 +108,7 @@ const Vibrar = {
 // Se fabrica sola (sin archivos). Se apaga con el botón de sonido.
 // =====================================================================
 const Musica = {
-  zona: null, timer: null, paso: 0,
+  zona: null, timer: null, paso: 0, activo: true,
   // notas en semitonos desde la nota base · tiempo de cada nota en ms
   TEMAS: {
     titulo: { base: 261.6, ms: 280, tipo: 'triangle', notas: [0, 3, 7, 6, 5, 3, 0, -2, 0, 3, 7, 10, 12, 10, 7, 3] },
@@ -108,7 +129,7 @@ const Musica = {
     const t = this.TEMAS[this.zona];
     if (!t) return;
     const c = Sonido.ctx;
-    if (Sonido.activo && c && c.state === 'running' && !document.hidden) {
+    if (Sonido.activo && this.activo && c && c.state === 'running' && !document.hidden) {
       const n = t.notas[this.paso % t.notas.length];
       const f = t.base * Math.pow(2, n / 12);
       Sonido.tono({ tipo: t.tipo, de: f, a: f * 0.998, dur: t.ms / 1000 * 1.6, vol: t.tipo === 'square' ? 0.018 : 0.04, filtro: 1800 });

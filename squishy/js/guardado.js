@@ -4,7 +4,7 @@
 const CLAVE_GUARDADO = 'roma-squishies-v1';
 
 const Guardado = {
-  datos: { rescatados: [], estrellas: {}, sonido: true, vibracion: true },
+  datos: { rescatados: [], estrellas: {}, sonido: true, vibracion: true, musica: true, dificultad: 'normal', vioHistoria: false },
 
   cargar() {
     try {
@@ -13,6 +13,7 @@ const Guardado = {
     } catch (e) { /* si el navegador no deja guardar, se juega igual */ }
     Sonido.activo = this.datos.sonido;
     Vibrar.activo = this.datos.vibracion;
+    Musica.activo = this.datos.musica;
     return this.datos;
   },
 
@@ -30,5 +31,17 @@ const Guardado = {
 
   cambiarSonido() { this.datos.sonido = Sonido.activo = !this.datos.sonido; this.guardar(); return this.datos.sonido; },
 
-  borrarTodo() { this.datos.rescatados = []; this.datos.estrellas = {}; this.guardar(); },
+  cambiar(clave, valor) { this.datos[clave] = valor; this.guardar(); },
+
+  borrarTodo() { this.datos.rescatados = []; this.datos.estrellas = {}; this.datos.vioHistoria = false; this.guardar(); },
 };
+
+// ---------- Dificultad ----------
+// tiempo: multiplica los tiempos que tiene Roma (más = más fácil)
+// vel: multiplica la velocidad de lo que se mueve (menos = más fácil)
+const DIFICULTADES = {
+  facil: { nombre: 'Fácil', tiempo: 1.3, vel: 0.78 },
+  normal: { nombre: 'Normal', tiempo: 1, vel: 1 },
+  dificil: { nombre: 'Difícil', tiempo: 0.82, vel: 1.2 },
+};
+function dif() { return DIFICULTADES[Guardado.datos.dificultad] || DIFICULTADES.normal; }

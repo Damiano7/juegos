@@ -52,8 +52,9 @@ class EscenaBao extends EscenaNivel {
   prepararRonda() {
     const r = RONDAS_BAO[this.ronda];
     // la zona verde aparece en un lugar distinto cada vez (nunca muy abajo)
-    const desde = Phaser.Math.FloatBetween(0.42, 0.9 - r.zona);
-    this.zona = { desde, hasta: desde + r.zona };
+    const tam = Math.min(0.35, r.zona * dif().tiempo);   // dificultad: zona verde más grande o más chica
+    const desde = Phaser.Math.FloatBetween(0.42, 0.9 - tam);
+    this.zona = { desde, hasta: desde + tam };
     this.presion = 0;
     this.dibujarBarra();
 
@@ -62,7 +63,7 @@ class EscenaBao extends EscenaNivel {
     if (r.mueve) {
       const img = this.squishy.img;
       img.x = this.W * 0.3;
-      this.mueveTween = this.tweens.add({ targets: img, x: this.W * 0.6, duration: 1700 / r.mueve, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      this.mueveTween = this.tweens.add({ targets: img, x: this.W * 0.6, duration: 1700 / (r.mueve * dif().vel), yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     }
     // Se vuelve invisible un ratito, cada tanto
     if (this.invisibleEv) { this.invisibleEv.remove(); this.invisibleEv = null; }
@@ -90,7 +91,7 @@ class EscenaBao extends EscenaNivel {
     const s = this.squishy;
     if (this.ganado || this.ocupado) return;
     if (s.mientrasApreto) {
-      this.presion = (performance.now() - s.tInicio) / 1000 / RONDAS_BAO[this.ronda].llenado;
+      this.presion = (performance.now() - s.tInicio) / 1000 / (RONDAS_BAO[this.ronda].llenado * dif().tiempo);
       if (this.presion >= 1) {
         // se pasó: ¡se escapa!
         this.presion = 1;
@@ -110,7 +111,7 @@ class EscenaBao extends EscenaNivel {
     const s = this.squishy;
     this.avisoVerde = false;
     if (this.ganado) { Sonido.soltar(); Vibrar.soltar(); this.mimos(); return; }
-    const p = this.escapando ? 1 : Math.min(1, (performance.now() - s.tInicio) / 1000 / RONDAS_BAO[this.ronda].llenado);
+    const p = this.escapando ? 1 : Math.min(1, (performance.now() - s.tInicio) / 1000 / (RONDAS_BAO[this.ronda].llenado * dif().tiempo));
     this.presion = p;
     this.dibujarBarra();
     if (this.escapando) { this.escapando = false; this.seEscapo(); return; }

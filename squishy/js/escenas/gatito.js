@@ -66,7 +66,8 @@ class EscenaGatito extends EscenaNivel {
 
   // El gatito muestra la secuencia
   mostrar(nueva) {
-    const r = RONDAS_GATITO[this.ronda];
+    const base = RONDAS_GATITO[this.ronda];
+    const r = { ...base, ms: base.ms * dif().tiempo };
     if (nueva) this.secuencia = Array.from({ length: r.largo }, () => Phaser.Math.Between(0, 3));
     this.entrada = [];
     this.escuchando = false;

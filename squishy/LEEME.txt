@@ -14,6 +14,12 @@ INSTALARLO EN EL CELULAR DE ROMA (para que quede como app y ande sin internet)
 4. Prueba: poner el celular en modo avión y abrirlo. Tiene que andar igual.
 
 CÓMO SE JUEGA
+- La primera vez que se toca ¡JUGAR! aparece la historia (4 viñetas). Se puede volver a ver
+  desde Opciones.
+- Opciones (engranaje arriba a la izquierda del título): música, sonidos, vibración,
+  DIFICULTAD (Fácil / Normal / Difícil: cambia los tiempos y velocidades de todos los niveles),
+  ver la historia, créditos y borrar el progreso (pide tocar dos veces).
+- Al terminar todo, en el título aparece "¡Juego completado!" con las estrellas juntadas (de 27).
 - Pantalla de título: tocar a Roma (festeja), apretar a Calabazón (se ríe), ¡JUGAR!
 - Mapa: deslizar para arriba y abajo. Tocar un squishy embrujado: Roma camina hasta ahí.
   Los que ya rescataste se pueden volver a jugar (van directo al juego, sin linterna).
@@ -83,7 +89,10 @@ PARA TOCAR COSAS (carpeta js/)
                  mapa_cementerio, mapa_castillo, busqueda_pueblo/bosque/cementerio, nivel_bao,
                  nivel_dumpling, nivel_manteca, nivel_gatito/murcielago/gelatina/arana, estante.
 - arte/GUIA_FONDOS_GEMINI.md : cómo pedirle los fondos a Gemini (con arte/referencias/ de ejemplo).
-- guardado.js  : progreso guardado. Para empezar de cero: en la consola, Guardado.borrarTodo()
+- guardado.js  : progreso guardado y DIFICULTADES (cuánto cambia cada nivel en Fácil/Difícil).
+                 Para empezar de cero: Opciones → Borrar progreso.
+- escenas/historia.js, opciones.js : la historia (VINETAS), opciones y créditos (CREDITOS).
+- sonido.js    : VOCES = cómo suena cada squishy al soltarlo.
 
 LICENCIAS
 - Phaser 4.2.1 (MIT): lib/PHASER-LICENSE.md

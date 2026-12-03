@@ -53,7 +53,7 @@ class EscenaGelatina extends EscenaNivel {
     this.squishy.sacudir(1); Sonido.buu();
     if (r.amigos && this.ronda === 2) this.globo.decir('¡Cuidado! Los amigos\nrescatados también salen.\n¡A ellos no!', 2800);
     if (this.salida) this.salida.remove();
-    this.salida = this.time.addEvent({ delay: r.cada, loop: true, callback: () => this.asomar() });
+    this.salida = this.time.addEvent({ delay: r.cada * dif().tiempo, loop: true, callback: () => this.asomar() });
   }
 
   asomar() {
@@ -67,7 +67,7 @@ class EscenaGelatina extends EscenaNivel {
     const q = { img, amigo, tumba: libre, vivo: true };
     libre.quien = q;
     this.tweens.add({ targets: img, scaleY: 0.26, duration: 160, ease: 'Back.Out' });
-    q.timer = this.time.delayedCall(r.visible, () => this.esconder(q, true));
+    q.timer = this.time.delayedCall(r.visible * dif().tiempo, () => this.esconder(q, true));
   }
 
   esconder(q, escapo) {

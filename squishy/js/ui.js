@@ -268,3 +268,18 @@ function ponerFondo(escena, nombre, { x = 0, y = 0, ancho = escena.scale.width, 
   img.setScale(Math.max(ancho / img.width, alto / img.height));
   return img;
 }
+
+// Ícono de engranaje (opciones)
+function iconoOpciones(escena, x, y, alTocar) {
+  const b = botonIcono(escena, x, y, '', alTocar);
+  const g = escena.add.graphics();
+  g.fillStyle(0xffffff, 1);
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2;
+    g.fillCircle(Math.cos(a) * 30, Math.sin(a) * 30, 11);
+  }
+  g.fillCircle(0, 0, 30);
+  g.fillStyle(0x5a2d91, 1); g.fillCircle(0, 0, 12);
+  b.add(g);
+  return b;
+}

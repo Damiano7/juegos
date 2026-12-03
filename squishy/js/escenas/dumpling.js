@@ -197,7 +197,7 @@ class EscenaDumpling extends EscenaNivel {
 
     // arañitas
     while (this.aranas.length < this.cuantasAranas()) this.nuevaArana();
-    const rapidez = this.vendas.filter((v) => v.hecha).length >= 4 ? 300 : 210;
+    const rapidez = (this.vendas.filter((v) => v.hecha).length >= 4 ? 300 : 210) * dif().vel;
     for (const a of this.aranas) {
       a.fase += dt * 8; a.frio = Math.max(0, a.frio - dt);
       const dx = a.tx - a.x, dy = a.ty - a.y, d = Math.hypot(dx, dy);

@@ -60,7 +60,7 @@ class EscenaMurcielago extends EscenaNivel {
       if (r.piques && Math.random() < 0.45) this.pique = 0.45;
     }
     this.pique = Math.max(0, this.pique - dt);
-    const v = r.vel * (this.pique > 0 ? 2 : 1);
+    const v = r.vel * dif().vel * (this.pique > 0 ? 2 : 1);
     img.x += this.vel.x * v * dt; img.y += this.vel.y * v * dt;
     if (img.x < z.x0 || img.x > z.x1) { this.vel.x *= -1; img.x = Phaser.Math.Clamp(img.x, z.x0, z.x1); }
     if (img.y < z.y0 || img.y > z.y1) { this.vel.y *= -1; img.y = Phaser.Math.Clamp(img.y, z.y0, z.y1); }

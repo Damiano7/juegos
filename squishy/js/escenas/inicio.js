@@ -69,6 +69,17 @@ class EscenaTitulo extends Phaser.Scene {
     this.botonJugar = boton(this, W / 2, H * 0.935, '¡JUGAR!', () => this.jugar(), { ancho: 560, alto: 160, tam: 84 });
     this.tweens.add({ targets: this.botonJugar, scale: 1.06, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     iconoSonido(this, W - 90, 90);
+    iconoOpciones(this, 90, 90, () => irAEscena(this, 'opciones'));
+    // ¿ya rescató a todos? medalla de juego completado
+    if (Guardado.estaRescatado('calabazon')) {
+      const total = Object.values(Guardado.datos.estrellas).reduce((a, b) => a + b, 0);
+      const medalla = this.add.container(W / 2, H * 0.365);
+      const g = this.add.graphics();
+      g.fillStyle(0x2a0f4f, 0.85); g.fillRoundedRect(-340, -50, 680, 100, 50);
+      medalla.add([g, this.add.text(25, 0, '¡Juego completado!  ' + total + '/27', estiloTexto(44, COLORES.amarillo)).setOrigin(0.5)]);
+      const c = this.add.image(-290, 0, 'chispa').setTint(0xffe14d).setScale(0.9); medalla.add(c);
+      this.tweens.add({ targets: c, angle: 360, duration: 3000, repeat: -1 });
+    }
     this.add.text(24, H - 20, 'v' + VERSION_JUEGO, estiloTexto(34, '#c9a7ff')).setOrigin(0, 1).setAlpha(0.8);
 
     entrarConFundido(this);
@@ -88,10 +99,14 @@ class EscenaTitulo extends Phaser.Scene {
         const fin = doc.requestFullscreen({ navigationUI: 'hide' })
           .then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {}); })
           .then(() => new Promise((r) => setTimeout(r, 350)));
-        Promise.race([fin.catch(() => {}), new Promise((r) => setTimeout(r, 900))]).then(() => irAEscena(this, 'mapa'));
+        Promise.race([fin.catch(() => {}), new Promise((r) => setTimeout(r, 900))]).then(() => irAEscena(this, this.destino()));
         return;
       }
     } catch (e) { /* nada */ }
-    irAEscena(this, 'mapa');
+    irAEscena(this, this.destino());
+  }
+
+  // la primera vez se cuenta la historia; después, directo al mapa
+  destino() { return Guardado.datos.vioHistoria ? 'mapa' : 'historia';
   }
 }

@@ -48,7 +48,7 @@ class EscenaCaramelo extends EscenaNivel {
   mover(dt) {
     if (this.ganado || this.terminando) return;
     const r = RONDAS_CARAMELO[Math.min(this.ronda, RONDAS_CARAMELO.length - 1)], img = this.squishy.img;
-    this.fase += dt * r.vel;
+    this.fase += dt * r.vel * dif().vel;
     img.x = this.base.x + Math.sin(this.fase * 1.3) * this.W * 0.3 * Math.min(1, r.vel);
     img.y = this.base.y + Math.sin(this.fase * 2.1 + 1) * 70 * Math.min(1, r.vel) + Math.sin(this.time.now / 500) * 12;
     // se pone transparente de a ratos
