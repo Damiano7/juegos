@@ -248,9 +248,9 @@ function sacudirPantalla(escena, ms = 500, fuerza = 18) {
 // (No hace falta tocar nada al agregar una imagen: alcanza con ponerla en la carpeta.)
 const FONDOS = [
   'titulo', 'mapa_pueblo', 'mapa_bosque', 'mapa_cementerio', 'mapa_castillo',
-  'busqueda_pueblo', 'busqueda_bosque', 'busqueda_cementerio',
+  'busqueda_pueblo', 'busqueda_bosque', 'busqueda_cementerio', 'busqueda_castillo',
   'nivel_bao', 'nivel_dumpling', 'nivel_manteca', 'nivel_gatito', 'nivel_murcielago', 'nivel_gelatina', 'nivel_arana',
-  'estante',
+  'nivel_caramelo', 'nivel_calabazon', 'final', 'estante',
 ];
 
 function cargarFondos(escena) {

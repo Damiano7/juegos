@@ -197,7 +197,7 @@ class EscenaMapa extends Phaser.Scene {
     if (!n.listo) { Sonido.boton(); this.globo.decir('¡Próximamente!\nTodavía lo estoy haciendo', 2200); return; }
     Sonido.boton(); Vibrar.toque();
     this.caminarA(p, () => {
-      if (Guardado.estaRescatado(n.id)) irAEscena(this, n.escena);   // ya rescatado: directo al juego
+      if (Guardado.estaRescatado(n.id) || n.jefe) irAEscena(this, n.escena);   // ya rescatado (o el jefe): directo al juego
       else irAEscena(this, 'busqueda', { nivelId: n.id });
     });
   }

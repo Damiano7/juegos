@@ -6,7 +6,7 @@
 class EscenaNivel extends Phaser.Scene {
 
   // opciones: { nivelId, numero, corazones, luna }
-  montar({ nivelId, numero, corazones = 5, luna = [0.16, 0.33] }) {
+  montar({ nivelId, numero, corazones = 5, luna = [0.16, 0.33], titulo = null }) {
     const W = this.scale.width, H = this.scale.height;
     this.W = W; this.H = H;
     this.nivel = nivelPorId(nivelId);
@@ -19,7 +19,7 @@ class EscenaNivel extends Phaser.Scene {
 
     iconoCasa(this, 90, 90, () => irAEscena(this, 'mapa'));
     iconoSonido(this, W - 90, 90);
-    this.add.text(W / 2, H * 0.12, 'Nivel ' + numero + '\n' + this.nivel.nombre, estiloTexto(76, COLORES.amarillo, '#5a1f00', { lineSpacing: -10 })).setOrigin(0.5);
+    this.add.text(W / 2, H * 0.12, titulo || ('Nivel ' + numero + '\n' + this.nivel.nombre), estiloTexto(76, COLORES.amarillo, '#5a1f00', { lineSpacing: -10 })).setOrigin(0.5);
 
     this.corazones = [];
     const sep = Math.min(150, (W - 260) / corazones), x0 = W / 2 - (sep * (corazones - 1)) / 2;
@@ -97,11 +97,17 @@ class EscenaNivel extends Phaser.Scene {
       }
     });
 
-    this.time.delayedCall(2600, () => {
+    this.time.delayedCall(2600, () => this.botonesFinales(primeraVez));
+  }
+
+  // Botones al ganar (el jefe final los cambia)
+  botonesFinales(primeraVez) {
+    const W = this.W, H = this.H;
+    {
       boton(this, W * 0.3, H * 0.33, 'Otra vez', () => irAEscena(this, this.scene.key), { ancho: 400, alto: 130, tam: 60, color: 0x9be7ff, borde: 0x2d6f9c });
       const b = boton(this, W * 0.72, H * 0.33, 'Al mapa', () => irAEscena(this, 'mapa', { recien: primeraVez ? this.nivel.id : null }), { ancho: 400, alto: 130, tam: 60 });
       this.tweens.add({ targets: b, scale: 1.06, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
-    });
+    }
   }
 
   // Ya rescatado: se lo puede apretar de mimo

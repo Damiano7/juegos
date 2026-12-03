@@ -32,6 +32,8 @@ const FORMAS = {
     return arriba ? r * (1 + 0.035 * Math.cos(ang * 14) * Math.min(1, -Math.sin(ang) * 1.5)) : r;
   },
   circulo: () => 180,
+  // Fantasmita: cúpula arriba y borde de abajo ondulado
+  fantasma: (ang) => Math.sin(ang) < 0 ? superelipse(150, 190, 2)(ang) : superelipse(150, 115, 3)(ang) * (1 + 0.09 * Math.cos(ang * 7)),
   // Gatito: redondito (las orejas se dibujan aparte)
   gatito: superelipse(190, 165, 2.3),
   // Bolita chica (murciélago y arañita)
@@ -102,6 +104,18 @@ const APARIENCIAS = {
   arana_normal: {
     forma: 'bolita', base: '#ffa6cf', claro: '#ffe3f0', oscuro: '#e06a9e', linea: '#a33a6a',
     alpha: 1, cara: 'feliz', extras: ['patas', 'monito'],
+  },
+  caramelo_halloween: {
+    forma: 'fantasma', base: '#d9d2f0', claro: '#ffffff', oscuro: '#9a8fc4', linea: '#5a4a8a',
+    alpha: 0.88, cara: 'malo', extras: ['envoltorio', 'rayas'], rayas: 'rgba(140,60,200,0.32)', papel: '#8b3fd0',
+  },
+  caramelo_normal: {
+    forma: 'fantasma', base: '#ffb3d1', claro: '#fff0f6', oscuro: '#ff7eb6', linea: '#a33a6a',
+    alpha: 0.96, cara: 'feliz', extras: ['envoltorio', 'rayas'], rayas: 'rgba(255,255,255,0.6)', papel: '#7fd3ee',
+  },
+  calabazon_bueno: {
+    forma: 'calabaza', base: '#ffa040', claro: '#ffdca6', oscuro: '#e0701c', linea: '#8a3a08',
+    alpha: 1, cara: 'feliz', extras: ['gajos', 'cabito'],
   },
   manteca_normal: {
     forma: 'cubo', base: '#ffe37a', claro: '#fff8d2', oscuro: '#f2c440', linea: '#b88a12',
@@ -295,6 +309,7 @@ class Squishy {
     if (ap.extras.includes('alas')) this.dibujarAlas(ctx, cx, cy, A, B);
     if (ap.extras.includes('patas')) this.dibujarPatas(ctx, cx, cy, A, B);
     if (ap.extras.includes('orejas')) this.dibujarOrejas(ctx, P, cx, cy);
+    if (ap.extras.includes('envoltorio')) this.dibujarEnvoltorio(ctx, cx, cy, A, B);
 
     // Cuerpo con degradé (luz arriba a la izquierda)
     ctx.save();
@@ -312,6 +327,7 @@ class Squishy {
     if (ap.extras.includes('pliegues')) this.dibujarPliegues(ctx, P, cx, cy, A, B);
     if (ap.extras.includes('tricolor')) this.dibujarTricolor(ctx, cx, cy, A, B);
     if (ap.extras.includes('puntadas')) this.dibujarPuntadas(ctx, cx, cy, A, B);
+    if (ap.extras.includes('rayas')) this.dibujarRayas(ctx, cx, cy, A, B);
     ctx.restore();
 
     // Contorno
@@ -585,6 +601,31 @@ class Squishy {
       ctx.moveTo(cx + lado * 70 * esc, cy + 30 * esc + k * 12);
       ctx.lineTo(cx + lado * 150 * esc, cy + 22 * esc + k * 22);
       ctx.stroke();
+    }
+  }
+
+  // Papelito de caramelo retorcido a los costados
+  dibujarEnvoltorio(ctx, cx, cy, A, B) {
+    const mov = Math.sin(this.t * 4) * 0.15;
+    for (const lado of [-1, 1]) {
+      ctx.save();
+      ctx.translate(cx + lado * A * 0.92, cy - B * 0.05);
+      ctx.rotate(lado * mov);
+      ctx.fillStyle = this.ap.papel; ctx.strokeStyle = this.ap.linea; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, -25); ctx.lineTo(lado * 95, -75); ctx.quadraticCurveTo(lado * 80, 0, lado * 95, 75); ctx.lineTo(0, 25);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(lado * 20, -20); ctx.lineTo(lado * 75, -50); ctx.moveTo(lado * 20, 20); ctx.lineTo(lado * 75, 50); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // Rayitas diagonales de caramelo (dentro del cuerpo)
+  dibujarRayas(ctx, cx, cy, A, B) {
+    ctx.strokeStyle = this.ap.rayas; ctx.lineWidth = 26;
+    for (let k = -4; k <= 4; k++) {
+      ctx.beginPath(); ctx.moveTo(cx + k * 70 - B, cy - B * 1.3); ctx.lineTo(cx + k * 70 + B, cy + B * 1.3); ctx.stroke();
     }
   }
 

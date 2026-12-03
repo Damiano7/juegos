@@ -10,8 +10,8 @@ const NIVELES = [
   { id: 'murcielago', nombre: 'Murciélago Squish', zona: 'bosque', escena: 'murcielago', mala: 'murcielago_halloween', buena: 'murcielago_normal', listo: true },
   { id: 'gelatina', nombre: 'Gelatina Zombi', zona: 'cementerio', escena: 'gelatina', mala: 'gelatina_halloween', buena: 'gelatina_normal', listo: true },
   { id: 'arana', nombre: 'Arañita Blandita', zona: 'cementerio', escena: 'arana', mala: 'arana_halloween', buena: 'arana_normal', listo: true },
-  { id: 'caramelo', nombre: 'Fantasmita de Caramelo', zona: 'castillo', listo: false },
-  { id: 'calabazon', nombre: 'Calabazón', zona: 'castillo', listo: false, jefe: true },
+  { id: 'caramelo', nombre: 'Fantasmita de Caramelo', zona: 'castillo', escena: 'caramelo', mala: 'caramelo_halloween', buena: 'caramelo_normal', listo: true },
+  { id: 'calabazon', nombre: 'Calabazón', zona: 'castillo', escena: 'jefe', mala: 'calabazon', buena: 'calabazon_bueno', listo: true, jefe: true },
 ];
 
 function nivelPorId(id) { return NIVELES.find((n) => n.id === id); }

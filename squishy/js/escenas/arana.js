@@ -13,6 +13,7 @@ class EscenaArana extends EscenaNivel {
 
   create() {
     this.montar({ nivelId: 'arana', numero: 7 });
+    this.terminando = false;
     const W = this.W, H = this.H;
     this.centro = { x: W / 2, y: H * 0.53 };
 
@@ -66,7 +67,7 @@ class EscenaArana extends EscenaNivel {
 
   // ---------- Cortar ----------
   cortar(a, b) {
-    if (this.ganado) return;
+    if (this.ganado || this.terminando) return;
     // ¿tocó a la araña?
     const s = this.squishy.img;
     const ay = s.y + this.squishy.centro.y * s.scaleY;
@@ -93,7 +94,7 @@ class EscenaArana extends EscenaNivel {
     this.tweens.add({ targets: c.amigo, y: c.y - 60, scale: 0.3, duration: 300, ease: 'Back.Out', yoyo: true, hold: 200 });
     brillitos(this, c.x, c.y, 18);
     const completo = this.llenarCorazon();
-    if (completo) { this.time.delayedCall(500, () => this.transformar()); return; }
+    if (completo) { this.terminando = true; this.time.delayedCall(500, () => this.transformar()); return; }
     this.globo.decir(Phaser.Utils.Array.GetRandom(['¡Libre!', '¡Gracias, Roma!', '¡Uno menos!']), 1200);
   }
 

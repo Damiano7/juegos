@@ -10,7 +10,7 @@ Todo es tierno, nada da miedo.
 - Los personajes (Roma, los squishies, botones, textos) los dibuja el juego por código, **encima** del fondo.
 
 ## Qué hay que hacer
-10 imágenes de **fondo** (y 6 más para la Fase 2, al final) (solo escenario, sin personajes), una por pantalla.
+10 imágenes de **fondo** (y 10 más para las Fases 2 y 3, al final) (solo escenario, sin personajes), una por pantalla.
 Guardar cada una en **`squishy/arte/fondos/<nombre>.jpg`** con el nombre exacto de la lista.
 El juego las detecta solo: si el archivo está, lo usa; si no, usa el fondo dibujado por código.
 
@@ -156,6 +156,33 @@ Despejado: toda la parte del medio y de abajo (ahí el juego pone nueve tumbas c
 ```
 La esquina de una cripta antigua y tierna de noche, con columnas a los costados, velitas y florcitas; al fondo, la luna.
 Despejado: casi toda la imagen, sobre todo el centro (ahí el juego dibuja una telaraña grande con capullos).
+```
+
+## Fondos nuevos (Fase 3: Castillo y final)
+Mismas reglas y mismo Estilo base. Archivos: `busqueda_castillo.jpg`, `nivel_caramelo.jpg`, `nivel_calabazon.jpg`, `final.jpg`.
+
+### busqueda_castillo
+```
+El salón de un castillo tierno de noche visto de frente: en la mitad de arriba, una pared de piedra violeta con dos ventanas en arco (se ve la luna) y antorchas con luz cálida; en la mitad de abajo, un piso a cuadros violeta con una alfombra roja en el centro.
+Despejado: toda la mitad de abajo tiene que quedar lisa, porque ahí el juego pone una cortina, un caldero, un cofre, un barril y una calabaza.
+```
+
+### nivel_caramelo
+```
+Una torre del castillo de noche, con un gran ventanal de vitrales de colores pastel, guirnaldas de caramelos y velitas; piso de piedra abajo.
+Despejado: la mitad de arriba (ahí vuela el fantasmita) y el centro-abajo (ahí va una gomera).
+```
+
+### nivel_calabazon
+```
+El salón del trono de Calabazón: un trono gigante con forma de calabaza al fondo, banderines violetas y naranjas, antorchas y un gran ventanal con la luna. Tiene que verse épico pero tierno, para la pelea final.
+Despejado: casi toda la imagen, sobre todo el centro (ahí está Calabazón, que se pone gigante) y la franja de abajo (ahí se mueve Roma).
+```
+
+### final
+```
+Un festejo en la colina de noche: guirnaldas de luces, farolitos de papel de colores, globos, confeti en el aire y fuegos artificiales suaves en el cielo; el castillo pequeño a lo lejos.
+Despejado: el centro y la mitad de abajo (ahí va la foto de grupo con todos los personajes).
 ```
 
 ## Después

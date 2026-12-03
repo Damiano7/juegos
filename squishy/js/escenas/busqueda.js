@@ -12,6 +12,8 @@ const LUGARES_BUSQUEDA = {
     { tipo: 'caja', x: 0.68, y: 0.79 }, { tipo: 'calabaza', x: 0.4, y: 0.75 }],
   bosque: [{ tipo: 'arbolHueco', x: 0.78, y: 0.55 }, { tipo: 'hongo', x: 0.24, y: 0.58 }, { tipo: 'tronco', x: 0.5, y: 0.66 },
     { tipo: 'piedra', x: 0.72, y: 0.8 }, { tipo: 'arbusto', x: 0.36, y: 0.82 }],
+  castillo: [{ tipo: 'cortina', x: 0.24, y: 0.6 }, { tipo: 'caldero', x: 0.62, y: 0.58 }, { tipo: 'cofre', x: 0.36, y: 0.8 },
+    { tipo: 'barril', x: 0.82, y: 0.74 }, { tipo: 'calabaza', x: 0.6, y: 0.84 }],
   cementerio: [{ tipo: 'cripta', x: 0.5, y: 0.53 }, { tipo: 'lapida', x: 0.2, y: 0.62 }, { tipo: 'arbolSeco', x: 0.82, y: 0.62 },
     { tipo: 'lapida', x: 0.7, y: 0.82 }, { tipo: 'calabaza', x: 0.36, y: 0.8 }],
 };
@@ -142,6 +144,25 @@ class EscenaBusqueda extends Phaser.Scene {
       g.fillStyle(0x3a2a3a, 1); g.fillEllipse(0, -10, 120, 40);
       alto = 270; ancho = 240; ojoX = 0;
     }
+    else if (tipo === 'cortina') {
+      g.fillStyle(0x8b1f4a, 1); g.fillRect(-120, -330, 240, 330);
+      g.fillStyle(0xa8325e, 1); for (const dx of [-90, -30, 30, 90]) g.fillRect(dx - 12, -330, 24, 330);
+      g.fillStyle(0xffe14d, 1); g.fillRect(-130, -345, 260, 22);
+      alto = 250; ancho = 240; ojoX = 70;
+    } else if (tipo === 'caldero') {
+      g.fillStyle(0x2a2a3a, 1); g.fillEllipse(0, -80, 240, 170); g.fillRect(-90, -10, 20, 30); g.fillRect(70, -10, 20, 30);
+      g.fillStyle(0x7fc97a, 1); g.fillEllipse(0, -150, 210, 46);
+      g.fillStyle(0xd4f5c4, 0.8); g.fillCircle(-40, -165, 14); g.fillCircle(30, -172, 10);
+      alto = 170; ancho = 240; ojoX = 0;
+    } else if (tipo === 'cofre') {
+      g.fillStyle(0x8a5a3b, 1); g.fillRect(-120, -130, 240, 130); g.fillRoundedRect(-120, -190, 240, 70, { tl: 50, tr: 50, bl: 0, br: 0 });
+      g.fillStyle(0xffe14d, 1); g.fillRect(-120, -125, 240, 14); g.fillRect(-14, -140, 28, 40);
+      alto = 190; ancho = 240; ojoX = 40;
+    } else if (tipo === 'barril') {
+      g.fillStyle(0x7a4a2b, 1); g.fillRoundedRect(-85, -220, 170, 220, 40);
+      g.fillStyle(0x4a2c16, 1); g.fillRect(-90, -180, 180, 16); g.fillRect(-90, -50, 180, 16);
+      alto = 220; ancho = 180; ojoX = 0;
+    }
     cont.add(g);
     return { tipo, cont, x, y, alto, ancho, ojoX };
   }
@@ -150,7 +171,23 @@ class EscenaBusqueda extends Phaser.Scene {
   dibujarZona(zona, W, H) {
     fondoNoche(this, { colinas: false, luna: [0.82, 0.12] });
     const g = this.add.graphics();
-    if (zona === 'bosque') {
+    if (zona === 'castillo') {
+      g.fillStyle(0x2e2250, 1); g.fillRect(0, 0, W, H * 0.5);                 // pared de piedra
+      g.fillStyle(0x3a2d60, 1);
+      for (let y = 0; y < H * 0.5; y += 90) for (let x = (y / 90) % 2 ? -60 : 0; x < W; x += 120) g.fillRoundedRect(x + 4, y + 4, 112, 82, 10);
+      for (const fx of [0.3, 0.7]) {                                          // ventanas en arco con luna
+        g.fillStyle(0x1a0b3a, 1); g.fillRoundedRect(W * fx - 90, H * 0.12, 180, 260, { tl: 90, tr: 90, bl: 0, br: 0 });
+        g.fillStyle(0xfff4c9, 0.8); g.fillCircle(W * fx + 30, H * 0.12 + 80, 26);
+      }
+      for (const fx of [0.08, 0.5, 0.92]) {                                   // antorchas
+        g.fillStyle(0x6b4226, 1); g.fillRect(W * fx - 10, H * 0.3, 20, 70);
+        g.fillStyle(0xffb03a, 1); g.fillEllipse(W * fx, H * 0.3 - 20, 44, 64); g.fillStyle(0xffe14d, 1); g.fillEllipse(W * fx, H * 0.3 - 12, 22, 36);
+      }
+      g.fillStyle(0x3d2d5c, 1); g.fillRect(0, H * 0.5, W, H * 0.5);           // piso a cuadros
+      g.fillStyle(0x4a3870, 1);
+      for (let y = H * 0.5; y < H; y += 130) for (let x = ((y - H * 0.5) / 130) % 2 ? 0 : 130; x < W; x += 260) g.fillRect(x, y, 130, 130);
+      g.fillStyle(0x8b1f4a, 1); g.fillRect(W * 0.42, H * 0.5, W * 0.16, H * 0.5);   // alfombra
+    } else if (zona === 'bosque') {
       for (let k = 0; k < 7; k++) {   // pinos al fondo
         const x = k * W / 6, y = H * 0.4;
         g.fillStyle(0x163a2d, 1); g.fillTriangle(x - 110, y, x + 110, y, x, y - 380);
@@ -248,6 +285,7 @@ class EscenaBusqueda extends Phaser.Scene {
       arbusto: '¡Miau! Era un gatito', tacho: 'Sólo hay basura...', buzon: 'Sólo cartas', caja: 'Está vacía', calabaza: 'Es una calabaza común',
       hongo: '¡Es un hongo que brilla!', tronco: 'Sólo hay hormiguitas', arbolHueco: 'Hay un búho durmiendo', piedra: 'Es una piedra',
       lapida: 'Sólo flores', cripta: '¡Puaj, telarañas!', arbolSeco: 'Sólo ramitas',
+      cortina: 'Sólo polvo, ¡achís!', caldero: 'Es sopa de calabaza', cofre: 'Está lleno de medias', barril: 'Huele a manzana',
     };
     this.globo.decir(frases[e.tipo] + '\n¡Seguí las huellas!', 1900);
   }

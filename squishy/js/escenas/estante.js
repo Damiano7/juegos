@@ -184,5 +184,7 @@ const PERSONALIDADES = {
   murcielago: { anim: 'girar', tono: 990, frases: ['¡Iiih, iiih!', '¡Mirá cómo vuelo!', 'Zzz... de día duermo', '¡Al revés es mejor!'] },
   gelatina: { anim: 'derretir', tono: 360, frases: ['¡Bloop!', '¡Soy de frutilla!', '¡Tiemblo de alegría!', 'Wobble wobble'] },
   arana: { anim: 'rebotes', tono: 760, frases: ['¡Te tejo un corazón!', '¡Ocho abrazos!', '¡Qué lindo moño!', '¡Hola, Roma!'] },
+  caramelo: { anim: 'girar', tono: 1100, frases: ['¡Soy re dulce!', '¡No me comas!', 'Crunch, crunch', '¡Sabor frutilla!'] },
+  calabazon: { anim: 'rebotes', tono: 330, frases: ['¡Gracias por apretarme!', '¡Ahora soy bueno!', '¡Abrazo de calabaza!', '¡Somos amigos!'] },
   otro: { anim: 'girar', tono: 600, frases: ['¡Hola, Roma!', '¡Gracias!'] },
 };

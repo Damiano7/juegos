@@ -1,6 +1,6 @@
 ROMA Y LOS SQUISHIES
 ====================
-Juego para celular (Android), en vertical. Hecho: Fases 1 y 2 (mapa, linterna, estante y 7 squishies: Pueblo, Bosque y Cementerio).
+Juego para celular (Android), en vertical. ¡Completo! Fases 1, 2 y 3: los 8 squishies, la pelea final con Calabazón y el final.
 
 CÓMO ABRIRLO
 - En la PC con XAMPP: http://localhost/juegos/squishy/
@@ -41,6 +41,14 @@ CÓMO SE JUEGA
   tumbas antes de que se escondan. Desde la mitad salen amigos rescatados: ¡a ellos no!
 - Nivel 7, Arañita Blandita ("Telaraña"): pasar el dedo por los hilos para cortarlos y liberar a
   los 5 amigos de los capullos. La araña vuelve a tejer; si el dedo la toca, teje uno al toque.
+- Nivel 8, Fantasmita de Caramelo ("Gomera"): tirar el caramelo para atrás, apuntar y soltar.
+  Primero está quieto, después se mueve, y al final se pone transparente de a ratos.
+- PELEA FINAL con Calabazón (3 corazones, uno por fase):
+  1) Esquivar la lluvia de baba moviendo a Roma con el dedo (18 s). Escudo del Bao: 3 usos.
+  2) Con la gomera, pegarle 4 veces a la estrella que brilla en Calabazón. El Murciélago muestra
+     la puntería completa.
+  3) Súper apretón: apretarlo con varios dedos a la vez (con más dedos, más rápido) hasta llenar la barra.
+  Después: "¡Ver el final!" con la foto de grupo y la dedicatoria para Roma.
 - Música: cada zona tiene su melodía (js/sonido.js, Musica). Se apaga con el botón de sonido.
 - El progreso se guarda solo en el celular.
 
@@ -65,6 +73,8 @@ PARA TOCAR COSAS (carpeta js/)
 - escenas/manteca.js  : RONDAS_MANTECA (segundos por tostada y gotas de baba), META_UNTADA.
 - escenas/gatito.js, murcielago.js, gelatina.js, arana.js : niveles 4 a 7 (la dificultad está
                  arriba de cada archivo: RONDAS_GATITO, RONDAS_MURCIELAGO, RONDAS_GELATINA...).
+- escenas/caramelo.js, jefe.js, final.js : nivel 8, la pelea final (FASE1_SEGUNDOS, FASE2_ESTRELLAS) y el final.
+- gomera.js    : la gomera (GRAVEDAD_GOMERA, FUERZA_GOMERA).
 - escenas/mapa.js, busqueda.js, estante.js : el mapa, la linterna (LUGARES_BUSQUEDA por zona) y el cuarto.
 - sonido.js    : los sonidos (se fabrican solos, no hay archivos de audio).
 - ui.js        : fondo de noche, botones, globos de diálogo, brillitos.
