@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Roma y los Squishies</title>
+  <meta name="theme-color" content="#1a0b3a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono-192.png">
+  <link rel="apple-touch-icon" href="iconos/icono-192.png">
+  <style>
+    @font-face { font-family: 'Fredoka'; font-weight: 600; font-display: block; src: url(lib/fuentes/fredoka-latin-600-normal.woff2) format('woff2'); }
+    @font-face { font-family: 'Fredoka'; font-weight: 700; font-display: block; src: url(lib/fuentes/fredoka-latin-700-normal.woff2) format('woff2'); }
+    html, body { margin: 0; height: 100%; background: #1a0b3a; overflow: hidden; overscroll-behavior: none;
+                 touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    #juego { width: 100vw; height: 100vh; height: 100dvh; }
+  </style>
+</head>
+<body>
+  <div id="juego"></div>
+  <script src="lib/phaser.min.js"></script>
+  <script src="js/sonido.js?v=1"></script>
+  <script src="js/guardado.js?v=1"></script>
+  <script src="js/ui.js?v=1"></script>
+  <script src="js/squishy.js?v=1"></script>
+  <script src="js/roma.js?v=1"></script>
+  <script src="js/escenas/inicio.js?v=1"></script>
+  <script src="js/escenas/prueba.js?v=1"></script>
+  <script src="js/main.js?v=1"></script>
+  <script>
+    // Para que se pueda instalar y jugar sin internet (sólo funciona en https)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

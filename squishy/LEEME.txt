@@ -1,0 +1,38 @@
+ROMA Y LOS SQUISHIES
+====================
+Juego para celular (Android), en vertical. Fase 0: base técnica, Roma y la sala de prueba.
+
+CÓMO ABRIRLO
+- En la PC con XAMPP: http://localhost/juegos/squishy/
+  (en la PC se juega con el mouse: mantener apretado el clic = apretar el squishy)
+- En el celular: subirlo a Hostinger y abrir https://TU-DOMINIO/juegos/squishy/ en Chrome.
+
+INSTALARLO EN EL CELULAR DE ROMA (para que quede como app y ande sin internet)
+1. Abrir la dirección del juego en Chrome (tiene que ser https).
+2. Menú de los tres puntitos → "Agregar a la pantalla principal" / "Instalar app".
+3. Aparece el ícono del bao. Desde ahí abre a pantalla completa.
+4. Prueba: poner el celular en modo avión y abrirlo. Tiene que andar igual.
+
+CÓMO SE JUEGA (FASE 0)
+- Pantalla de título: tocar a Roma (festeja), apretar a Calabazón (se ríe), ¡JUGAR!
+- Sala de prueba: mantener el dedo apretado sobre el Bao Fantasma y soltar.
+  Cada apretón fuerte llena un corazón. Con 5 corazones se desembruja y vuelve a ser bueno.
+- El progreso se guarda solo en el celular.
+
+CUANDO SE CAMBIA ALGO Y SE VUELVE A SUBIR
+- Abrir sw.js y subir el número de VERSION (1 → 2 → 3...).
+  Si no, el celular sigue mostrando la copia vieja que guardó.
+- También conviene subir el ?v=1 de los scripts en index.html.
+
+PARA TOCAR COSAS (carpeta js/)
+- roma.js      : el dibujo de Roma. Colores en COLORES_ROMA (pelo, remera, zapatillas...).
+- squishy.js   : el efecto blandito y cómo es cada squishy (APARIENCIAS: colores y carita
+                 de la forma Halloween y de la forma normal).
+- escenas/prueba.js : APRIETES_PARA_GANAR (5) y APRIETE_FUERTE (0.7 = cuánto hay que mantener).
+- sonido.js    : los sonidos (se fabrican solos, no hay archivos de audio).
+- ui.js        : fondo de noche, botones, globos de diálogo, brillitos.
+- guardado.js  : progreso guardado. Para empezar de cero: en la consola, Guardado.borrarTodo()
+
+LICENCIAS
+- Phaser 4.2.1 (MIT): lib/PHASER-LICENSE.md
+- Tipografía Fredoka (SIL OFL): lib/fuentes/FREDOKA-LICENSE-OFL.txt

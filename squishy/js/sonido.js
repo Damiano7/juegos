@@ -1,0 +1,82 @@
+// =====================================================================
+// SONIDO Y VIBRACIÓN: todo se fabrica con el navegador, sin archivos.
+// =====================================================================
+const Sonido = {
+  ctx: null,
+  activo: true,
+
+  // Los celulares sólo dejan sonar después del primer toque
+  despertar() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+  },
+
+  tono({ tipo = 'sine', de = 440, a = de, dur = 0.15, vol = 0.3, retraso = 0, filtro = null }) {
+    if (!this.activo || !this.ctx) return;
+    const c = this.ctx, t = c.currentTime + retraso;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = tipo;
+    o.frequency.setValueAtTime(de, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(a, 1), t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    let nodo = o;
+    if (filtro) {
+      const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filtro;
+      o.connect(f); nodo = f;
+    }
+    nodo.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  },
+
+  ruido({ dur = 0.12, vol = 0.2, filtro = 900, retraso = 0 }) {
+    if (!this.activo || !this.ctx) return;
+    const c = this.ctx, t = c.currentTime + retraso;
+    const buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const s = c.createBufferSource(); s.buffer = buf;
+    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filtro;
+    const g = c.createGain(); g.gain.value = vol;
+    s.connect(f); f.connect(g); g.connect(c.destination);
+    s.start(t);
+  },
+
+  // ---- Sonidos del juego ----
+  apretar() { this.ruido({ dur: 0.18, vol: 0.25, filtro: 700 }); this.tono({ de: 260, a: 150, dur: 0.18, vol: 0.18, filtro: 900 }); },
+  soltar() { this.tono({ de: 180, a: 520, dur: 0.16, vol: 0.22 }); this.tono({ tipo: 'triangle', de: 600, a: 300, dur: 0.1, vol: 0.08, retraso: 0.05 }); },
+  plop() { this.tono({ de: 420, a: 110, dur: 0.12, vol: 0.3, filtro: 1400 }); },
+  boton() { this.tono({ tipo: 'triangle', de: 660, a: 880, dur: 0.08, vol: 0.2 }); },
+  buu() {
+    // risita fantasmal de un squishy embrujado
+    for (let k = 0; k < 3; k++) this.tono({ tipo: 'triangle', de: 330 - k * 30, a: 200 - k * 20, dur: 0.22, vol: 0.14, retraso: k * 0.17, filtro: 1200 });
+  },
+  risaMalvada() {
+    for (let k = 0; k < 4; k++) this.tono({ tipo: 'square', de: 200 - k * 15, a: 150 - k * 15, dur: 0.14, vol: 0.07, retraso: k * 0.16, filtro: 900 });
+  },
+  corazon() { this.tono({ de: 880, a: 1320, dur: 0.12, vol: 0.18 }); },
+  magia() {
+    // brillitos que suben: la transformación
+    const notas = [523, 659, 784, 1047, 1319, 1568];
+    notas.forEach((n, i) => this.tono({ de: n, a: n * 1.01, dur: 0.3, vol: 0.14, retraso: i * 0.08 }));
+    this.tono({ tipo: 'triangle', de: 262, a: 523, dur: 0.6, vol: 0.12, retraso: 0.1 });
+  },
+  festejo() {
+    [784, 988, 1175, 1568].forEach((n, i) => this.tono({ tipo: 'triangle', de: n, dur: 0.18, vol: 0.16, retraso: 0.5 + i * 0.1 }));
+  },
+};
+
+// Vibración (en Android funciona; en iPhone el navegador la ignora)
+const Vibrar = {
+  activo: true,
+  v(patron) { if (this.activo && navigator.vibrate) { try { navigator.vibrate(patron); } catch (e) { /* nada */ } } },
+  toque() { this.v(12); },
+  apretar() { this.v(25); },
+  soltar() { this.v([10, 30, 10]); },
+  transformar() { this.v([40, 50, 40, 50, 120]); },
+};
