@@ -53,7 +53,7 @@ function crearTexturasBase(escena) {
 }
 
 // ---------- Fondo de noche de Halloween ----------
-function fondoNoche(escena, { colinas = true } = {}) {
+function fondoNoche(escena, { colinas = true, luna = [0.8, 0.4] } = {}) {
   const W = escena.scale.width, H = escena.scale.height;
   escena.add.image(0, 0, 'cielo').setOrigin(0).setDisplaySize(W, H);
   // estrellas que titilan
@@ -63,8 +63,8 @@ function fondoNoche(escena, { colinas = true } = {}) {
       .setScale(rnd.realInRange(0.12, 0.35)).setAlpha(rnd.realInRange(0.4, 0.9));
     escena.tweens.add({ targets: s, alpha: 0.15, duration: rnd.between(700, 1800), yoyo: true, repeat: -1, delay: rnd.between(0, 1500) });
   }
-  const luna = escena.add.image(W * 0.8, H * 0.4, 'luna').setScale(1.1);
-  escena.tweens.add({ targets: luna, y: luna.y + 14, duration: 3000, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+  const imgLuna = escena.add.image(W * luna[0], H * luna[1], 'luna').setScale(1.1);
+  escena.tweens.add({ targets: imgLuna, y: imgLuna.y + 14, duration: 3000, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
   if (colinas) {
     const g = escena.add.graphics();
     g.fillStyle(0x2b1152, 1); g.fillEllipse(W * 0.15, H * 0.86, W * 1.3, H * 0.34);

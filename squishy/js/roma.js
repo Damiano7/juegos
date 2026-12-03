@@ -36,7 +36,7 @@ function romaSVG(pose) {
     const sx = lado < 0 ? 146 : 254;
     let mx, my;
     if (feliz) { mx = sx + lado * 100; my = 286; }          // brazos arriba, festejando
-    else if (sorpresa) { mx = sx + lado * 58; my = 380; }  // abiertos
+    else if (sorpresa) { mx = sx + lado * 96; my = 400; }  // abiertos
     else { mx = sx + lado * 22; my = 460; }                // al costado
     return `
       <path d="M${sx} 370 Q${sx + lado * 30} ${(370 + my) / 2} ${mx} ${my}" stroke="${C.pielSombra}" stroke-width="34" stroke-linecap="round" fill="none"/>
@@ -104,16 +104,12 @@ function romaSVG(pose) {
   <!-- remera blanca con flores azules -->
   <path d="M142 352 Q200 336 258 352 L268 488 Q200 500 132 488 Z" fill="${C.remera}" stroke="${C.remeraLinea}" stroke-width="5" stroke-linejoin="round"/>
   ${flor(176, 420, 11)}${flor(222, 440, 13)}${flor(196, 468, 8)}${flor(240, 404, 7)}
-  ${feliz ? '' : brazo(-1) + brazo(1)}
+  ${feliz || sorpresa ? '' : brazo(-1) + brazo(1)}
   <!-- cuello -->
   <rect x="184" y="318" width="32" height="34" rx="10" fill="${C.pielSombra}"/>
   <!-- collar plateado con corazón -->
   <path d="M170 344 Q200 386 230 344" stroke="${C.plata}" stroke-width="3.5" fill="none"/>
   <path d="M200 392 l-10 -10 a6 6 0 0 1 10 -7 a6 6 0 0 1 10 7 Z" fill="${C.plata}" stroke="#97a1b3" stroke-width="2"/>
-  <!-- orejas y aritos -->
-  <circle cx="78" cy="262" r="20" fill="${C.piel}" stroke="${C.pielSombra}" stroke-width="5"/>
-  <circle cx="322" cy="262" r="20" fill="${C.piel}" stroke="${C.pielSombra}" stroke-width="5"/>
-  <circle cx="76" cy="284" r="6" fill="${C.oro}"/><circle cx="324" cy="284" r="6" fill="${C.oro}"/>
   <!-- cara -->
   <ellipse cx="200" cy="236" rx="124" ry="114" fill="${C.piel}" stroke="${C.pielSombra}" stroke-width="5"/>
   <ellipse cx="126" cy="292" rx="24" ry="14" fill="${C.cachete}" opacity="0.55"/>
@@ -121,15 +117,13 @@ function romaSVG(pose) {
   ${ojos}${cejas}
   <path d="M194 282 Q200 288 206 282" stroke="${C.pielSombra}" stroke-width="5" stroke-linecap="round" fill="none"/>
   ${boca}
-  <!-- pelo de adelante, raya al costado -->
-  <path d="M72 256 C50 36 350 36 328 256 C320 200 296 166 252 152 C214 142 190 156 164 140 C132 156 94 186 72 256 Z"
+  <!-- pelo de adelante: cubre arriba y cae por los costados, enmarcando la cara (sin tapar los cachetes) -->
+  <path d="M96 440 Q72 454 58 432 C44 360 40 280 48 220 C56 58 344 58 352 220 C360 280 356 360 342 432 Q328 454 304 440
+           C312 380 314 310 318 262 C310 196 284 162 246 150 C214 142 190 154 166 138 C130 156 94 190 82 262 C86 310 88 380 96 440 Z"
         fill="url(#pelo)" stroke="${C.peloLinea}" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M164 140 C152 120 150 104 156 90" stroke="${C.peloLinea}" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M120 140 Q140 128 158 120 M240 128 Q280 136 300 168" stroke="#b07a48" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
-  <!-- mechones que caen adelante de los hombros -->
-  <path d="M86 236 C70 300 78 380 96 430 Q108 446 116 428 C108 370 106 300 112 250 Z" fill="url(#pelo)" stroke="${C.peloLinea}" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M314 236 C330 300 322 380 304 430 Q292 446 284 428 C292 370 294 300 288 250 Z" fill="url(#pelo)" stroke="${C.peloLinea}" stroke-width="5" stroke-linejoin="round"/>
-  ${feliz ? brazo(-1) + brazo(1) : ''}
+  <path d="M166 138 C154 120 152 104 158 88" stroke="${C.peloLinea}" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M112 136 Q136 116 156 108 M240 118 Q286 128 312 170 M64 260 Q60 330 70 400 M336 260 Q340 330 330 400" stroke="#b07a48" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+  ${feliz || sorpresa ? brazo(-1) + brazo(1) : ''}
 </svg>`;
 }
 

@@ -13,7 +13,7 @@ function arrancar() {
     backgroundColor: COLORES.noche1,
     scale: { mode: Phaser.Scale.EXPAND, autoCenter: Phaser.Scale.CENTER_BOTH },
     input: { activePointers: 5 },  // varios dedos a la vez (para el jefe final)
-    scene: [EscenaCarga, EscenaTitulo, EscenaPrueba],
+    scene: [EscenaCarga, EscenaTitulo, EscenaBao],
   });
   window.game = game;
 }
