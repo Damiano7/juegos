@@ -189,13 +189,15 @@ class EscenaJefe extends EscenaNivel {
       alImpactar: (p) => this.impactoFase2(p),
       alPerder: () => { if (this.fase === 2) { this.fallos++; Sonido.risaMalvada(); } },
     });
+    this.tweens.add({ targets: this.squishy.img, y: H * 0.5, duration: 400 });
     this.estrella = this.add.image(0, 0, 'chispa').setTint(0xffe14d).setDepth(12).setScale(1.3);
     this.tweens.add({ targets: this.estrella, scale: 1.7, angle: 90, duration: 500, yoyo: true, repeat: -1 });
     this.nuevaEstrella();
   }
 
   nuevaEstrella() {
-    const lugares = [[-130, -160], [130, -160], [0, -280], [-170, -70], [170, -70], [0, -120]];
+    // en la cara y los costados (nunca arriba de todo), para que se pueda apuntar derecho desde abajo
+    const lugares = [[-120, -120], [120, -120], [0, -150], [-165, -60], [165, -60], [0, -60]];
     const [dx, dy] = Phaser.Utils.Array.GetRandom(lugares.filter((l) => !this.lugarEstrella || l !== this.lugarEstrella));
     this.lugarEstrella = [dx, dy];
     this.estrella.setVisible(true).setAlpha(0);
@@ -207,8 +209,16 @@ class EscenaJefe extends EscenaNivel {
     return { x: img.x + this.lugarEstrella[0] * k, y: img.y + this.lugarEstrella[1] * k };
   }
 
-  actualizarFase2() {
-    this.squishy.img.x = this.W / 2 + Math.sin(this.time.now / 1100) * this.W * 0.22;
+  actualizarFase2(dt) {
+    // se mueve de lado a lado; después de cada estrella queda mareado y quieto un ratito
+    this.mareado = Math.max(0, (this.mareado || 0) - dt);
+    if (this.mareado <= 0) {
+      this.vaiven = (this.vaiven || 0) + dt * 0.9 * dif().vel;
+      this.squishy.img.x = this.W / 2 + Math.sin(this.vaiven) * this.W * 0.22;
+      this.squishy.img.setAngle(0);
+    } else {
+      this.squishy.img.setAngle(Math.sin(this.time.now / 70) * 5);   // se tambalea, mareado
+    }
     const p = this.posEstrella();
     this.estrella.setPosition(p.x, p.y);
   }
@@ -216,23 +226,25 @@ class EscenaJefe extends EscenaNivel {
   impactoFase2(p) {
     if (this.fase !== 2) return false;
     const e = this.posEstrella();
-    if (Phaser.Math.Distance.Between(p.img.x, p.img.y, e.x, e.y) < 85) {
+    if (Phaser.Math.Distance.Between(p.img.x, p.img.y, e.x, e.y) < 110) {
+      this.mareado = 1.6 * dif().tiempo;
       this.pegadas++;
       brillitos(this, e.x, e.y, 22);
       Sonido.soltar(); Vibrar.soltar();
       this.squishy.sacudir(1.4);
       this.tweens.add({ targets: this.squishy.img, angle: { from: -10, to: 10 }, duration: 80, yoyo: true, repeat: 2, onComplete: () => this.squishy.img.setAngle(0) });
       if (this.pegadas >= FASE2_ESTRELLAS) { this.terminarFase2(); return true; }
-      this.globo.decir(Phaser.Utils.Array.GetRandom(['¡Ay! ¡Eso dolió!', '¡No vale!', '¡Grrr!']), 1200);
       this.estrella.setVisible(false);
+      this.globo.decir(this.pegadas === 1 ? '¡Lo mareaste! Aprovechá\nque se quedó quieto' : Phaser.Utils.Array.GetRandom(['¡Ay! ¡Eso dolió!', '¡No vale!', '¡Grrr!']), 1500);
       this.time.delayedCall(500, () => this.nuevaEstrella());
       return true;
     }
-    // le pegó a Calabazón pero no a la estrella: rebota
+    // le pegó a Calabazón pero no a la estrella: hace "boing" y el caramelo sigue de largo (no rebota)
     const img = this.squishy.img;
-    if (Phaser.Math.Distance.Between(p.img.x, p.img.y, img.x, img.y + this.squishy.centro.y * img.scaleY) < 190) {
-      Sonido.tono({ tipo: 'sine', de: 200, a: 500, dur: 0.15, vol: 0.15 });
-      p.vy = -Math.abs(p.vy) * 0.4; p.vx *= -0.5;
+    if (!p.tocoCalabaza && Phaser.Math.Distance.Between(p.img.x, p.img.y, img.x, img.y + this.squishy.centro.y * img.scaleY) < 190) {
+      p.tocoCalabaza = true;
+      Sonido.tono({ tipo: 'sine', de: 200, a: 500, dur: 0.15, vol: 0.12 });
+      this.squishy.sacudir(0.3);
     }
     return false;
   }

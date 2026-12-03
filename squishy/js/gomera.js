@@ -4,7 +4,7 @@
 // curva (con gravedad). Mientras se apunta se ven puntitos de guía.
 // =====================================================================
 const GRAVEDAD_GOMERA = 1500;   // qué tanto caen los caramelos
-const FUERZA_GOMERA = 7.2;      // qué tan fuerte salen según cuánto se estira
+const FUERZA_GOMERA = 8.6;      // qué tan fuerte salen según cuánto se estira
 const ESTIRON_MAX = 240;        // cuánto se puede estirar como máximo (px)
 
 class Gomera {
@@ -88,7 +88,7 @@ class Gomera {
     g.clear();
     let x = this.caramelo.x, y = this.caramelo.y;
     for (let k = 0; k < this.guia; k++) {
-      for (let s = 0; s < 3; s++) { x += vx * 0.02; y += vy * 0.02; vy += GRAVEDAD_GOMERA * 0.02; }
+      for (let s = 0; s < 3; s++) { x += vx * 0.02; y += (vy + GRAVEDAD_GOMERA * 0.01) * 0.02; vy += GRAVEDAD_GOMERA * 0.02; }
       g.fillStyle(0xffffff, 0.85 - (k / this.guia) * 0.6); g.fillCircle(x, y, 9);
     }
   }
@@ -121,8 +121,9 @@ class Gomera {
   paso(dt) {
     const W = this.escena.scale.width, H = this.escena.scale.height;
     for (const p of [...this.proyectiles]) {
-      p.vy += GRAVEDAD_GOMERA * dt;
-      p.img.x += p.vx * dt; p.img.y += p.vy * dt;
+      // en pasitos chicos, así la curva es igual en cualquier celular (rápido o lento)
+      const pasos = Math.max(1, Math.ceil(dt / 0.008)), h = dt / pasos;
+      for (let k = 0; k < pasos; k++) { p.img.x += p.vx * h; p.img.y += (p.vy + GRAVEDAD_GOMERA * h / 2) * h; p.vy += GRAVEDAD_GOMERA * h; }
       p.img.angle += 720 * dt;
       if (this.alImpactar(p)) { this.sacar(p); continue; }
       if (p.img.y > H + 100 || p.img.x < -150 || p.img.x > W + 150 || p.img.y < -400) { this.sacar(p); this.alPerder(); }
