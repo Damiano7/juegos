@@ -34,6 +34,7 @@ class EscenaMapa extends Phaser.Scene {
     const donde = this.recien ? NIVELES.findIndex((n) => n.id === this.recien) : Math.min(this.disponible, NIVELES.length - 1);
     this.posRoma = Math.max(0, donde);
     const pr = this.paradas[this.posRoma];
+    Musica.tocar(pr.nivel.zona);
     this.roma = new Roma(this, pr.x - 130, pr.y + 40, 0.34);
     this.roma.spr.setDepth(20);
     this.cameras.main.scrollY = Phaser.Math.Clamp(pr.y - H * 0.6, 0, ALTO - H);
@@ -213,7 +214,7 @@ class EscenaMapa extends Phaser.Scene {
     this.moverCamara(p.y, Math.min(1400, 300 + dist * 0.9));
     this.tweens.add({
       targets: this.roma.spr, x: destX, y: destY, duration: Math.min(1400, 300 + dist * 0.9), ease: 'Sine.InOut',
-      onComplete: () => { anim.remove(); this.roma.spr.setFlipX(false); this.roma.ocupada = false; this.roma.ponerPose('quieta'); this.posRoma = p.i; this.caminando = false; if (luego) luego(); },
+      onComplete: () => { Musica.tocar(p.nivel.zona); anim.remove(); this.roma.spr.setFlipX(false); this.roma.ocupada = false; this.roma.ponerPose('quieta'); this.posRoma = p.i; this.caminando = false; if (luego) luego(); },
     });
     if (desde === p) { /* ya estaba ahí */ }
   }

@@ -6,6 +6,16 @@
 const RADIO_LUZ = 300;   // tamaño de la luz de la linterna (px)
 const RES_OSCURO = 4;    // la oscuridad se dibuja a 1/4 de tamaño (ahorra batería)
 
+// Los escondites de cada zona (x, y en proporción de la pantalla)
+const LUGARES_BUSQUEDA = {
+  pueblo: [{ tipo: 'arbusto', x: 0.22, y: 0.6 }, { tipo: 'buzon', x: 0.52, y: 0.5 }, { tipo: 'tacho', x: 0.8, y: 0.6 },
+    { tipo: 'caja', x: 0.68, y: 0.79 }, { tipo: 'calabaza', x: 0.4, y: 0.75 }],
+  bosque: [{ tipo: 'arbolHueco', x: 0.78, y: 0.55 }, { tipo: 'hongo', x: 0.24, y: 0.58 }, { tipo: 'tronco', x: 0.5, y: 0.66 },
+    { tipo: 'piedra', x: 0.72, y: 0.8 }, { tipo: 'arbusto', x: 0.36, y: 0.82 }],
+  cementerio: [{ tipo: 'cripta', x: 0.5, y: 0.53 }, { tipo: 'lapida', x: 0.2, y: 0.62 }, { tipo: 'arbolSeco', x: 0.82, y: 0.62 },
+    { tipo: 'lapida', x: 0.7, y: 0.82 }, { tipo: 'calabaza', x: 0.36, y: 0.8 }],
+};
+
 class EscenaBusqueda extends Phaser.Scene {
   constructor() { super('busqueda'); }
 
@@ -17,21 +27,13 @@ class EscenaBusqueda extends Phaser.Scene {
     this.encontrado = false;
 
     // ----- La calle del pueblo -----
-    if (!ponerFondo(this, 'busqueda_' + (this.nivel.zona || 'pueblo'))) {
-      fondoNoche(this, { colinas: false, luna: [0.82, 0.12] });
-      const g = this.add.graphics();
-      g.fillStyle(0x2a1e45, 1); g.fillRect(0, H * 0.38, W, H * 0.62);       // vereda
-      g.fillStyle(0x342657, 1);
-      for (let y = H * 0.42; y < H; y += 150) for (let x = (y / 150) % 2 ? 0 : 90; x < W; x += 180) g.fillRect(x, y, 170, 140);
-      g.fillStyle(0x1d1433, 1); g.fillRect(0, H * 0.36, W, H * 0.03);        // cordón
-      this.farol(W * 0.08, H * 0.5);
-    }
+    const zona = this.nivel.zona || 'pueblo';
+    this.zona = zona;
+    Musica.tocar(zona);
+    if (!ponerFondo(this, 'busqueda_' + zona)) this.dibujarZona(zona, W, H);
 
     // ----- Escondites -----
-    const lugares = [
-      { tipo: 'arbusto', x: 0.22, y: 0.6 }, { tipo: 'buzon', x: 0.52, y: 0.5 }, { tipo: 'tacho', x: 0.8, y: 0.6 },
-      { tipo: 'caja', x: 0.68, y: 0.79 }, { tipo: 'calabaza', x: 0.4, y: 0.75 },
-    ];
+    const lugares = LUGARES_BUSQUEDA[zona] || LUGARES_BUSQUEDA.pueblo;
     this.escondites = lugares.map((l) => this.crearEscondite(l.tipo, W * l.x, H * l.y));
     this.elegido = Phaser.Utils.Array.GetRandom(this.escondites);
 
@@ -105,8 +107,73 @@ class EscenaBusqueda extends Phaser.Scene {
       g.fillStyle(0x5c8f2a, 1); g.fillRect(-10, -190, 20, 40);
       alto = 165; ancho = 250; ojoX = 60;
     }
+    else if (tipo === 'hongo') {
+      g.fillStyle(0xf3e7cf, 1); g.fillRoundedRect(-40, -140, 80, 140, 20);
+      g.fillStyle(0xd23b6a, 1); g.fillEllipse(0, -150, 260, 140); g.fillRect(-130, -150, 260, 20);
+      g.fillStyle(0xffffff, 0.9); for (const [dx, dy, r] of [[-60, -170, 18], [20, -190, 14], [70, -160, 16], [-10, -150, 10]]) g.fillCircle(dx, dy, r);
+      alto = 215; ancho = 260; ojoX = -30;
+    } else if (tipo === 'tronco') {
+      g.fillStyle(0x6b4226, 1); g.fillRoundedRect(-150, -110, 300, 110, 50);
+      g.fillStyle(0x8a5a3b, 1); g.fillEllipse(130, -55, 70, 110);
+      g.lineStyle(5, 0x4a2c16, 1); g.strokeEllipse(130, -55, 40, 70); g.lineBetween(-120, -70, 60, -70);
+      alto = 115; ancho = 300; ojoX = -40;
+    } else if (tipo === 'arbolHueco') {
+      g.fillStyle(0x5a3820, 1); g.fillRect(-70, -320, 140, 320);
+      g.fillStyle(0x1e4a3a, 1); g.fillCircle(0, -340, 120); g.fillCircle(-90, -300, 80); g.fillCircle(90, -300, 80);
+      g.fillStyle(0x1a0d06, 1); g.fillEllipse(0, -150, 70, 100);
+      alto = 200; ancho = 200; ojoX = 0;
+    } else if (tipo === 'piedra') {
+      g.fillStyle(0x6f6a88, 1); g.fillEllipse(0, -70, 260, 150);
+      g.fillStyle(0x8c87a8, 1); g.fillEllipse(-30, -95, 140, 60);
+      alto = 140; ancho = 260; ojoX = 20;
+    } else if (tipo === 'lapida') {
+      g.fillStyle(0x8a84a8, 1); g.fillRoundedRect(-90, -230, 180, 230, { tl: 90, tr: 90, bl: 6, br: 6 });
+      g.fillStyle(0x6b6488, 1); g.fillRect(-10, -190, 20, 90); g.fillRect(-40, -165, 80, 20);
+      g.fillStyle(0xff7eb6, 1); g.fillCircle(-50, -10, 14); g.fillCircle(55, -8, 12);
+      alto = 230; ancho = 190; ojoX = 0;
+    } else if (tipo === 'cripta') {
+      g.fillStyle(0x5c567a, 1); g.fillRect(-130, -230, 260, 230);
+      g.fillStyle(0x4a4466, 1); g.fillTriangle(-150, -230, 150, -230, 0, -320);
+      g.fillStyle(0x1d1830, 1); g.fillRoundedRect(-50, -150, 100, 150, { tl: 50, tr: 50, bl: 0, br: 0 });
+      alto = 300; ancho = 280; ojoX = 0;
+    } else if (tipo === 'arbolSeco') {
+      g.lineStyle(30, 0x3a2a3a, 1); g.lineBetween(0, 0, 0, -260);
+      g.lineStyle(18, 0x3a2a3a, 1); g.lineBetween(0, -180, -110, -290); g.lineBetween(0, -220, 100, -320); g.lineBetween(-60, -240, -40, -340);
+      g.fillStyle(0x3a2a3a, 1); g.fillEllipse(0, -10, 120, 40);
+      alto = 270; ancho = 240; ojoX = 0;
+    }
     cont.add(g);
     return { tipo, cont, x, y, alto, ancho, ojoX };
+  }
+
+  // Piso y decorado de cada zona (cuando no hay imagen de fondo)
+  dibujarZona(zona, W, H) {
+    fondoNoche(this, { colinas: false, luna: [0.82, 0.12] });
+    const g = this.add.graphics();
+    if (zona === 'bosque') {
+      for (let k = 0; k < 7; k++) {   // pinos al fondo
+        const x = k * W / 6, y = H * 0.4;
+        g.fillStyle(0x163a2d, 1); g.fillTriangle(x - 110, y, x + 110, y, x, y - 380);
+        g.fillStyle(0x1e4a3a, 1); g.fillTriangle(x - 80, y - 120, x + 80, y - 120, x, y - 420);
+      }
+      g.fillStyle(0x22402f, 1); g.fillRect(0, H * 0.38, W, H * 0.62);
+      g.fillStyle(0x2c5039, 1);
+      for (let k = 0; k < 40; k++) { const x = (k * 137) % W, y = H * 0.42 + ((k * 89) % (H * 0.56)); g.fillTriangle(x - 14, y, x + 14, y, x, y - 34); }
+    } else if (zona === 'cementerio') {
+      g.fillStyle(0x2a2440, 1);
+      for (let k = 0; k < 6; k++) { const x = W * (0.08 + k * 0.17); g.fillRoundedRect(x - 40, H * 0.3, 80, 110, { tl: 40, tr: 40, bl: 0, br: 0 }); }
+      g.fillStyle(0x1d1830, 1); for (let x = 0; x < W; x += 60) g.fillRect(x, H * 0.33, 10, 120);
+      g.fillRect(0, H * 0.35, W, 10);
+      g.fillStyle(0x3a3550, 1); g.fillRect(0, H * 0.38, W, H * 0.62);
+      g.fillStyle(0xc9b8ff, 0.08);
+      for (let k = 0; k < 8; k++) g.fillEllipse((k * 197) % W, H * 0.45 + k * H * 0.07, 500, 90);   // niebla
+    } else {
+      g.fillStyle(0x2a1e45, 1); g.fillRect(0, H * 0.38, W, H * 0.62);       // vereda
+      g.fillStyle(0x342657, 1);
+      for (let y = H * 0.42; y < H; y += 150) for (let x = (y / 150) % 2 ? 0 : 90; x < W; x += 180) g.fillRect(x, y, 170, 140);
+      g.fillStyle(0x1d1433, 1); g.fillRect(0, H * 0.36, W, H * 0.03);        // cordón
+      this.farol(W * 0.08, H * 0.5);
+    }
   }
 
   farol(x, y) {
@@ -177,7 +244,11 @@ class EscenaBusqueda extends Phaser.Scene {
     // No estaba ahí: se mueve un poquito y algo gracioso
     Sonido.plop(); Vibrar.toque();
     this.tweens.add({ targets: e.cont, angle: { from: -5, to: 5 }, duration: 70, yoyo: true, repeat: 3, onComplete: () => e.cont.setAngle(0) });
-    const frases = { arbusto: '¡Miau! Era un gatito', tacho: 'Sólo hay basura...', buzon: 'Sólo cartas', caja: 'Está vacía', calabaza: 'Es una calabaza común' };
+    const frases = {
+      arbusto: '¡Miau! Era un gatito', tacho: 'Sólo hay basura...', buzon: 'Sólo cartas', caja: 'Está vacía', calabaza: 'Es una calabaza común',
+      hongo: '¡Es un hongo que brilla!', tronco: 'Sólo hay hormiguitas', arbolHueco: 'Hay un búho durmiendo', piedra: 'Es una piedra',
+      lapida: 'Sólo flores', cripta: '¡Puaj, telarañas!', arbolSeco: 'Sólo ramitas',
+    };
     this.globo.decir(frases[e.tipo] + '\n¡Seguí las huellas!', 1900);
   }
 

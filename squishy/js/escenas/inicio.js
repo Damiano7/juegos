@@ -25,6 +25,7 @@ class EscenaTitulo extends Phaser.Scene {
   create() {
     const W = this.scale.width, H = this.scale.height;
     fondoNoche(this, { imagen: 'titulo' });
+    Musica.tocar('titulo');
 
     // ----- Título -----
     const roma = this.add.text(W / 2, H * 0.14, 'ROMA', estiloTexto(210, COLORES.amarillo, '#5a1f00')).setOrigin(0.5);

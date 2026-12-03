@@ -81,3 +81,40 @@ const Vibrar = {
   soltar() { this.v([40, 40, 40]); },
   transformar() { this.v([90, 60, 90, 60, 250]); },
 };
+
+// =====================================================================
+// MÚSICA: una melodía cortita y suave que se repite, distinta en cada zona.
+// Se fabrica sola (sin archivos). Se apaga con el botón de sonido.
+// =====================================================================
+const Musica = {
+  zona: null, timer: null, paso: 0,
+  // notas en semitonos desde la nota base · tiempo de cada nota en ms
+  TEMAS: {
+    titulo: { base: 261.6, ms: 280, tipo: 'triangle', notas: [0, 3, 7, 6, 5, 3, 0, -2, 0, 3, 7, 10, 12, 10, 7, 3] },
+    pueblo: { base: 261.6, ms: 300, tipo: 'triangle', notas: [0, 4, 7, 4, 9, 7, 4, 2, 0, 4, 7, 12, 9, 7, 4, 7] },
+    bosque: { base: 220.0, ms: 340, tipo: 'sine', notas: [0, 3, 7, 10, 7, 3, 5, 3, 0, 3, 7, 12, 10, 7, 5, 3] },
+    cementerio: { base: 293.7, ms: 360, tipo: 'sine', notas: [0, 7, 12, 7, 3, 7, 10, 7, 0, 7, 12, 15, 14, 12, 10, 7] },
+    castillo: { base: 196.0, ms: 260, tipo: 'square', notas: [0, 3, 6, 3, 0, 3, 7, 6, 0, 3, 6, 10, 9, 6, 3, 1] },
+  },
+  tocar(zona) {
+    if (!this.TEMAS[zona]) zona = 'pueblo';
+    if (this.zona === zona) return;
+    this.parar();
+    this.zona = zona; this.paso = 0;
+    this.siguiente();
+  },
+  parar() { clearTimeout(this.timer); this.zona = null; },
+  siguiente() {
+    const t = this.TEMAS[this.zona];
+    if (!t) return;
+    const c = Sonido.ctx;
+    if (Sonido.activo && c && c.state === 'running' && !document.hidden) {
+      const n = t.notas[this.paso % t.notas.length];
+      const f = t.base * Math.pow(2, n / 12);
+      Sonido.tono({ tipo: t.tipo, de: f, a: f * 0.998, dur: t.ms / 1000 * 1.6, vol: t.tipo === 'square' ? 0.018 : 0.04, filtro: 1800 });
+      if (this.paso % 8 === 0) Sonido.tono({ tipo: 'sine', de: t.base / 2, a: t.base / 2, dur: t.ms / 1000 * 3.5, vol: 0.05 });
+    }
+    this.paso++;
+    this.timer = setTimeout(() => this.siguiente(), t.ms);
+  },
+};

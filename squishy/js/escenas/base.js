@@ -15,6 +15,7 @@ class EscenaNivel extends Phaser.Scene {
     this.ganado = false;
     this.ocupado = false;
     fondoNoche(this, { luna, imagen: 'nivel_' + nivelId });
+    Musica.tocar(this.nivel.zona);
 
     iconoCasa(this, 90, 90, () => irAEscena(this, 'mapa'));
     iconoSonido(this, W - 90, 90);

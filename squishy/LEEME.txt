@@ -1,6 +1,6 @@
 ROMA Y LOS SQUISHIES
 ====================
-Juego para celular (Android), en vertical. Hecho: Fase 1 (mapa, linterna, estante y los 3 squishies del Pueblo).
+Juego para celular (Android), en vertical. Hecho: Fases 1 y 2 (mapa, linterna, estante y 7 squishies: Pueblo, Bosque y Cementerio).
 
 CÓMO ABRIRLO
 - En la PC con XAMPP: http://localhost/juegos/squishy/
@@ -33,6 +33,15 @@ CÓMO SE JUEGA
 - Nivel 3, Manteca Derretida ("Untar tostadas"): frotar la tostada con el dedo hasta llenar
   la barra "untada" antes de que el termómetro se ponga azul. La Manteca escupe baba violeta:
   donde cae hay que volver a untar. Cada tostada lista llena un corazón.
+- Nivel 4, Gatito Vampiro ("Memoria de colores"): se prenden almohadones de colores en un orden;
+  tocarlos igual. Cada vez más largo y rápido. En la última, los almohadones se mezclan.
+- Nivel 5, Murciélago Squish ("Lazo"): dibujar con el dedo una vuelta alrededor del murciélago.
+  Vuela cada vez más rápido y al final hace piques.
+- Nivel 6, Gelatina Zombi ("Revienta-burbujas"): tocar las gelatinitas verdes que salen de las
+  tumbas antes de que se escondan. Desde la mitad salen amigos rescatados: ¡a ellos no!
+- Nivel 7, Arañita Blandita ("Telaraña"): pasar el dedo por los hilos para cortarlos y liberar a
+  los 5 amigos de los capullos. La araña vuelve a tejer; si el dedo la toca, teje uno al toque.
+- Música: cada zona tiene su melodía (js/sonido.js, Musica). Se apaga con el botón de sonido.
 - El progreso se guarda solo en el celular.
 
 CUANDO SE CAMBIA ALGO Y SE VUELVE A SUBIR
@@ -54,7 +63,9 @@ PARA TOCAR COSAS (carpeta js/)
                  tamaño de la zona verde, si se mueve, si se vuelve invisible).
 - escenas/dumpling.js : VENDAS_DUMPLING (cantidad de vendas) y cuándo salen las arañas.
 - escenas/manteca.js  : RONDAS_MANTECA (segundos por tostada y gotas de baba), META_UNTADA.
-- escenas/mapa.js, busqueda.js, estante.js : el mapa, la linterna y el cuarto.
+- escenas/gatito.js, murcielago.js, gelatina.js, arana.js : niveles 4 a 7 (la dificultad está
+                 arriba de cada archivo: RONDAS_GATITO, RONDAS_MURCIELAGO, RONDAS_GELATINA...).
+- escenas/mapa.js, busqueda.js, estante.js : el mapa, la linterna (LUGARES_BUSQUEDA por zona) y el cuarto.
 - sonido.js    : los sonidos (se fabrican solos, no hay archivos de audio).
 - ui.js        : fondo de noche, botones, globos de diálogo, brillitos.
 - arte/fondos/ : fondos dibujados (jpg 1080 x 1920). El juego los detecta solo: si una imagen

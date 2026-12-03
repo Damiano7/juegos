@@ -11,6 +11,7 @@ class EscenaEstante extends Phaser.Scene {
     const W = this.scale.width, H = this.scale.height;
     this.W = W; this.H = H;
     this.vivo = null;
+    Musica.tocar('titulo');
 
     // ----- El cuarto (imagen dibujada si está; si no, por código) -----
     const g = this.add.graphics();
@@ -178,5 +179,9 @@ const PERSONALIDADES = {
   bao: { anim: 'estirar', tono: 520, frases: ['Zzz... ¿eh? ¡Hola!', '¡Me despertaste!', 'Soy suavecito', '*bostezo*'] },
   dumpling: { anim: 'rebotes', tono: 660, frases: ['¡Boing boing!', '¡Ya no soy momia!', '¡Cosquillas!', '¡Jiji!'] },
   manteca: { anim: 'derretir', tono: 440, frases: ['¡No me derritas!', '¿Hay tostadas?', '¡Soy re untable!', '¡Ay, qué calor!'] },
+  gatito: { anim: 'rebotes', tono: 880, frases: ['¡Miau!', '¡Ya no soy vampiro!', 'Prrr... prrr', '¡Rosa, celeste y verde!'] },
+  murcielago: { anim: 'girar', tono: 990, frases: ['¡Iiih, iiih!', '¡Mirá cómo vuelo!', 'Zzz... de día duermo', '¡Al revés es mejor!'] },
+  gelatina: { anim: 'derretir', tono: 360, frases: ['¡Bloop!', '¡Soy de frutilla!', '¡Tiemblo de alegría!', 'Wobble wobble'] },
+  arana: { anim: 'rebotes', tono: 760, frases: ['¡Te tejo un corazón!', '¡Ocho abrazos!', '¡Qué lindo moño!', '¡Hola, Roma!'] },
   otro: { anim: 'girar', tono: 600, frases: ['¡Hola, Roma!', '¡Gracias!'] },
 };

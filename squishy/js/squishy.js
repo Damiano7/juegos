@@ -32,6 +32,12 @@ const FORMAS = {
     return arriba ? r * (1 + 0.035 * Math.cos(ang * 14) * Math.min(1, -Math.sin(ang) * 1.5)) : r;
   },
   circulo: () => 180,
+  // Gatito: redondito (las orejas se dibujan aparte)
+  gatito: superelipse(190, 165, 2.3),
+  // Bolita chica (murciélago y arañita)
+  bolita: superelipse(150, 140, 2.1),
+  // Gelatina: molde con canaletas
+  gelatina: (ang) => superelipse(185, 170, 3.2)(ang) * (1 + 0.035 * Math.cos(ang * 10)),
 };
 
 // ---------- Apariencias (forma Halloween y forma normal) ----------
@@ -64,6 +70,38 @@ const APARIENCIAS = {
   misterio: {
     forma: 'circulo', base: '#3d2470', claro: '#6b4aa8', oscuro: '#22113f', linea: '#150829',
     alpha: 0.9, cara: 'misterio', extras: [],
+  },
+  gatito_halloween: {
+    forma: 'gatito', base: '#6a5a8a', claro: '#a99cc8', oscuro: '#3c2f5c', linea: '#22173a',
+    alpha: 1, cara: 'malo', extras: ['capa', 'orejas', 'tricolor', 'bigotes'], tri: ['#4f6f86', '#5c7a52'],
+  },
+  gatito_normal: {
+    forma: 'gatito', base: '#ff9fc8', claro: '#ffe0ef', oscuro: '#e46a9e', linea: '#a33a6a',
+    alpha: 1, cara: 'feliz', extras: ['orejas', 'tricolor', 'bigotes'], tri: ['#8fdcf5', '#a6ec8f'],
+  },
+  murcielago_halloween: {
+    forma: 'bolita', base: '#5b3a8a', claro: '#9b7ad0', oscuro: '#331d57', linea: '#1c0d33',
+    alpha: 1, cara: 'malo', extras: ['alas', 'orejas'],
+  },
+  murcielago_normal: {
+    forma: 'bolita', base: '#c9a7ff', claro: '#f1e6ff', oscuro: '#9b7ad0', linea: '#5b3a8a',
+    alpha: 1, cara: 'dormido', extras: ['alas', 'orejas'],
+  },
+  gelatina_halloween: {
+    forma: 'gelatina', base: '#7fc97a', claro: '#d4f5c4', oscuro: '#3f8a45', linea: '#1f4a24',
+    alpha: 0.9, cara: 'malo', extras: ['puntadas'],
+  },
+  gelatina_normal: {
+    forma: 'gelatina', base: '#ff5a7a', claro: '#ffc2cf', oscuro: '#d12a50', linea: '#8a1530',
+    alpha: 0.88, cara: 'feliz', extras: [],
+  },
+  arana_halloween: {
+    forma: 'bolita', base: '#3a2a4a', claro: '#76628c', oscuro: '#1c1226', linea: '#0e0816',
+    alpha: 1, cara: 'malo', extras: ['patas'],
+  },
+  arana_normal: {
+    forma: 'bolita', base: '#ffa6cf', claro: '#ffe3f0', oscuro: '#e06a9e', linea: '#a33a6a',
+    alpha: 1, cara: 'feliz', extras: ['patas', 'monito'],
   },
   manteca_normal: {
     forma: 'cubo', base: '#ffe37a', claro: '#fff8d2', oscuro: '#f2c440', linea: '#b88a12',
@@ -253,6 +291,10 @@ class Squishy {
     ctx.beginPath(); ctx.ellipse(PISO_X, PISO_Y + 6, A * 0.95, 18, 0, 0, Math.PI * 2); ctx.fill();
 
     if (ap.extras.includes('charco')) this.dibujarCharco(ctx, A);
+    if (ap.extras.includes('capa')) this.dibujarCapa(ctx, P, cx, cy, A, B);
+    if (ap.extras.includes('alas')) this.dibujarAlas(ctx, cx, cy, A, B);
+    if (ap.extras.includes('patas')) this.dibujarPatas(ctx, cx, cy, A, B);
+    if (ap.extras.includes('orejas')) this.dibujarOrejas(ctx, P, cx, cy);
 
     // Cuerpo con degradé (luz arriba a la izquierda)
     ctx.save();
@@ -268,6 +310,8 @@ class Squishy {
     this.camino(ctx, P); ctx.clip();
     if (ap.extras.includes('gajos')) this.dibujarGajos(ctx, cx, cy, A, B);
     if (ap.extras.includes('pliegues')) this.dibujarPliegues(ctx, P, cx, cy, A, B);
+    if (ap.extras.includes('tricolor')) this.dibujarTricolor(ctx, cx, cy, A, B);
+    if (ap.extras.includes('puntadas')) this.dibujarPuntadas(ctx, cx, cy, A, B);
     ctx.restore();
 
     // Contorno
@@ -280,11 +324,13 @@ class Squishy {
     ctx.beginPath(); ctx.ellipse(cx - A * 0.28, cy - B * 0.68, A * 0.04, B * 0.035, 0, 0, Math.PI * 2); ctx.fill();
 
     if (ap.extras.includes('baba')) this.dibujarBaba(ctx, P, cx, cy, A, B);
+    if (ap.extras.includes('monito')) this.dibujarMonito(ctx, P);
     if (ap.extras.includes('cabito')) this.dibujarCabito(ctx, P);
     if (ap.extras.includes('sombrero')) this.dibujarSombrero(ctx, P);
     if (ap.extras.includes('rulito')) this.dibujarRulito(ctx, P);
 
     this.dibujarCara(ctx, cx, cy + B * 0.12, A, B);
+    if (ap.extras.includes('bigotes')) this.dibujarBigotes(ctx, cx, cy + B * 0.12, A);
     this.tex.refresh();
   }
 
@@ -435,6 +481,111 @@ class Squishy {
     ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
     ctx.beginPath(); ctx.ellipse(top.x - A * 0.1, top.y + 6, 14, 6, -0.3, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ---------- Detalles de los squishies del Bosque y el Cementerio ----------
+  dibujarOrejas(ctx, P, cx, cy) {
+    const ap = this.ap;
+    for (const i of [4, N_PUNTOS - 4]) {
+      const a = P[(i - 3 + N_PUNTOS) % N_PUNTOS], b = P[(i + 3) % N_PUNTOS], m = P[i];
+      const dx = m.x - cx, dy = m.y - cy, d = Math.hypot(dx, dy) || 1;
+      const punta = { x: m.x + (dx / d) * 85, y: m.y + (dy / d) * 85 };
+      ctx.fillStyle = ap.base; ctx.strokeStyle = ap.linea; ctx.lineWidth = 7; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(punta.x, punta.y); ctx.lineTo(b.x, b.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = ap.extras.includes('tricolor') ? '#ffc2dc' : ap.claro;
+      ctx.beginPath(); ctx.moveTo(m.x + (a.x - m.x) * 0.5, m.y + (a.y - m.y) * 0.5); ctx.lineTo(m.x + (dx / d) * 55, m.y + (dy / d) * 55);
+      ctx.lineTo(m.x + (b.x - m.x) * 0.5, m.y + (b.y - m.y) * 0.5); ctx.closePath(); ctx.fill();
+    }
+  }
+
+  dibujarCapa(ctx, P, cx, cy, A, B) {
+    // capa de vampiro roja, con cuello alto
+    ctx.fillStyle = '#b3123a'; ctx.strokeStyle = '#5c0a1f'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - A * 0.75, cy - B * 0.55); ctx.lineTo(cx - A * 1.05, cy - B * 1.05);
+    ctx.lineTo(cx - A * 0.35, cy - B * 0.75); ctx.lineTo(cx + A * 0.35, cy - B * 0.75);
+    ctx.lineTo(cx + A * 1.05, cy - B * 1.05); ctx.lineTo(cx + A * 0.75, cy - B * 0.55);
+    ctx.quadraticCurveTo(cx + A * 1.35, cy + B * 0.6, cx + A * 1.15, PISO_Y - 4);
+    ctx.lineTo(cx - A * 1.15, PISO_Y - 4);
+    ctx.quadraticCurveTo(cx - A * 1.35, cy + B * 0.6, cx - A * 0.75, cy - B * 0.55);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+
+  dibujarAlas(ctx, cx, cy, A, B) {
+    const aleteo = Math.sin(this.t * 9) * 0.25;
+    for (const lado of [-1, 1]) {
+      ctx.save();
+      ctx.translate(cx + lado * A * 0.6, cy - B * 0.1);
+      ctx.rotate(lado * aleteo);
+      ctx.scale(lado, 1);
+      ctx.fillStyle = this.ap.oscuro; ctx.strokeStyle = this.ap.linea; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, -40); ctx.quadraticCurveTo(110, -150, 230, -90);
+      ctx.quadraticCurveTo(210, -40, 225, 10); ctx.quadraticCurveTo(180, -5, 160, 40);
+      ctx.quadraticCurveTo(120, 10, 90, 55); ctx.quadraticCurveTo(60, 20, 20, 50);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(10, -30); ctx.lineTo(225, -85); ctx.moveTo(10, -30); ctx.lineTo(160, 35); ctx.moveTo(10, -30); ctx.lineTo(90, 50); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  dibujarPatas(ctx, cx, cy, A, B) {
+    ctx.strokeStyle = this.ap.linea; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const lado of [-1, 1]) {
+      for (let k = 0; k < 4; k++) {
+        const mueve = Math.sin(this.t * 7 + k * 1.3 + (lado > 0 ? 1 : 0)) * 8;
+        const ang = -0.75 + k * 0.5;                      // las patas se abren en abanico
+        const x0 = cx + lado * A * 0.55, y0 = cy - B * 0.15 + k * B * 0.18;
+        const rx = x0 + lado * Math.cos(ang) * 105, ry = y0 + Math.sin(ang) * 105 - 55 + mueve;   // rodilla
+        const px = rx + lado * Math.cos(ang + 0.8) * 95, py = ry + Math.sin(ang + 0.8) * 95 + 35;  // punta
+        ctx.beginPath();
+        ctx.moveTo(x0, y0); ctx.lineTo(rx, ry); ctx.lineTo(px, Math.min(py, PISO_Y - 6));
+        ctx.stroke();
+      }
+    }
+  }
+
+  dibujarTricolor(ctx, cx, cy, A, B) {
+    // manchas de color, como el squishy de Roma (rosa, celeste y verde)
+    const [c1, c2] = this.ap.tri;
+    ctx.fillStyle = c1; ctx.globalAlpha = 0.95;
+    ctx.beginPath(); ctx.ellipse(cx - A * 0.85, cy - B * 0.2, A * 0.55, B * 0.95, 0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = c2;
+    ctx.beginPath(); ctx.ellipse(cx + A * 0.55, cy + B * 0.95, A * 0.75, B * 0.45, -0.15, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  dibujarPuntadas(ctx, cx, cy, A, B) {
+    // costura de zombi cruzada
+    ctx.strokeStyle = '#1f4a24'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    const x0 = cx + A * 0.15, y0 = cy - B * 0.85, x1 = cx + A * 0.75, y1 = cy - B * 0.25;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    for (let k = 1; k < 5; k++) {
+      const x = x0 + (x1 - x0) * k / 5, y = y0 + (y1 - y0) * k / 5;
+      ctx.beginPath(); ctx.moveTo(x - 16, y + 14); ctx.lineTo(x + 16, y - 14); ctx.stroke();
+    }
+  }
+
+  dibujarMonito(ctx, P) {
+    const top = P[0];
+    ctx.save(); ctx.translate(top.x + 40, top.y + 30); ctx.rotate(0.25);
+    ctx.fillStyle = '#ff4f9a'; ctx.strokeStyle = '#a3175a'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-60, -34); ctx.lineTo(-60, 34); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(60, -34); ctx.lineTo(60, 34); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  dibujarBigotes(ctx, cx, cy, A) {
+    ctx.strokeStyle = this.ap.linea; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    const esc = A / 200;
+    for (const lado of [-1, 1]) for (const k of [-1, 0, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + lado * 70 * esc, cy + 30 * esc + k * 12);
+      ctx.lineTo(cx + lado * 150 * esc, cy + 22 * esc + k * 22);
+      ctx.stroke();
+    }
   }
 
   dibujarCharco(ctx, A) {
