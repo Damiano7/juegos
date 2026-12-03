@@ -1,6 +1,6 @@
 ROMA Y LOS SQUISHIES
 ====================
-Juego para celular (Android), en vertical. Hecho: base técnica, Roma y el Nivel 1 (Bao Fantasma).
+Juego para celular (Android), en vertical. Hecho: Fase 1 (mapa, linterna, estante y los 3 squishies del Pueblo).
 
 CÓMO ABRIRLO
 - En la PC con XAMPP: http://localhost/juegos/squishy/
@@ -15,12 +15,23 @@ INSTALARLO EN EL CELULAR DE ROMA (para que quede como app y ande sin internet)
 
 CÓMO SE JUEGA
 - Pantalla de título: tocar a Roma (festeja), apretar a Calabazón (se ríe), ¡JUGAR!
+- Mapa: deslizar para arriba y abajo. Tocar un squishy embrujado: Roma camina hasta ahí.
+  Los que ya rescataste se pueden volver a jugar (van directo al juego, sin linterna).
+- Búsqueda con linterna: mover el dedo alumbra. Seguir las huellas de baba violeta y
+  tocar el lugar donde está escondido (a veces se ven sus ojitos rojos).
+- Mi estante: los rescatados aparecen en el cuarto de Roma y se pueden apretar.
 - Nivel 1, Bao Fantasma ("Apretón justo"): mantener apretado al fantasma hace subir la
   barra de fuerza. Hay que SOLTAR cuando está en la zona verde.
   Antes de lo verde = muy flojito. Si la barra llega arriba = se escapa y aparece en otro lado.
   Cada acierto llena un corazón; con 5 se desembruja. Cada vez es más difícil:
   barra más rápida, zona verde más chica, después se mueve y al final se vuelve invisible.
-  Estrellas: 0-1 errores = 3, 2-4 errores = 2, más = 1.
+  Estrellas: 0-1 errores = 3, 2-4 errores = 2, más = 1 (igual en todos los niveles).
+- Nivel 2, Dumpling Momia ("Desvendar"): agarrar la puntita brillante de cada venda y
+  arrastrarla a lo largo para desenrollarla. Después aparecen arañitas: si el dedo toca una,
+  la venda se enrolla de nuevo un poco. Desde la mitad, la momia se mueve.
+- Nivel 3, Manteca Derretida ("Untar tostadas"): frotar la tostada con el dedo hasta llenar
+  la barra "untada" antes de que el termómetro se ponga azul. La Manteca escupe baba violeta:
+  donde cae hay que volver a untar. Cada tostada lista llena un corazón.
 - El progreso se guarda solo en el celular.
 
 CUANDO SE CAMBIA ALGO Y SE VUELVE A SUBIR
@@ -36,8 +47,13 @@ PARA TOCAR COSAS (carpeta js/)
 - roma.js      : el dibujo de Roma. Colores en COLORES_ROMA (pelo, remera, zapatillas...).
 - squishy.js   : el efecto blandito y cómo es cada squishy (APARIENCIAS: colores y carita
                  de la forma Halloween y de la forma normal).
+- niveles.js   : el orden de los niveles en el mapa (listo: true = ya se puede jugar).
+- escenas/base.js : lo común de todos los niveles (corazones, estrellas, transformación).
 - escenas/bao.js : RONDAS_BAO = la dificultad de cada corazón (velocidad de la barra,
                  tamaño de la zona verde, si se mueve, si se vuelve invisible).
+- escenas/dumpling.js : VENDAS_DUMPLING (cantidad de vendas) y cuándo salen las arañas.
+- escenas/manteca.js  : RONDAS_MANTECA (segundos por tostada y gotas de baba), META_UNTADA.
+- escenas/mapa.js, busqueda.js, estante.js : el mapa, la linterna y el cuarto.
 - sonido.js    : los sonidos (se fabrican solos, no hay archivos de audio).
 - ui.js        : fondo de noche, botones, globos de diálogo, brillitos.
 - guardado.js  : progreso guardado. Para empezar de cero: en la consola, Guardado.borrarTodo()

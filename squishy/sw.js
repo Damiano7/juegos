@@ -5,13 +5,14 @@
 // Al subir cambios, subir VERSION (y VERSION_JUEGO en js/main.js, que se ve
 // en la pantalla de título para saber qué versión está corriendo).
 // =====================================================================
-const VERSION = 4;
+const VERSION = 5;
 const CACHE = 'roma-squishies-v' + VERSION;
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest',
   'lib/phaser.min.js', 'lib/fuentes/fredoka-latin-600-normal.woff2', 'lib/fuentes/fredoka-latin-700-normal.woff2',
   'js/sonido.js', 'js/guardado.js', 'js/ui.js', 'js/squishy.js', 'js/roma.js',
-  'js/escenas/inicio.js', 'js/escenas/bao.js', 'js/main.js',
+  'js/niveles.js', 'js/escenas/inicio.js', 'js/escenas/base.js', 'js/escenas/mapa.js', 'js/escenas/busqueda.js',
+  'js/escenas/estante.js', 'js/escenas/bao.js', 'js/escenas/dumpling.js', 'js/escenas/manteca.js', 'js/main.js',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-maskable-512.png',
 ];
 

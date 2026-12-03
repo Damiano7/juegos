@@ -18,27 +18,13 @@ const RONDAS_BAO = [
   { llenado: 0.95, zona: 0.13, mueve: 1.6, invisible: true },
 ];
 
-class EscenaBao extends Phaser.Scene {
+class EscenaBao extends EscenaNivel {
   constructor() { super('bao'); }
 
   create() {
-    const W = this.scale.width, H = this.scale.height;
-    this.W = W; this.H = H;
+    this.montar({ nivelId: 'bao', numero: 1 });
     this.ronda = 0;
-    this.fallos = 0;
-    this.ganado = false;
-    this.ocupado = false;     // durante animaciones no se puede apretar
-    fondoNoche(this, { luna: [0.16, 0.33] });
-
-    // ----- Arriba -----
-    iconoCasa(this, 90, 90, () => irAEscena(this, 'titulo'));
-    iconoSonido(this, W - 90, 90);
-    this.add.text(W / 2, H * 0.12, 'Nivel 1\nBao Fantasma', estiloTexto(76, COLORES.amarillo, '#5a1f00', { lineSpacing: -10 })).setOrigin(0.5);
-    this.corazones = [];
-    const sep = 150, x0 = W / 2 - (sep * (RONDAS_BAO.length - 1)) / 2;
-    for (let i = 0; i < RONDAS_BAO.length; i++) {
-      this.corazones.push(this.add.image(x0 + i * sep, H * 0.215, 'corazon').setScale(1.1).setTint(0x4a3070));
-    }
+    const W = this.W, H = this.H;
 
     // ----- Barra de presión (a la derecha) -----
     this.barra = { x: W - 120, y0: H * 0.72, y1: H * 0.34, ancho: 92 };
@@ -54,14 +40,12 @@ class EscenaBao extends Phaser.Scene {
     this.squishy.alSoltar = () => this.soltado();
     this.flota = this.tweens.add({ targets: this.squishy.img, y: this.baseY - 25, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
 
-    // ----- Roma ayuda -----
-    this.roma = new Roma(this, W * 0.17, H * 0.985, 0.62);
-    this.globo = new Globo(this, W * 0.56, H * 0.8, 700, true);
     this.time.delayedCall(400, () => this.globo.decir('Mantené apretado y soltá\ncuando la barra esté en lo verde'));
 
     this.prepararRonda();
-    this.events.on('update', () => this.actualizar());
-    entrarConFundido(this);
+    const alActualizar = () => this.actualizar();
+    this.events.on('update', alActualizar);
+    this.events.once('shutdown', () => this.events.off('update', alActualizar));
   }
 
   // ---------- Rondas ----------
@@ -136,13 +120,10 @@ class EscenaBao extends Phaser.Scene {
   }
 
   acierto() {
-    const c = this.corazones[this.ronda++];
-    c.clearTint().setTint(0xff7eb6);
-    this.tweens.add({ targets: c, scale: { from: 1.8, to: 1.1 }, duration: 380, ease: 'Back.Out' });
-    brillitos(this, c.x, c.y, 12);
+    this.ronda++;
+    const completo = this.llenarCorazon();
     brillitos(this, this.barra.x, this.barra.y0 - (this.zona.desde + this.zona.hasta) / 2 * (this.barra.y0 - this.barra.y1), 10, [0x7dff9a, 0xffffff]);
-    Sonido.corazon();
-    if (this.ronda >= RONDAS_BAO.length) { this.transformar(); return; }
+    if (completo) { this.transformar(); return; }
     const frases = ['¡Justo!', '¡Perfecto!', '¡Ahora se mueve!\n¡Atrapalo!', '¡Cuidado, se vuelve\ninvisible!'];
     this.globo.decir(frases[this.ronda - 1], 1900);
     if (this.ronda === 2) this.roma.sorprenderse();
@@ -215,55 +196,10 @@ class EscenaBao extends Phaser.Scene {
 
   // ---------- Ganar ----------
   transformar() {
-    this.ganado = true;
-    const s = this.squishy, W = this.W, H = this.H;
-    s.habilitado = false;
-    this.globo.ocultar();
-    this.flota.stop();
     if (this.mueveTween) this.mueveTween.stop();
     if (this.invisibleEv) this.invisibleEv.remove();
     this.gBarra.setVisible(false);
     this.etiquetaBarra.setVisible(false);
-    s.img.setAlpha(1);
-    this.tweens.add({ targets: s.img, x: W / 2, y: this.baseY, duration: 300 });
-
-    s.sacudir(1.5);
-    sacudirPantalla(this, 600, 22);
-    this.tweens.add({ targets: s.img, angle: { from: -8, to: 8 }, duration: 70, yoyo: true, repeat: 5, onComplete: () => s.img.setAngle(0) });
-    Sonido.risaMalvada();
-
-    this.time.delayedCall(700, () => {
-      destello(this);
-      Sonido.magia(); Vibrar.transformar();
-      s.cambiarApariencia('bao_normal');
-      s.img.setScale(0.2);
-      this.tweens.add({ targets: s.img, scale: 1.15, duration: 700, ease: 'Elastic.Out' });
-      brillitos(this, s.img.x, s.img.y - 180, 45);
-      this.time.delayedCall(250, () => brillitos(this, s.img.x, s.img.y - 180, 30));
-    });
-
-    // Estrellas según los errores: 0-1 → 3, 2-4 → 2, más → 1
-    const estrellas = this.fallos <= 1 ? 3 : this.fallos <= 4 ? 2 : 1;
-    this.time.delayedCall(1500, () => {
-      Sonido.festejo();
-      this.roma.festejar(3);
-      this.globo.decir(estrellas === 3 ? '¡Lo salvaste!\n¡Perfecto!' : '¡Lo salvaste!\nVolvió a ser bueno');
-      Guardado.rescatar('bao', estrellas);
-      s.habilitado = true;
-      this.corazones.forEach((c) => this.tweens.add({ targets: c, alpha: 0, duration: 300 }));
-      for (let i = 0; i < 3; i++) {
-        const e = this.add.image(W / 2 + (i - 1) * 170, H * 0.215, 'chispa').setScale(0).setTint(i < estrellas ? 0xffe14d : 0x4a3070);
-        this.tweens.add({ targets: e, scale: 1.9, angle: 360, duration: 600, delay: 300 + i * 220, ease: 'Back.Out', onStart: () => { if (i < estrellas) Sonido.corazon(); } });
-      }
-    });
-
-    this.time.delayedCall(2600, () => {
-      boton(this, W / 2, H * 0.33, 'Otra vez', () => irAEscena(this, 'bao'), { ancho: 440, alto: 130, tam: 64, color: 0x9be7ff, borde: 0x2d6f9c });
-    });
-  }
-
-  mimos() {
-    this.globo.decir(Phaser.Utils.Array.GetRandom(['¡Qué blandito!', 'Jiji, cosquillas', '¡Gracias, Roma!']), 1600);
-    brillitos(this, this.squishy.img.x, this.squishy.img.y - 200, 8, [0xff7eb6, 0xffffff]);
+    this.ganar(this.squishy, { x: this.W / 2, y: this.baseY, escala: 1.15 });
   }
 }

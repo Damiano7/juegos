@@ -85,6 +85,6 @@ class EscenaTitulo extends Phaser.Scene {
         doc.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('portrait').catch(() => {})).catch(() => {});
       }
     } catch (e) { /* nada */ }
-    irAEscena(this, 'bao');
+    irAEscena(this, 'mapa');
   }
 }

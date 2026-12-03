@@ -3,7 +3,7 @@
 // y se estira a lo alto si el celular es más largo (modo EXPAND).
 // =====================================================================
 // Número de versión que se ve abajo en la pantalla de título (igual que VERSION en sw.js)
-const VERSION_JUEGO = 4;
+const VERSION_JUEGO = 5;
 
 Guardado.cargar();
 
@@ -16,7 +16,7 @@ function arrancar() {
     backgroundColor: COLORES.noche1,
     scale: { mode: Phaser.Scale.EXPAND, autoCenter: Phaser.Scale.CENTER_BOTH },
     input: { activePointers: 5 },  // varios dedos a la vez (para el jefe final)
-    scene: [EscenaCarga, EscenaTitulo, EscenaBao],
+    scene: [EscenaCarga, EscenaTitulo, EscenaMapa, EscenaBusqueda, EscenaEstante, EscenaBao, EscenaDumpling, EscenaManteca],
   });
   window.game = game;
 }

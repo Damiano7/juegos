@@ -25,6 +25,12 @@ const FORMAS = {
     const d = ang + Math.PI / 2;
     return base * (1 - 0.09 * Math.exp(-(d * d) / 0.05));
   },
+  // Dumpling: redondo, con el borde de arriba ondulado (el repulgue)
+  dumpling: (ang) => {
+    const arriba = Math.sin(ang) < 0;
+    const r = (arriba ? superelipse(200, 190, 2) : superelipse(200, 85, 3.5))(ang);
+    return arriba ? r * (1 + 0.035 * Math.cos(ang * 14) * Math.min(1, -Math.sin(ang) * 1.5)) : r;
+  },
   circulo: () => 180,
 };
 
@@ -42,6 +48,22 @@ const APARIENCIAS = {
   calabazon: {
     forma: 'calabaza', base: '#ff8a1e', claro: '#ffc56e', oscuro: '#d4520a', linea: '#7a2e05',
     alpha: 1, cara: 'calabazon', extras: ['gajos', 'cabito', 'sombrero'],
+  },
+  dumpling_halloween: {
+    forma: 'dumpling', base: '#6f8fa6', claro: '#b9d3e3', oscuro: '#3f5a70', linea: '#24384a',
+    alpha: 1, cara: 'malo', extras: [],
+  },
+  dumpling_normal: {
+    forma: 'dumpling', base: '#7fd3ee', claro: '#dcf7ff', oscuro: '#3fa6cc', linea: '#1d6f8f',
+    alpha: 1, cara: 'feliz', extras: ['pliegues'],
+  },
+  manteca_halloween: {
+    forma: 'cubo', base: '#b9c75a', claro: '#eef5b0', oscuro: '#7d8a2c', linea: '#4a4214',
+    alpha: 1, cara: 'malo', extras: ['charco', 'baba'],
+  },
+  misterio: {
+    forma: 'circulo', base: '#3d2470', claro: '#6b4aa8', oscuro: '#22113f', linea: '#150829',
+    alpha: 0.9, cara: 'misterio', extras: [],
   },
   manteca_normal: {
     forma: 'cubo', base: '#ffe37a', claro: '#fff8d2', oscuro: '#f2c440', linea: '#b88a12',
@@ -229,6 +251,8 @@ class Squishy {
     ctx.fillStyle = 'rgba(20,6,40,0.28)';
     ctx.beginPath(); ctx.ellipse(PISO_X, PISO_Y + 6, A * 0.95, 18, 0, 0, Math.PI * 2); ctx.fill();
 
+    if (ap.extras.includes('charco')) this.dibujarCharco(ctx, A);
+
     // Cuerpo con degradé (luz arriba a la izquierda)
     ctx.save();
     ctx.globalAlpha = ap.alpha;
@@ -281,6 +305,13 @@ class Squishy {
     ctx.beginPath(); ctx.ellipse(-ojoX - 28, ojoY + 38, 24, 14, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.ellipse(ojoX + 28, ojoY + 38, 24, 14, 0, 0, Math.PI * 2); ctx.fill();
 
+    if (ap.cara === 'misterio') {
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.font = '700 170px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('?', 0, -10);
+      ctx.restore();
+      return;
+    }
     if (apretado) {
       // Ojitos > <
       ctx.strokeStyle = ap.cara === 'malo' || ap.cara === 'calabazon' ? '#c8102e' : tinta;
@@ -405,6 +436,15 @@ class Squishy {
     ctx.beginPath(); ctx.ellipse(top.x - A * 0.1, top.y + 6, 14, 6, -0.3, 0, Math.PI * 2); ctx.fill();
   }
 
+  dibujarCharco(ctx, A) {
+    // charquito derretido alrededor de la base, con gotitas
+    const ap = this.ap;
+    ctx.fillStyle = ap.base; ctx.strokeStyle = ap.linea; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(PISO_X, PISO_Y - 2, A * 1.35, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.beginPath(); ctx.ellipse(PISO_X - A * 0.8, PISO_Y - 8, 40, 8, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
   dibujarCabito(ctx, P) {
     const top = P[0];
     ctx.fillStyle = '#5c8f2a'; ctx.strokeStyle = '#2f4f12'; ctx.lineWidth = 5;
@@ -457,4 +497,21 @@ class Squishy {
     this.img.destroy();
     this.escena.textures.remove(this.clave);
   }
+}
+
+// Origen (punto de apoyo) de las imágenes de squishy, para que la foto y el squishy vivo coincidan
+const ORIGEN_SQUISHY = [PISO_X / TAM_W, PISO_Y / TAM_H];
+
+// Foto fija de un squishy (para el mapa y el estante: no gasta batería)
+function fotoSquishy(escena, apariencia) {
+  const clave = 'foto_' + apariencia;
+  if (escena.textures.exists(clave)) return clave;
+  const s = new Squishy(escena, -3000, -3000, apariencia, 1);
+  s.dibujar();
+  const c = document.createElement('canvas');
+  c.width = TAM_W; c.height = TAM_H;
+  c.getContext('2d').drawImage(s.tex.getSourceImage(), 0, 0);
+  escena.textures.addCanvas(clave, c);
+  s.destruir();
+  return clave;
 }
