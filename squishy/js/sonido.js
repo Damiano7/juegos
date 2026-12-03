@@ -75,8 +75,9 @@ const Sonido = {
 const Vibrar = {
   activo: true,
   v(patron) { if (this.activo && navigator.vibrate) { try { navigator.vibrate(patron); } catch (e) { /* nada */ } } },
-  toque() { this.v(12); },
-  apretar() { this.v(25); },
-  soltar() { this.v([10, 30, 10]); },
-  transformar() { this.v([40, 50, 40, 50, 120]); },
+  // Duraciones de 35 ms o más: más cortas casi no se sienten en muchos celulares
+  toque() { this.v(35); },
+  apretar() { this.v(50); },
+  soltar() { this.v([40, 40, 40]); },
+  transformar() { this.v([90, 60, 90, 60, 250]); },
 };

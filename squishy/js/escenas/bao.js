@@ -164,7 +164,7 @@ class EscenaBao extends Phaser.Scene {
     this.ocupado = true;
     const s = this.squishy;
     s.habilitado = false;
-    Sonido.risaMalvada(); Vibrar.v([60, 40, 60]);
+    Sonido.risaMalvada(); Vibrar.v([120, 60, 120]);
     this.globo.decir('¡Apretaste de más!\nSe te escapó', 1900);
     this.flota.pause();
     if (this.mueveTween) this.mueveTween.pause();
