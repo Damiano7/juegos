@@ -76,6 +76,15 @@ const FORMAS = {
   ajolote: superelipse(195, 160, 2.4),
   // Medusa: sombrerito arriba y abajo cortito
   medusa: (ang) => Math.sin(ang) < 0 ? superelipse(185, 170, 2.2)(ang) : superelipse(185, 60, 4)(ang) * (1 + 0.06 * Math.cos(ang * 9)),
+  // ---- Reino de las Nubes ----
+  // Nubecita: ancha, con bultitos arriba
+  nube: (ang) => superelipse(220, 150, 2.3)(ang) * (Math.sin(ang) < 0 ? 1 + 0.1 * Math.abs(Math.cos(ang * 3.5)) : 1),
+  // Unicornio: redondito
+  unicornio: superelipse(185, 175, 2.3),
+  // Estrellita: estrella de puntas gorditas
+  estrellita: (ang) => 205 * (0.8 + 0.2 * Math.cos(5 * (ang + Math.PI / 2))),
+  // Arcoíris: cúpula con base chata
+  arco: (ang) => Math.sin(ang) < 0 ? superelipse(215, 190, 2.1)(ang) : superelipse(215, 70, 4)(ang),
   // Reina Chicle: una burbuja de chicle grandota
   burbuja: (ang) => superelipse(205, 195, 2.05)(ang) * (1 + 0.02 * Math.cos(ang * 6)),
   galleta: (ang) => superelipse(195, 178, 2)(ang) * (1 + 0.025 * Math.cos(ang * 9) + 0.015 * Math.cos(ang * 5 + 1)),
@@ -230,6 +239,39 @@ const APARIENCIAS = {
   medusa_normal: {
     forma: 'medusa', base: '#c9a7ff', claro: '#f1e6ff', oscuro: '#9b7ad0', linea: '#5b3a8a', alpha: 0.85, cara: 'feliz', caraY: -0.15,
     extras: ['tiras', 'brillito'], tiras: '#e0b8ff',
+  },
+  // ---- Temporada 2: Reino de las Nubes ----
+  nube_chicle: {
+    forma: 'nube', base: '#b0aac0', claro: '#e0dce8', oscuro: '#7a7490', linea: '#3e3a50', alpha: 1, cara: 'malo',
+    extras: ['chicle'],
+  },
+  nube_normal: {
+    forma: 'nube', base: '#f4f0ff', claro: '#ffffff', oscuro: '#c8bce8', linea: '#7a6aa8', alpha: 1, cara: 'feliz',
+    extras: ['gotitas'],
+  },
+  unicornio_chicle: {
+    forma: 'unicornio', base: '#bdb4c8', claro: '#e6e0ee', oscuro: '#857a94', linea: '#433a52', alpha: 1, cara: 'malo',
+    extras: ['melena', 'cuerno', 'chicle'], melena: ['#8a7a96', '#a090ac', '#7a6a86'], cuerno: '#b8a878',
+  },
+  unicornio_normal: {
+    forma: 'unicornio', base: '#ffffff', claro: '#ffffff', oscuro: '#e8dcf8', linea: '#8a6ab8', alpha: 1, cara: 'feliz',
+    extras: ['melena', 'cuerno'], melena: ['#ff7eb6', '#ffe14d', '#7fd3ee', '#c9a7ff'], cuerno: '#ffd23a',
+  },
+  estrellita_chicle: {
+    forma: 'estrellita', base: '#b8a878', claro: '#e0d6b0', oscuro: '#80744a', linea: '#433b20', alpha: 1, cara: 'malo', caraTam: 0.9,
+    extras: ['chicle'],
+  },
+  estrellita_normal: {
+    forma: 'estrellita', base: '#ffe14d', claro: '#fff8c8', oscuro: '#f0b020', linea: '#a07000', alpha: 1, cara: 'feliz', caraTam: 0.9,
+    extras: ['destellos'],
+  },
+  arcoiris_chicle: {
+    forma: 'arco', base: '#b4a8bc', claro: '#ddd4e4', oscuro: '#7c7088', linea: '#3e3448', alpha: 1, cara: 'malo', caraY: 0.22, caraTam: 0.8,
+    extras: ['arcoiris', 'chicle'], franjas: ['#9a8090', '#a89a80', '#8a9a88', '#80909e', '#9488a4'],
+  },
+  arcoiris_normal: {
+    forma: 'arco', base: '#ffffff', claro: '#ffffff', oscuro: '#f0e8ff', linea: '#8a6ab8', alpha: 1, cara: 'feliz', caraY: 0.22, caraTam: 0.8,
+    extras: ['arcoiris'], franjas: ['#ff6b7a', '#ffa53a', '#ffe14d', '#7ee08a', '#7fc8ff', '#b48cff'],
   },
   reina: {   // la Reina Chicle (jefa de la Temporada 2)
     forma: 'burbuja', base: '#ff6fb5', claro: '#ffd0ea', oscuro: '#d13a8a', linea: '#7a1550', alpha: 0.95, cara: 'malo',
@@ -489,6 +531,7 @@ class Squishy {
     if (ap.extras.includes('envoltorio')) this.dibujarEnvoltorio(ctx, cx, cy, A, B);
     if (ap.extras.includes('orejitas')) this.dibujarOrejitas(ctx, P, cx, cy);
     if (ap.extras.includes('aletitas')) this.dibujarAletitas(ctx, cx, cy, A, B);
+    if (ap.extras.includes('melena')) this.dibujarMelena(ctx, P, cx, cy, A, B);
     if (ap.extras.includes('patitas')) this.dibujarPatitas(ctx, A);
     if (ap.extras.includes('colita')) this.dibujarColita(ctx, cx, cy, A, B);
     if (ap.extras.includes('branquias')) this.dibujarBranquias(ctx, cx, cy, A, B);
@@ -524,6 +567,11 @@ class Squishy {
     if (ap.extras.includes('lunares')) { ctx.fillStyle = 'rgba(255,255,255,0.35)'; for (const [fx, fy, r] of [[-0.55, -0.55, 18], [0.5, -0.65, 14], [0.7, -0.15, 12], [-0.7, -0.1, 11], [0.15, -0.85, 10]]) { ctx.beginPath(); ctx.arc(cx + fx * A, cy + fy * B, r, 0, Math.PI * 2); ctx.fill(); } }
     if (ap.extras.includes('panzaRayas')) { ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(cx, cy + B * 0.85, A * 0.75, B * 0.45, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 5; for (const dy of [0.55, 0.7, 0.85]) { ctx.beginPath(); ctx.moveTo(cx - A * 0.6, cy + B * dy); ctx.lineTo(cx + A * 0.6, cy + B * dy); ctx.stroke(); } }
     if (ap.extras.includes('puntitos')) { ctx.fillStyle = 'rgba(255,255,255,0.5)'; for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + k * Math.PI * 2 / 5; for (const d of [0.55, 0.8]) { ctx.beginPath(); ctx.arc(cx + Math.cos(a) * A * d, cy + Math.sin(a) * B * d, 9, 0, Math.PI * 2); ctx.fill(); } } }
+    if (ap.extras.includes('arcoiris')) {
+      // franjas de colores en la parte de arriba (como un arcoíris)
+      const fr = ap.franjas, base = PISO_Y;
+      for (let k = 0; k < fr.length; k++) { ctx.strokeStyle = fr[k]; ctx.lineWidth = 19; ctx.beginPath(); ctx.arc(cx, base, A * 1.0 - k * 18, Math.PI, 0); ctx.stroke(); }
+    }
     if (ap.extras.includes('panza')) { ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.beginPath(); ctx.ellipse(cx, cy + B * 0.35, A * 0.5, B * 0.4, 0, 0, Math.PI * 2); ctx.fill(); }
     if (ap.extras.includes('tostadito')) { const g2 = ctx.createLinearGradient(0, cy + B * 0.6, 0, cy + B); g2.addColorStop(0, 'rgba(230,170,110,0)'); g2.addColorStop(1, 'rgba(230,170,110,0.55)'); ctx.fillStyle = g2; ctx.fillRect(cx - A * 1.2, cy + B * 0.5, A * 2.4, B); }
     ctx.restore();
@@ -546,6 +594,9 @@ class Squishy {
     if (ap.extras.includes('chicle')) this.dibujarChicle(ctx, P, cx, cy, A, B);
     if (ap.extras.includes('corona')) this.dibujarCorona(ctx, P);
     if (ap.extras.includes('bufanda')) this.dibujarBufanda(ctx, cx, cy, A, B);
+    if (ap.extras.includes('cuerno')) this.dibujarCuerno(ctx, P);
+    if (ap.extras.includes('gotitas')) { ctx.fillStyle = 'rgba(127,200,255,0.8)'; for (const [dx, f] of [[-0.5, 0], [0, 1.3], [0.5, 2.6]]) { const y = PISO_Y + 10 + ((this.t * 40 + f * 20) % 40); ctx.beginPath(); ctx.ellipse(cx + dx * A, y, 7, 10, 0, 0, Math.PI * 2); ctx.fill(); } }
+    if (ap.extras.includes('destellos')) { ctx.fillStyle = '#ffffff'; for (const [fx, fy, f] of [[-1.05, -0.7, 0], [1.05, -0.5, 1.7], [0.9, 0.8, 3.1]]) { const r = 8 + 6 * Math.sin(this.t * 3 + f); const x = cx + fx * A, y = cy + fy * B; ctx.beginPath(); ctx.moveTo(x, y - r * 2); ctx.lineTo(x + r * 0.5, y); ctx.lineTo(x, y + r * 2); ctx.lineTo(x - r * 0.5, y); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(x - r * 2, y); ctx.lineTo(x, y + r * 0.5); ctx.lineTo(x + r * 2, y); ctx.lineTo(x, y - r * 0.5); ctx.closePath(); ctx.fill(); } }
     if (ap.extras.includes('chorro')) this.dibujarChorro(ctx, P);
     if (ap.extras.includes('tentaculos')) this.dibujarTentaculos(ctx, cx, A);
     if (ap.extras.includes('tiras')) this.dibujarTiras(ctx, cx, cy, A, B);
@@ -1060,6 +1111,26 @@ class Squishy {
       for (let s = 1; s <= 5; s++) ctx.lineTo(x0 + Math.sin(t * 3 + k + s) * 12, PISO_Y - 25 + s * 14);
       ctx.stroke();
     }
+  }
+
+  dibujarMelena(ctx, P, cx, cy, A, B) {
+    // melena de colores del unicornio (atrás, de un costado y arriba)
+    const cols = this.ap.melena, mov = Math.sin(this.t * 2) * 6;
+    cols.forEach((c, k) => {
+      ctx.fillStyle = c;
+      ctx.beginPath(); ctx.ellipse(cx - A * 0.55 - k * 22 + mov, cy - B * 0.55 + k * 55, 60, 46, -0.5, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = cols[0]; ctx.beginPath(); ctx.ellipse(cx - A * 0.15, cy - B * 0.95, 70, 40, -0.2, 0, Math.PI * 2); ctx.fill();
+  }
+
+  dibujarCuerno(ctx, P) {
+    const top = P[0], c = this.ap.cuerno;
+    ctx.save(); ctx.translate(top.x + 10, top.y + 26); ctx.rotate(0.15);
+    ctx.fillStyle = c; ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(-32, 0); ctx.lineTo(0, -120); ctx.lineTo(32, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 5;
+    for (const y of [-25, -55, -85]) { ctx.beginPath(); ctx.moveTo(-24 * (1 + y / 120), y + 6); ctx.lineTo(24 * (1 + y / 120), y - 6); ctx.stroke(); }
+    ctx.restore();
   }
 
   dibujarCorona(ctx, P) {

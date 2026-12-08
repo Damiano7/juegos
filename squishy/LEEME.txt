@@ -1,8 +1,8 @@
 ROMA Y LOS SQUISHIES
 ====================
-Juego para celular (Android), en vertical. Temporada 1 completa (8 squishies, Calabazón y el final).
-Temporada 2 (La Reina Chicle) en camino: ya están el Pueblo Dulce (niveles 10 a 14), el
-Polo Squishy (15 a 19) y el Mar Burbuja (20 a 24).
+Juego para celular (Android), en vertical. ¡COMPLETO! 29 squishies en 8 zonas:
+Temporada 1 (8 squishies, Calabazón y el final) y Temporada 2 (20 squishies, la Reina Chicle
+y la fiesta en las nubes).
 
 CÓMO ABRIRLO
 - En la PC con XAMPP: http://localhost/juegos/squishy/
@@ -97,6 +97,20 @@ CÓMO SE JUEGA
   de 2 en 2, para atrás y de 5 en 5 (en algunas hay números de más que no van).
 - Nivel 24, Medusa ("A oscuras"): mover el dedo alumbra; tocar las medusitas pegajosas y no los
   pececitos. En las últimas, las medusitas escapan de la luz.
+- Nivel 25, Nubecita ("Flechas"): mirar las flechas y después deslizar el dedo para el mismo lado,
+  en el mismo orden. En las últimas, la flecha ROJA es al revés.
+- Nivel 26, Unicornio ("Colores"): arrastrar cada caramelo que cae al balde de su color.
+- Nivel 27, Estrellita ("Unir los puntos"): pasar el dedo (o tocar) las estrellitas en orden:
+  una casita, un corazón, una luna y un unicornio.
+- Nivel 28, Arcoíris ("La gran mezcla"): minijuegos de 5 segundos seguidos (tocar varias veces,
+  tocar un color, deslizar, atrapar, contar, encontrar iguales, ¡y no tocar nada!).
+- PELEA FINAL con la Reina Chicle (4 corazones, uno por fase):
+  1) Reventar las burbujas que la protegen (ella hace nuevas).
+  2) Esquivar la lluvia de chicle moviendo a Roma (25 s). Escudo de Calabazón: tocarlo, 3 usos.
+  3) Hechizo: repasar con el dedo una estrella y un corazón.
+  4) Súper apretón con varios dedos, mientras los 28 amigos ayudan.
+  Después: "¡Ver el final!": fiesta en las nubes y foto con los 29 squishies.
+- Al terminar todo, el título dice "¡Juego completado!" con las estrellas (de 87).
 - Mi estante: ahora tiene 3 páginas (flechas arriba a la derecha).
 - Música: cada zona tiene su melodía (js/sonido.js, Musica). Se apaga con el botón de sonido.
 - El progreso se guarda solo en el celular.
@@ -125,6 +139,8 @@ PARA TOCAR COSAS (carpeta js/)
 - escenas/dona.js, cupcake.js, malvavisco.js, osito.js, galletita.js : niveles 10 a 14 (RONDAS_... arriba de cada uno).
 - escenas/pinguino.js, helado.js, foca.js, nieve.js, oso.js : niveles 15 a 19.
 - escenas/pulpo.js, ballena.js, estrellamar.js, ajolote.js, medusa.js : niveles 20 a 24.
+- escenas/nube.js, unicornio.js, estrellita.js, arcoiris.js : niveles 25 a 28.
+- escenas/reina.js, final2.js : la pelea con la Reina Chicle (BURBUJAS_REINA, LLUVIA_SEGUNDOS) y el final.
 - escenas/caramelo.js, jefe.js, final.js : nivel 8, la pelea final (FASE1_SEGUNDOS, FASE2_ESTRELLAS) y el final.
 - gomera.js    : la gomera (GRAVEDAD_GOMERA, FUERZA_GOMERA).
 - escenas/mapa.js, busqueda.js, estante.js : el mapa, la linterna (LUGARES_BUSQUEDA por zona) y el cuarto.

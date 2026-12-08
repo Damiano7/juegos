@@ -104,6 +104,10 @@ const VOCES = {
   estrellamar: { tipo: 'triangle', base: 1040, sube: 1.2, baja: 1.4, vol: 0.13 },
   ajolote: { tipo: 'triangle', base: 660, sube: 1.35, baja: 1.0, vol: 0.15 },
   medusa: { tipo: 'sine', base: 820, sube: 0.8, baja: 1.25, vol: 0.15 },
+  nube: { tipo: 'sine', base: 620, sube: 1.15, baja: 1.05, vol: 0.17 },
+  unicornio: { tipo: 'triangle', base: 980, sube: 1.3, baja: 1.6, vol: 0.13 },
+  estrellita: { tipo: 'triangle', base: 1180, sube: 1.25, baja: 1.5, vol: 0.12 },
+  arcoiris: { tipo: 'sine', base: 700, sube: 1.5, baja: 1.25, vol: 0.15 },
   reina: { tipo: 'square', base: 420, sube: 1.4, baja: 1.1, vol: 0.05 },
   otro: { tipo: 'sine', base: 600, sube: 1.3, baja: 1, vol: 0.15 },
 };

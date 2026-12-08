@@ -213,6 +213,11 @@ const PERSONALIDADES = {
   estrellamar: { anim: 'girar', tono: 1040, frases: ['¡Brillo de mar!', '¡Cinco puntas!', '¡Dibujás re lindo!', '¡Estrellita!'] },
   ajolote: { anim: 'rebotes', tono: 660, frases: ['¡Uno, dos, tres!', '¡Mirá mis plumitas!', '¡Sé contar!', '¡Blub!'] },
   medusa: { anim: 'estirar', tono: 820, frases: ['¡Brillo en la oscuridad!', '¡Floto, floto!', '¡Gracias por la luz!', '¡Uuuh!'] },
+  nube: { anim: 'estirar', tono: 620, frases: ['¡Soy re esponjosa!', '¡Plic, plic!', '¡A volar!', '¡Abrazo de nube!'] },
+  unicornio: { anim: 'girar', tono: 980, frases: ['¡Magia de colores!', '¡Mirá mi cuerno!', '¡Brillo, brillo!', '¡Hola, Roma!'] },
+  estrellita: { anim: 'girar', tono: 1180, frases: ['¡Pedí un deseo!', '¡Brillo para vos!', '¡Unimos los puntos!', '¡Tilín, tilín!'] },
+  arcoiris: { anim: 'estirar', tono: 700, frases: ['¡Siete colores!', '¡Qué divertido!', '¡Más juegos!', '¡Después de la lluvia!'] },
+  reina: { anim: 'rebotes', tono: 520, frases: ['¡Perdón por el chicle!', '¡Ahora somos amigas!', '¡Gracias, Roma!', '¡Una burbuja para vos!'] },
   calabazon: { anim: 'rebotes', tono: 330, frases: ['¡Gracias por apretarme!', '¡Ahora soy bueno!', '¡Abrazo de calabaza!', '¡Somos amigos!'] },
   otro: { anim: 'girar', tono: 600, frases: ['¡Hola, Roma!', '¡Gracias!'] },
 };

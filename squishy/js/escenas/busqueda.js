@@ -22,6 +22,8 @@ const LUGARES_BUSQUEDA = {
     { tipo: 'trineo', x: 0.68, y: 0.82 }, { tipo: 'montonNieve', x: 0.34, y: 0.8 }],
   mar: [{ tipo: 'concha', x: 0.22, y: 0.6 }, { tipo: 'coral', x: 0.54, y: 0.56 }, { tipo: 'rocaMar', x: 0.84, y: 0.63 },
     { tipo: 'cofre', x: 0.68, y: 0.83 }, { tipo: 'algas', x: 0.34, y: 0.8 }],
+  nubes: [{ tipo: 'nubeGrande', x: 0.22, y: 0.6 }, { tipo: 'globos', x: 0.54, y: 0.56 }, { tipo: 'arcoChico', x: 0.84, y: 0.63 },
+    { tipo: 'regalo', x: 0.68, y: 0.83 }, { tipo: 'estrellaGrande', x: 0.34, y: 0.8 }],
 };
 
 class EscenaBusqueda extends Phaser.Scene {
@@ -245,6 +247,31 @@ class EscenaBusqueda extends Phaser.Scene {
       g.fillStyle(0x4fc28a, 1); for (const [dx, h] of [[-45, 180], [45, 200]]) g.fillEllipse(dx, -h / 2, 30, h);
       alto = 220; ancho = 220; ojoX = 0;
     }
+    // ---- Reino de las Nubes ----
+    else if (tipo === 'nubeGrande') {
+      g.fillStyle(0xffffff, 1); for (const [dx, dy, r] of [[-90, -60, 70], [0, -110, 95], [90, -60, 70], [-40, -40, 70], [50, -40, 70]]) g.fillCircle(dx, dy, r);
+      g.fillStyle(0xe8dcf8, 1); g.fillEllipse(0, -10, 260, 30);
+      alto = 190; ancho = 320; ojoX = 0;
+    } else if (tipo === 'globos') {
+      g.lineStyle(4, 0xffffff, 0.8); g.lineBetween(0, 0, -50, -200); g.lineBetween(0, 0, 0, -240); g.lineBetween(0, 0, 50, -190);
+      for (const [x, y, c] of [[-50, -240, 0xff7eb6], [0, -290, 0x7fd3ee], [50, -230, 0xffe14d]]) { g.fillStyle(c, 1); g.fillEllipse(x, y, 90, 110); }
+      g.fillStyle(0xb98a5b, 1); g.fillRoundedRect(-40, -30, 80, 30, 8);
+      alto = 200; ancho = 200; ojoX = 0;
+    } else if (tipo === 'arcoChico') {
+      [0xff6b7a, 0xffa53a, 0xffe14d, 0x7ee08a, 0x7fc8ff, 0xb48cff].forEach((c, k) => { g.lineStyle(18, c, 1); g.beginPath(); g.arc(0, 0, 130 - k * 17, Math.PI, 0, false); g.strokePath(); });
+      g.fillStyle(0xffffff, 1); g.fillCircle(-120, 0, 40); g.fillCircle(120, 0, 40);
+      alto = 140; ancho = 300; ojoX = 0;
+    } else if (tipo === 'regalo') {
+      g.fillStyle(0xc9a7ff, 1); g.fillRect(-100, -160, 200, 160);
+      g.fillStyle(0xff7eb6, 1); g.fillRect(-16, -160, 32, 160); g.fillRect(-115, -185, 230, 40);
+      g.fillEllipse(-40, -205, 80, 50); g.fillEllipse(40, -205, 80, 50);
+      alto = 190; ancho = 230; ojoX = 0;
+    } else if (tipo === 'estrellaGrande') {
+      const pts = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 55 : 125; pts.push({ x: Math.cos(a) * r, y: -120 + Math.sin(a) * r }); }
+      g.fillStyle(0xffe14d, 1); g.fillPoints(pts, true);
+      g.fillStyle(0xfff6c0, 1); g.fillCircle(-20, -140, 20);
+      alto = 220; ancho = 250; ojoX = 0;
+    }
     cont.add(g);
     return { tipo, cont, x, y, alto, ancho, ojoX };
   }
@@ -286,6 +313,9 @@ class EscenaBusqueda extends Phaser.Scene {
       g.fillStyle(0x3a3550, 1); g.fillRect(0, H * 0.38, W, H * 0.62);
       g.fillStyle(0xc9b8ff, 0.08);
       for (let k = 0; k < 8; k++) g.fillEllipse((k * 197) % W, H * 0.45 + k * H * 0.07, 500, 90);   // niebla
+    } else if (zona === 'nubes') {
+      g.fillStyle(0xf0e8ff, 1); g.fillRect(0, H * 0.38, W, H * 0.62);
+      for (let x = 0; x < W + 100; x += 130) g.fillCircle(x, H * 0.38, 70);
     } else if (zona === 'mar') {
       g.fillStyle(0x0d3a6e, 1); g.fillRect(0, 0, W, H * 0.4);
       g.fillStyle(0xc9b8d8, 1); g.fillRect(0, H * 0.38, W, H * 0.62);
@@ -381,7 +411,7 @@ class EscenaBusqueda extends Phaser.Scene {
       lapida: 'Sólo flores', cripta: '¡Puaj, telarañas!', arbolSeco: 'Sólo ramitas',
       cortina: 'Sólo polvo, ¡achís!', caldero: 'Es sopa de calabaza', cofre: 'Está lleno de medias', barril: 'Huele a manzana',
       chupetin: 'Es un chupetín gigante', pastel: '¡Qué rica torta!', frasco: 'Sólo caramelos', algodon: 'Es algodón de azúcar', galletaGrande: '¡Crunch! Una galleta',
-      iglu: 'Hay una lucecita adentro', concha: '¡Una perla!', coral: 'Hay pececitos', rocaMar: 'Hay un cangrejito', algas: '¡Cosquillas de algas!', pinoNevado: '¡Te cayó nieve encima!', bloqueHielo: 'Es hielo, ¡brrr!', trineo: '¡Qué lindo trineo!', montonNieve: 'Sólo nieve',
+      iglu: 'Hay una lucecita adentro', concha: '¡Una perla!', nubeGrande: 'Sólo nube suavecita', globos: '¡Globos de fiesta!', arcoChico: '¡Qué colores!', regalo: 'Es un regalo... ¡para después!', estrellaGrande: '¡Brilla mucho!', coral: 'Hay pececitos', rocaMar: 'Hay un cangrejito', algas: '¡Cosquillas de algas!', pinoNevado: '¡Te cayó nieve encima!', bloqueHielo: 'Es hielo, ¡brrr!', trineo: '¡Qué lindo trineo!', montonNieve: 'Sólo nieve',
     };
     this.globo.decir(frases[e.tipo] + '\n¡Seguí las huellas!', 1900);
   }

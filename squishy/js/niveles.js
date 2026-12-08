@@ -30,11 +30,11 @@ const NIVELES = [
   { id: 'estrellamar', nombre: 'Estrella de Mar', zona: 'mar', escena: 'estrellamar', mala: 'estrellamar_chicle', buena: 'estrellamar_normal', listo: true },
   { id: 'ajolote', nombre: 'Ajolote', zona: 'mar', escena: 'ajolote', mala: 'ajolote_chicle', buena: 'ajolote_normal', listo: true },
   { id: 'medusa', nombre: 'Medusa', zona: 'mar', escena: 'medusa', mala: 'medusa_chicle', buena: 'medusa_normal', listo: true },
-  { id: 'nube', nombre: 'Nubecita', zona: 'nubes' },
-  { id: 'unicornio', nombre: 'Unicornio', zona: 'nubes' },
-  { id: 'estrellita', nombre: 'Estrellita', zona: 'nubes' },
-  { id: 'arcoiris', nombre: 'Arcoíris', zona: 'nubes' },
-  { id: 'reina', nombre: 'Reina Chicle', zona: 'nubes', jefe: true },
+  { id: 'nube', nombre: 'Nubecita', zona: 'nubes', escena: 'nube', mala: 'nube_chicle', buena: 'nube_normal', listo: true },
+  { id: 'unicornio', nombre: 'Unicornio', zona: 'nubes', escena: 'unicornio', mala: 'unicornio_chicle', buena: 'unicornio_normal', listo: true },
+  { id: 'estrellita', nombre: 'Estrellita', zona: 'nubes', escena: 'estrellita', mala: 'estrellita_chicle', buena: 'estrellita_normal', listo: true },
+  { id: 'arcoiris', nombre: 'Arcoíris', zona: 'nubes', escena: 'arcoiris', mala: 'arcoiris_chicle', buena: 'arcoiris_normal', listo: true },
+  { id: 'reina', nombre: 'Reina Chicle', zona: 'nubes', escena: 'reina', mala: 'reina', buena: 'reina_buena', listo: true, jefe: true },
 ];
 const PRIMERO_T2 = 9;   // índice del primer nivel de la Temporada 2
 
