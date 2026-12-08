@@ -1,8 +1,8 @@
 ROMA Y LOS SQUISHIES
 ====================
 Juego para celular (Android), en vertical. Temporada 1 completa (8 squishies, Calabazón y el final).
-Temporada 2 (La Reina Chicle) en camino: ya están el Pueblo Dulce (niveles 10 a 14) y el
-Polo Squishy (niveles 15 a 19).
+Temporada 2 (La Reina Chicle) en camino: ya están el Pueblo Dulce (niveles 10 a 14), el
+Polo Squishy (15 a 19) y el Mar Burbuja (20 a 24).
 
 CÓMO ABRIRLO
 - En la PC con XAMPP: http://localhost/juegos/squishy/
@@ -87,6 +87,16 @@ CÓMO SE JUEGA
   los fuertes. Desde el segundo corazón te tiran bolas: tocalas para frenarlas antes de que lleguen.
 - Nivel 19, Oso Polar ("Memotest"): encontrar los pares; un tablero de 12 cartas y otro de 16
   (en el de 16 el Oso cambia dos cartas de lugar). Sólo es error equivocarse con una carta ya vista.
+- Nivel 20, Pulpo ("Cañerías"): tocar los caños para girarlos hasta que el agua llegue de la
+  canilla al Pulpo. 4 grillas cada vez más grandes.
+- Nivel 21, Ballena ("Surfear"): tocar para saltar (y otra vez en el aire para un saltito más).
+  Juntar estrellitas, esquivar olas y bolas de chicle. 6 por corazón.
+- Nivel 22, Estrella de Mar ("Repasar"): repasar con el dedo la figura punteada desde el punto
+  verde: círculo, corazón, estrella, caracol y pescado. Si te salís, sigue desde lo amarillo.
+- Nivel 23, Ajolote ("Contar burbujas"): reventar las burbujas en orden: del 1 al 6, del 1 al 9,
+  de 2 en 2, para atrás y de 5 en 5 (en algunas hay números de más que no van).
+- Nivel 24, Medusa ("A oscuras"): mover el dedo alumbra; tocar las medusitas pegajosas y no los
+  pececitos. En las últimas, las medusitas escapan de la luz.
 - Mi estante: ahora tiene 3 páginas (flechas arriba a la derecha).
 - Música: cada zona tiene su melodía (js/sonido.js, Musica). Se apaga con el botón de sonido.
 - El progreso se guarda solo en el celular.
@@ -114,6 +124,7 @@ PARA TOCAR COSAS (carpeta js/)
                  arriba de cada archivo: RONDAS_GATITO, RONDAS_MURCIELAGO, RONDAS_GELATINA...).
 - escenas/dona.js, cupcake.js, malvavisco.js, osito.js, galletita.js : niveles 10 a 14 (RONDAS_... arriba de cada uno).
 - escenas/pinguino.js, helado.js, foca.js, nieve.js, oso.js : niveles 15 a 19.
+- escenas/pulpo.js, ballena.js, estrellamar.js, ajolote.js, medusa.js : niveles 20 a 24.
 - escenas/caramelo.js, jefe.js, final.js : nivel 8, la pelea final (FASE1_SEGUNDOS, FASE2_ESTRELLAS) y el final.
 - gomera.js    : la gomera (GRAVEDAD_GOMERA, FUERZA_GOMERA).
 - escenas/mapa.js, busqueda.js, estante.js : el mapa, la linterna (LUGARES_BUSQUEDA por zona) y el cuarto.

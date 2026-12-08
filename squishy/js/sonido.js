@@ -99,6 +99,11 @@ const VOCES = {
   foca: { tipo: 'square', base: 380, sube: 1.5, baja: 1.2, vol: 0.05 },
   nieve: { tipo: 'sine', base: 560, sube: 1.15, baja: 0.95, vol: 0.17 },
   oso: { tipo: 'triangle', base: 300, sube: 1.3, baja: 0.85, vol: 0.18 },
+  pulpo: { tipo: 'sine', base: 400, sube: 1.4, baja: 0.9, vol: 0.18 },
+  ballena: { tipo: 'sine', base: 220, sube: 1.5, baja: 1.1, vol: 0.22 },
+  estrellamar: { tipo: 'triangle', base: 1040, sube: 1.2, baja: 1.4, vol: 0.13 },
+  ajolote: { tipo: 'triangle', base: 660, sube: 1.35, baja: 1.0, vol: 0.15 },
+  medusa: { tipo: 'sine', base: 820, sube: 0.8, baja: 1.25, vol: 0.15 },
   reina: { tipo: 'square', base: 420, sube: 1.4, baja: 1.1, vol: 0.05 },
   otro: { tipo: 'sine', base: 600, sube: 1.3, baja: 1, vol: 0.15 },
 };

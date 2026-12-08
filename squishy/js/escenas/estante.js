@@ -208,6 +208,11 @@ const PERSONALIDADES = {
   foca: { anim: 'rebotes', tono: 380, frases: ['¡Arf, arf!', '¡Tirame la pelota!', '¡Aplausos!', '¡Soy re resbalosa!'] },
   nieve: { anim: 'estirar', tono: 560, frases: ['¡Guerra de nieve!', '¡No me derritas!', '¡Qué linda bufanda!', '¡Abrazo frío!'] },
   oso: { anim: 'rebotes', tono: 300, frases: ['¡Abrazo de oso!', '¡Tengo buena memoria!', 'Zzz... hibernando', '¡Brrr!'] },
+  pulpo: { anim: 'estirar', tono: 400, frases: ['¡Ocho abrazos!', '¡Tengo tinta, jiji!', '¡Los caños anduvieron!', '¡Glu glu!'] },
+  ballena: { anim: 'rebotes', tono: 220, frases: ['¡Fsssh!', '¡A surfear!', '¡Soy grandota y blandita!', '¡Hola, Roma!'] },
+  estrellamar: { anim: 'girar', tono: 1040, frases: ['¡Brillo de mar!', '¡Cinco puntas!', '¡Dibujás re lindo!', '¡Estrellita!'] },
+  ajolote: { anim: 'rebotes', tono: 660, frases: ['¡Uno, dos, tres!', '¡Mirá mis plumitas!', '¡Sé contar!', '¡Blub!'] },
+  medusa: { anim: 'estirar', tono: 820, frases: ['¡Brillo en la oscuridad!', '¡Floto, floto!', '¡Gracias por la luz!', '¡Uuuh!'] },
   calabazon: { anim: 'rebotes', tono: 330, frases: ['¡Gracias por apretarme!', '¡Ahora soy bueno!', '¡Abrazo de calabaza!', '¡Somos amigos!'] },
   otro: { anim: 'girar', tono: 600, frases: ['¡Hola, Roma!', '¡Gracias!'] },
 };
