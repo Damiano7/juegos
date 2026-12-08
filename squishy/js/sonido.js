@@ -94,6 +94,11 @@ const VOCES = {
   malvavisco: { tipo: 'sine', base: 470, sube: 1.1, baja: 0.85, vol: 0.18 },
   osito: { tipo: 'triangle', base: 680, sube: 1.5, baja: 0.9, vol: 0.15 },
   galletita: { tipo: 'triangle', base: 760, sube: 1.2, baja: 1.35, vol: 0.14 },
+  pinguino: { tipo: 'triangle', base: 720, sube: 1.3, baja: 1.15, vol: 0.15 },
+  helado: { tipo: 'sine', base: 940, sube: 1.2, baja: 1.45, vol: 0.14 },
+  foca: { tipo: 'square', base: 380, sube: 1.5, baja: 1.2, vol: 0.05 },
+  nieve: { tipo: 'sine', base: 560, sube: 1.15, baja: 0.95, vol: 0.17 },
+  oso: { tipo: 'triangle', base: 300, sube: 1.3, baja: 0.85, vol: 0.18 },
   reina: { tipo: 'square', base: 420, sube: 1.4, baja: 1.1, vol: 0.05 },
   otro: { tipo: 'sine', base: 600, sube: 1.3, baja: 1, vol: 0.15 },
 };

@@ -50,6 +50,21 @@ const FORMAS = {
   // Osito de gomita: panzón (las orejitas se dibujan aparte)
   osito: superelipse(170, 190, 2.4),
   // Galletita: redonda con el borde apenas irregular
+  // Pingüino: ovalado y paradito
+  pinguino: superelipse(165, 200, 2.3),
+  // Helado: bocha redonda arriba y cucurucho en punta abajo
+  helado: (ang) => Math.sin(ang) < 0 ? superelipse(190, 175, 2.2)(ang) : superelipse(190, 250, 1.25)(ang),
+  // Foquita: larga y bajita
+  foca: superelipse(220, 150, 2.4),
+  // Muñequito de nieve: dos bolas (la de arriba más chica), con cinturita
+  munieco: (ang) => {
+    const base = superelipse(175, 215, 2.2)(ang);
+    // cinturita a los dos costados, un poco arriba del medio (ángulos -0.32 y PI + 0.32)
+    const cintura = 0.2 * Math.exp(-((ang + 0.32) ** 2) / 0.06) + 0.2 * Math.exp(-((ang - Math.PI - 0.32) ** 2) / 0.06);
+    // la bola de arriba es más chica
+    const arriba = Math.sin(ang) < -0.3 ? 0.84 + 0.16 * (1 - Math.min(1, (-Math.sin(ang) - 0.3) / 0.7)) : 1;
+    return base * (1 - cintura) * arriba;
+  },
   // Reina Chicle: una burbuja de chicle grandota
   burbuja: (ang) => superelipse(205, 195, 2.05)(ang) * (1 + 0.02 * Math.cos(ang * 6)),
   galleta: (ang) => superelipse(195, 178, 2)(ang) * (1 + 0.025 * Math.cos(ang * 9) + 0.015 * Math.cos(ang * 5 + 1)),
@@ -122,6 +137,47 @@ const APARIENCIAS = {
   galletita_normal: {
     forma: 'galleta', base: '#e8b46a', claro: '#ffe0a8', oscuro: '#b97a35', linea: '#6b3f12', alpha: 1, cara: 'feliz',
     extras: ['chispas'],
+  },
+  // ---- Temporada 2: Polo Squishy ----
+  pinguino_chicle: {
+    forma: 'pinguino', base: '#4a4f63', claro: '#7d8296', oscuro: '#2a2d3b', linea: '#15161e', alpha: 1, cara: 'malo',
+    extras: ['patitas', 'aletitas', 'mascara', 'chicle'], mascara: '#d8d4e0', patitas: '#a8865a',
+  },
+  pinguino_normal: {
+    forma: 'pinguino', base: '#3a5a9a', claro: '#7fa2e0', oscuro: '#223a6e', linea: '#142447', alpha: 1, cara: 'feliz',
+    extras: ['patitas', 'aletitas', 'mascara', 'gorrito'], mascara: '#ffffff', patitas: '#ffa53a', gorrito: '#ff7eb6',
+  },
+  helado_chicle: {
+    forma: 'helado', base: '#a58fae', claro: '#d6c6dc', oscuro: '#6e5a78', linea: '#3a2b42', alpha: 1, cara: 'malo', caraY: -0.32,
+    extras: ['cono', 'chorreado', 'chicle'], cono: '#a8906a', chorreado: '#8d7596',
+  },
+  helado_normal: {
+    forma: 'helado', base: '#ffc2e0', claro: '#fff0f8', oscuro: '#f08ac0', linea: '#a33a6a', alpha: 1, cara: 'feliz', caraY: -0.32,
+    extras: ['cono', 'chorreado', 'cereza'], cono: '#e8b060', chorreado: '#ff9fd0', cereza: '#ff2d55',
+  },
+  foca_chicle: {
+    forma: 'foca', base: '#8a8a99', claro: '#c0c0cc', oscuro: '#5a5a6b', linea: '#2e2e3a', alpha: 1, cara: 'malo',
+    extras: ['aletitas', 'bigotes', 'chicle'],
+  },
+  foca_normal: {
+    forma: 'foca', base: '#d4dff0', claro: '#ffffff', oscuro: '#9fb2d0', linea: '#4a5f82', alpha: 1, cara: 'feliz',
+    extras: ['aletitas', 'bigotes', 'manchitas'],
+  },
+  nieve_chicle: {
+    forma: 'munieco', base: '#c6c2d0', claro: '#ecebf2', oscuro: '#8f8a9e', linea: '#4a4558', alpha: 1, cara: 'malo', caraY: -0.42, caraTam: 0.8,
+    extras: ['botones', 'gorrito', 'chicle'], gorrito: '#6b6480',
+  },
+  nieve_normal: {
+    forma: 'munieco', base: '#f4f8ff', claro: '#ffffff', oscuro: '#c8d6ef', linea: '#5a6f96', alpha: 1, cara: 'feliz', caraY: -0.42, caraTam: 0.8,
+    extras: ['botones', 'gorrito', 'bufanda'], gorrito: '#7fd3ee', bufanda: '#ff5a7a',
+  },
+  oso_chicle: {
+    forma: 'osito', base: '#b3b0c0', claro: '#dddbe6', oscuro: '#7d7a8f', linea: '#3f3c4f', alpha: 1, cara: 'malo',
+    extras: ['orejitas', 'hocico', 'chicle'],
+  },
+  oso_normal: {
+    forma: 'osito', base: '#f4f8ff', claro: '#ffffff', oscuro: '#c8d6ef', linea: '#5a6f96', alpha: 1, cara: 'feliz',
+    extras: ['orejitas', 'hocico'],
   },
   reina: {   // la Reina Chicle (jefa de la Temporada 2)
     forma: 'burbuja', base: '#ff6fb5', claro: '#ffd0ea', oscuro: '#d13a8a', linea: '#7a1550', alpha: 0.95, cara: 'malo',
@@ -380,6 +436,8 @@ class Squishy {
     if (ap.extras.includes('orejas')) this.dibujarOrejas(ctx, P, cx, cy);
     if (ap.extras.includes('envoltorio')) this.dibujarEnvoltorio(ctx, cx, cy, A, B);
     if (ap.extras.includes('orejitas')) this.dibujarOrejitas(ctx, P, cx, cy);
+    if (ap.extras.includes('aletitas')) this.dibujarAletitas(ctx, cx, cy, A, B);
+    if (ap.extras.includes('patitas')) this.dibujarPatitas(ctx, A);
 
     // Cuerpo con degradé (luz arriba a la izquierda)
     ctx.save();
@@ -403,6 +461,12 @@ class Squishy {
     if (ap.extras.includes('granas')) this.dibujarGranas(ctx, cx, cy, A, B);
     if (ap.extras.includes('chispas')) this.dibujarChispas(ctx, cx, cy, A, B);
     if (ap.extras.includes('grietas')) this.dibujarGrietas(ctx, cx, cy, A, B);
+    if (ap.extras.includes('mascara')) { ctx.fillStyle = ap.mascara; ctx.beginPath(); ctx.ellipse(cx, cy + B * 0.12, A * 0.7, B * 0.8, 0, 0, Math.PI * 2); ctx.fill(); }
+    if (ap.extras.includes('cono')) this.dibujarCono(ctx, cx, cy, A, B);
+    if (ap.extras.includes('chorreado')) this.dibujarChorreado(ctx, cx, cy, A, B);
+    if (ap.extras.includes('manchitas')) { ctx.fillStyle = 'rgba(90,110,150,0.25)'; for (const [fx, fy, r] of [[-0.6, -0.4, 16], [0.55, -0.5, 12], [0.7, 0.2, 14], [-0.75, 0.25, 10], [0.2, -0.75, 9]]) { ctx.beginPath(); ctx.arc(cx + fx * A, cy + fy * B, r, 0, Math.PI * 2); ctx.fill(); } }
+    if (ap.extras.includes('botones')) { ctx.fillStyle = '#2b2b3a'; for (const fy of [0.25, 0.55, 0.82]) { ctx.beginPath(); ctx.arc(cx, cy + fy * B, 13, 0, Math.PI * 2); ctx.fill(); } }
+    if (ap.extras.includes('hocico')) { ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(cx, cy + B * 0.32, A * 0.34, B * 0.22, 0, 0, Math.PI * 2); ctx.fill(); }
     if (ap.extras.includes('panza')) { ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.beginPath(); ctx.ellipse(cx, cy + B * 0.35, A * 0.5, B * 0.4, 0, 0, Math.PI * 2); ctx.fill(); }
     if (ap.extras.includes('tostadito')) { const g2 = ctx.createLinearGradient(0, cy + B * 0.6, 0, cy + B); g2.addColorStop(0, 'rgba(230,170,110,0)'); g2.addColorStop(1, 'rgba(230,170,110,0.55)'); ctx.fillStyle = g2; ctx.fillRect(cx - A * 1.2, cy + B * 0.5, A * 2.4, B); }
     ctx.restore();
@@ -424,14 +488,17 @@ class Squishy {
     if (ap.extras.includes('cereza')) this.dibujarCereza(ctx, P);
     if (ap.extras.includes('chicle')) this.dibujarChicle(ctx, P, cx, cy, A, B);
     if (ap.extras.includes('corona')) this.dibujarCorona(ctx, P);
+    if (ap.extras.includes('bufanda')) this.dibujarBufanda(ctx, cx, cy, A, B);
+    if (ap.extras.includes('gorrito')) this.dibujarGorrito(ctx, P);
     if (ap.extras.includes('burbujita')) {
       const r = 22 + (Math.sin(this.t * 1.4) + 1) * 16, b = P[Math.round(N_PUNTOS * 0.18)];
       ctx.fillStyle = 'rgba(255,140,200,0.8)'; ctx.strokeStyle = this.ap.linea; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.arc(b.x + r * 0.7, b.y - r * 0.3, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
 
-    this.dibujarCara(ctx, cx, cy + B * 0.12, A, B);
-    if (ap.extras.includes('bigotes')) this.dibujarBigotes(ctx, cx, cy + B * 0.12, A);
+    const caraY = cy + B * (ap.caraY ?? 0.12);   // algunos squishies tienen la cara más arriba (el muñequito)
+    this.dibujarCara(ctx, cx, caraY, A, B * (ap.caraTam ?? 1));
+    if (ap.extras.includes('bigotes')) this.dibujarBigotes(ctx, cx, caraY, A);
     this.tex.refresh();
   }
 
@@ -820,6 +887,63 @@ class Squishy {
     ctx.fillStyle = 'rgba(255,140,200,0.75)'; ctx.strokeStyle = '#b8236f'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(b.x + r * 0.6, b.y - r * 0.4, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.arc(b.x + r * 0.35, b.y - r * 0.7, r * 0.22, 0, Math.PI * 2); ctx.fill();
+  }
+
+  dibujarAletitas(ctx, cx, cy, A, B) {
+    const ap = this.ap, mov = Math.sin(this.t * 3) * 0.12;
+    for (const lado of [-1, 1]) {
+      ctx.save(); ctx.translate(cx + lado * A * 0.9, cy + B * 0.15); ctx.rotate(lado * (0.5 + mov));
+      ctx.fillStyle = ap.oscuro; ctx.strokeStyle = ap.linea; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.ellipse(lado * 20, 30, 34, 70, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  dibujarPatitas(ctx, A) {
+    ctx.fillStyle = this.ap.patitas; ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 5;
+    for (const lado of [-1, 1]) { ctx.beginPath(); ctx.ellipse(PISO_X + lado * A * 0.38, PISO_Y - 4, 46, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  }
+
+  dibujarCono(ctx, cx, cy, A, B) {
+    // el cucurucho: abajo, con cuadrille de barquillo
+    const y0 = cy + B * 0.12;
+    ctx.fillStyle = this.ap.cono; ctx.fillRect(cx - A * 1.3, y0, A * 2.6, B * 2);
+    ctx.strokeStyle = 'rgba(120,70,20,0.45)'; ctx.lineWidth = 6;
+    for (let k = -8; k <= 8; k++) {
+      ctx.beginPath(); ctx.moveTo(cx + k * 50, y0); ctx.lineTo(cx + k * 50 + 300, y0 + 300); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + k * 50, y0); ctx.lineTo(cx + k * 50 - 300, y0 + 300); ctx.stroke();
+    }
+  }
+
+  dibujarChorreado(ctx, cx, cy, A, B) {
+    // el helado que chorrea sobre el cucurucho
+    const y0 = cy + B * 0.1;
+    ctx.fillStyle = this.ap.chorreado;
+    ctx.beginPath(); ctx.moveTo(cx - A * 1.2, y0 - 30);
+    const gotas = [[-0.8, 30], [-0.5, 60], [-0.2, 26], [0.15, 72], [0.45, 34], [0.75, 52]];
+    for (const [fx, l] of gotas) { const x = cx + fx * A; ctx.lineTo(x - 22, y0); ctx.quadraticCurveTo(x - 22, y0 + l, x, y0 + l + 8 + Math.sin(this.t * 2 + fx * 5) * 4); ctx.quadraticCurveTo(x + 22, y0 + l, x + 22, y0); }
+    ctx.lineTo(cx + A * 1.2, y0 - 30); ctx.closePath(); ctx.fill();
+  }
+
+  dibujarBufanda(ctx, cx, cy, A, B) {
+    const ap = this.ap, y = ap.forma === 'munieco' ? cy - B * 0.02 : cy - B * 0.25;
+    const ancho = ap.forma === 'munieco' ? A * 0.84 : A * 0.86;
+    ctx.fillStyle = ap.bufanda; ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.roundRect(cx - ancho, y - 22, ancho * 2, 44, 20); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.translate(cx + ancho * 0.45, y + 10); ctx.rotate(0.15 + Math.sin(this.t * 2) * 0.05);
+    ctx.beginPath(); ctx.roundRect(-20, 0, 40, 110, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.5)'; for (const yy of [30, 60, 90]) ctx.fillRect(-20, yy, 40, 8);
+    ctx.restore();
+  }
+
+  dibujarGorrito(ctx, P) {
+    const top = P[0], c = this.ap.gorrito, inc = (this.sx - this.sy) * 0.5;
+    ctx.save(); ctx.translate(top.x, top.y + 30); ctx.rotate(inc + 0.1);
+    ctx.fillStyle = c; ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-85, 0); ctx.quadraticCurveTo(-70, -95, 0, -100); ctx.quadraticCurveTo(70, -95, 85, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.roundRect(-95, -18, 190, 34, 16); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -105, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
   }
 
   dibujarCorona(ctx, P) {

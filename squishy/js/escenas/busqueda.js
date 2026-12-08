@@ -18,6 +18,8 @@ const LUGARES_BUSQUEDA = {
     { tipo: 'lapida', x: 0.7, y: 0.82 }, { tipo: 'calabaza', x: 0.36, y: 0.8 }],
   dulce: [{ tipo: 'chupetin', x: 0.2, y: 0.6 }, { tipo: 'pastel', x: 0.52, y: 0.56 }, { tipo: 'frasco', x: 0.82, y: 0.62 },
     { tipo: 'algodon', x: 0.7, y: 0.82 }, { tipo: 'galletaGrande', x: 0.34, y: 0.8 }],
+  polo: [{ tipo: 'iglu', x: 0.24, y: 0.6 }, { tipo: 'pinoNevado', x: 0.56, y: 0.55 }, { tipo: 'bloqueHielo', x: 0.84, y: 0.62 },
+    { tipo: 'trineo', x: 0.68, y: 0.82 }, { tipo: 'montonNieve', x: 0.34, y: 0.8 }],
 };
 
 class EscenaBusqueda extends Phaser.Scene {
@@ -195,6 +197,32 @@ class EscenaBusqueda extends Phaser.Scene {
       g.fillStyle(0x5a3216, 1); for (const [dx, dy] of [[-60, -140], [40, -160], [70, -80], [-30, -60], [-80, -90], [10, -110]]) g.fillEllipse(dx, dy, 26, 20);
       alto = 200; ancho = 260; ojoX = 40;
     }
+    // ---- Polo Squishy ----
+    else if (tipo === 'iglu') {
+      g.fillStyle(0xe8f2ff, 1); g.slice(0, 0, 150, Math.PI, 0, false); g.fillPath();
+      g.lineStyle(5, 0xb8c8e0, 1); g.beginPath(); g.arc(0, 0, 150, Math.PI, 0, false); g.strokePath();
+      g.lineStyle(4, 0xb8c8e0, 1); for (const yy of [-50, -100]) g.lineBetween(-140 + (yy === -100 ? 30 : 0), yy, 140 - (yy === -100 ? 30 : 0), yy);
+      g.fillStyle(0x2a3550, 1); g.fillRoundedRect(-45, -80, 90, 80, { tl: 45, tr: 45, bl: 0, br: 0 });
+      alto = 150; ancho = 300; ojoX = 60;
+    } else if (tipo === 'pinoNevado') {
+      g.fillStyle(0x5a3820, 1); g.fillRect(-16, -50, 32, 50);
+      g.fillStyle(0x2f6a5a, 1); g.fillTriangle(-130, -40, 130, -40, 0, -230); g.fillTriangle(-100, -150, 100, -150, 0, -320);
+      g.fillStyle(0xffffff, 0.95); g.fillTriangle(-60, -175, 60, -175, 0, -280); g.fillEllipse(-60, -48, 90, 22); g.fillEllipse(60, -48, 90, 22);
+      alto = 230; ancho = 260; ojoX = 0;
+    } else if (tipo === 'bloqueHielo') {
+      g.fillStyle(0x9fd8f5, 0.9); g.fillRoundedRect(-110, -190, 220, 190, 18);
+      g.fillStyle(0xd8f3ff, 0.8); g.fillTriangle(-90, -170, -20, -170, -90, -90); g.fillRect(40, -160, 18, 100);
+      alto = 190; ancho = 230; ojoX = 0;
+    } else if (tipo === 'trineo') {
+      g.fillStyle(0xd23b4a, 1); g.fillRoundedRect(-130, -120, 260, 80, 20); g.fillRect(-100, -160, 30, 50);
+      g.lineStyle(12, 0x8a5a3b, 1); g.lineBetween(-140, -20, 130, -20); g.lineBetween(-100, -40, -100, -20); g.lineBetween(90, -40, 90, -20);
+      g.beginPath(); g.arc(130, -50, 30, -Math.PI / 2, Math.PI / 2); g.strokePath();
+      alto = 160; ancho = 280; ojoX = 30;
+    } else if (tipo === 'montonNieve') {
+      g.fillStyle(0xf4f8ff, 1); for (const [dx, dy, r] of [[-80, -50, 70], [0, -90, 90], [80, -50, 70], [-30, -30, 70], [40, -30, 70]]) g.fillCircle(dx, dy, r);
+      g.fillStyle(0xd0deef, 1); g.fillEllipse(30, -10, 220, 30);
+      alto = 175; ancho = 300; ojoX = -20;
+    }
     cont.add(g);
     return { tipo, cont, x, y, alto, ancho, ojoX };
   }
@@ -236,6 +264,9 @@ class EscenaBusqueda extends Phaser.Scene {
       g.fillStyle(0x3a3550, 1); g.fillRect(0, H * 0.38, W, H * 0.62);
       g.fillStyle(0xc9b8ff, 0.08);
       for (let k = 0; k < 8; k++) g.fillEllipse((k * 197) % W, H * 0.45 + k * H * 0.07, 500, 90);   // niebla
+    } else if (zona === 'polo') {
+      g.fillStyle(0x8fa8d8, 1); g.fillTriangle(-100, H * 0.38, W * 0.3, H * 0.15, W * 0.7, H * 0.38); g.fillTriangle(W * 0.4, H * 0.38, W * 0.75, H * 0.2, W * 1.1, H * 0.38);
+      g.fillStyle(0xe8f2ff, 1); g.fillRect(0, H * 0.38, W, H * 0.62);
     } else if (zona === 'dulce') {
       g.fillStyle(0x4a2a3a, 1);                                                 // casitas de galletita
       for (let k = 0; k < 4; k++) { const x = W * (0.12 + k * 0.26); g.fillRect(x - 100, H * 0.2, 200, H * 0.18); g.fillStyle(0xffc2e0, 0.5); g.fillRect(x - 110, H * 0.19, 220, 28); g.fillStyle(0x4a2a3a, 1); }
@@ -325,6 +356,7 @@ class EscenaBusqueda extends Phaser.Scene {
       lapida: 'Sólo flores', cripta: '¡Puaj, telarañas!', arbolSeco: 'Sólo ramitas',
       cortina: 'Sólo polvo, ¡achís!', caldero: 'Es sopa de calabaza', cofre: 'Está lleno de medias', barril: 'Huele a manzana',
       chupetin: 'Es un chupetín gigante', pastel: '¡Qué rica torta!', frasco: 'Sólo caramelos', algodon: 'Es algodón de azúcar', galletaGrande: '¡Crunch! Una galleta',
+      iglu: 'Hay una lucecita adentro', pinoNevado: '¡Te cayó nieve encima!', bloqueHielo: 'Es hielo, ¡brrr!', trineo: '¡Qué lindo trineo!', montonNieve: 'Sólo nieve',
     };
     this.globo.decir(frases[e.tipo] + '\n¡Seguí las huellas!', 1900);
   }

@@ -274,6 +274,14 @@ function ponerFondo(escena, nombre, { x = 0, y = 0, ancho = escena.scale.width, 
   return img;
 }
 
+// Dónde cae en la pantalla un punto del fondo de nivel (px, py en píxeles de la imagen de 1080 x 1920),
+// con el mismo recorte que hace ponerFondo en pantalla completa
+function puntoFondo(escena, px, py) {
+  const W = escena.scale.width, H = escena.scale.height;
+  const k = Math.max(W / 1080, H / 1920);
+  return { x: W / 2 + (px - 540) * k, y: H - (1920 - py) * k, k };
+}
+
 // Ícono de engranaje (opciones)
 function iconoOpciones(escena, x, y, alTocar) {
   const b = botonIcono(escena, x, y, '', alTocar);

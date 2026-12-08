@@ -5,7 +5,7 @@
 // Al subir cambios, subir VERSION (y VERSION_JUEGO en js/main.js, que se ve
 // en la pantalla de título para saber qué versión está corriendo).
 // =====================================================================
-const VERSION = 15;
+const VERSION = 16;
 const CACHE = 'roma-squishies-v' + VERSION;
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest',
@@ -15,7 +15,8 @@ const ARCHIVOS = [
   'js/escenas/estante.js', 'js/escenas/bao.js', 'js/escenas/dumpling.js', 'js/escenas/manteca.js',
   'js/escenas/gatito.js', 'js/escenas/murcielago.js', 'js/escenas/gelatina.js', 'js/escenas/arana.js',
   'js/escenas/caramelo.js', 'js/escenas/jefe.js',
-  'js/escenas/dona.js', 'js/escenas/cupcake.js', 'js/escenas/malvavisco.js', 'js/escenas/osito.js', 'js/escenas/galletita.js', 'js/escenas/final.js', 'js/main.js',
+  'js/escenas/dona.js', 'js/escenas/cupcake.js', 'js/escenas/malvavisco.js', 'js/escenas/osito.js', 'js/escenas/galletita.js',
+  'js/escenas/pinguino.js', 'js/escenas/helado.js', 'js/escenas/foca.js', 'js/escenas/nieve.js', 'js/escenas/oso.js', 'js/escenas/final.js', 'js/main.js',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-maskable-512.png',
 ];
 
