@@ -89,6 +89,12 @@ const VOCES = {
   arana: { tipo: 'triangle', base: 740, sube: 0.8, baja: 1.3, vol: 0.15 },
   caramelo: { tipo: 'sine', base: 1000, sube: 1.3, baja: 1.6, vol: 0.13 },
   calabazon: { tipo: 'square', base: 190, sube: 1.3, baja: 0.8, vol: 0.06 },
+  dona: { tipo: 'triangle', base: 560, sube: 1.35, baja: 1.05, vol: 0.15 },
+  cupcake: { tipo: 'sine', base: 880, sube: 1.25, baja: 1.4, vol: 0.14 },
+  malvavisco: { tipo: 'sine', base: 470, sube: 1.1, baja: 0.85, vol: 0.18 },
+  osito: { tipo: 'triangle', base: 680, sube: 1.5, baja: 0.9, vol: 0.15 },
+  galletita: { tipo: 'triangle', base: 760, sube: 1.2, baja: 1.35, vol: 0.14 },
+  reina: { tipo: 'square', base: 420, sube: 1.4, baja: 1.1, vol: 0.05 },
   otro: { tipo: 'sine', base: 600, sube: 1.3, baja: 1, vol: 0.15 },
 };
 
@@ -116,6 +122,10 @@ const Musica = {
     bosque: { base: 220.0, ms: 340, tipo: 'sine', notas: [0, 3, 7, 10, 7, 3, 5, 3, 0, 3, 7, 12, 10, 7, 5, 3] },
     cementerio: { base: 293.7, ms: 360, tipo: 'sine', notas: [0, 7, 12, 7, 3, 7, 10, 7, 0, 7, 12, 15, 14, 12, 10, 7] },
     castillo: { base: 196.0, ms: 260, tipo: 'square', notas: [0, 3, 6, 3, 0, 3, 7, 6, 0, 3, 6, 10, 9, 6, 3, 1] },
+    dulce: { base: 329.6, ms: 240, tipo: 'triangle', notas: [0, 4, 7, 12, 7, 4, 9, 7, 5, 9, 12, 9, 7, 4, 2, 4] },
+    polo: { base: 392.0, ms: 320, tipo: 'sine', notas: [0, 7, 12, 14, 12, 7, 9, 7, 4, 7, 11, 12, 11, 7, 4, 2] },
+    mar: { base: 246.9, ms: 340, tipo: 'sine', notas: [0, 4, 7, 9, 7, 4, 2, 4, 0, 4, 9, 11, 9, 7, 4, 2] },
+    nubes: { base: 349.2, ms: 300, tipo: 'triangle', notas: [0, 5, 9, 12, 14, 12, 9, 5, 7, 11, 14, 16, 14, 11, 7, 4] },
   },
   tocar(zona) {
     if (!this.TEMAS[zona]) zona = 'pueblo';

@@ -4,7 +4,7 @@
 const CLAVE_GUARDADO = 'roma-squishies-v1';
 
 const Guardado = {
-  datos: { rescatados: [], estrellas: {}, sonido: true, vibracion: true, musica: true, dificultad: 'normal', vioHistoria: false },
+  datos: { rescatados: [], estrellas: {}, sonido: true, vibracion: true, musica: true, dificultad: 'normal', vioHistoria: false, vioHistoria2: false },
 
   cargar() {
     try {
@@ -33,7 +33,7 @@ const Guardado = {
 
   cambiar(clave, valor) { this.datos[clave] = valor; this.guardar(); },
 
-  borrarTodo() { this.datos.rescatados = []; this.datos.estrellas = {}; this.datos.vioHistoria = false; this.guardar(); },
+  borrarTodo() { this.datos.rescatados = []; this.datos.estrellas = {}; this.datos.vioHistoria = false; this.datos.vioHistoria2 = false; this.guardar(); },
 };
 
 // ---------- Dificultad ----------

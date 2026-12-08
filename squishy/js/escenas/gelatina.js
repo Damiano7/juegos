@@ -3,16 +3,16 @@
 // La Gelatina Zombi se divide en gelatinitas que salen de las tumbas.
 // Hay que tocarlas antes de que se escondan. ¡Pero ojo! Desde la mitad
 // también se asoman amigos ya rescatados: a esos NO hay que tocarlos.
-// Cada 5 gelatinitas reventadas se llena un corazón.
+// Cada 7 gelatinitas reventadas se llena un corazón.
 // =====================================================================
 const RONDAS_GELATINA = [
   { visible: 1400, cada: 950, juntas: 1, amigos: 0 },
   { visible: 1200, cada: 820, juntas: 2, amigos: 0 },
-  { visible: 1050, cada: 720, juntas: 2, amigos: 0.22 },
-  { visible: 920, cada: 640, juntas: 3, amigos: 0.25 },
-  { visible: 820, cada: 580, juntas: 3, amigos: 0.3 },
+  { visible: 1050, cada: 720, juntas: 2, amigos: 0.25 },
+  { visible: 920, cada: 640, juntas: 3, amigos: 0.3 },
+  { visible: 820, cada: 580, juntas: 3, amigos: 0.36 },
 ];
-const POR_CORAZON_GELATINA = 5;
+const POR_CORAZON_GELATINA = 7;
 
 class EscenaGelatina extends EscenaNivel {
   constructor() { super('gelatina'); }
@@ -62,7 +62,7 @@ class EscenaGelatina extends EscenaNivel {
     if (ocupadas >= r.juntas || this.ganado) return;
     const libre = Phaser.Utils.Array.GetRandom(this.tumbas.filter((t) => !t.quien));
     const amigo = Math.random() < r.amigos;
-    const apariencia = amigo ? Phaser.Utils.Array.GetRandom(['bao_normal', 'dumpling_normal', 'manteca_normal']) : 'gelatina_halloween';
+    const apariencia = amigo ? Phaser.Utils.Array.GetRandom(['bao_normal', 'dumpling_normal', 'manteca_normal', 'gatito_normal', 'murcielago_normal']) : 'gelatina_halloween';
     const img = this.add.image(libre.x, libre.y + 8, fotoSquishy(this, apariencia)).setOrigin(...ORIGEN_SQUISHY).setDepth(3).setScale(0.26, 0);
     const q = { img, amigo, tumba: libre, vivo: true };
     libre.quien = q;

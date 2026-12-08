@@ -251,6 +251,11 @@ const FONDOS = [
   'busqueda_pueblo', 'busqueda_bosque', 'busqueda_cementerio', 'busqueda_castillo',
   'nivel_bao', 'nivel_dumpling', 'nivel_manteca', 'nivel_gatito', 'nivel_murcielago', 'nivel_gelatina', 'nivel_arana',
   'nivel_caramelo', 'nivel_calabazon', 'final', 'estante',
+  // Temporada 2 (las que todavía no están se dibujan por código)
+  'mapa_dulce', 'busqueda_dulce', 'nivel_dona', 'nivel_cupcake', 'nivel_malvavisco', 'nivel_osito', 'nivel_galletita',
+  'mapa_polo', 'busqueda_polo', 'nivel_pinguino', 'nivel_helado', 'nivel_foca', 'nivel_nieve', 'nivel_oso',
+  'mapa_mar', 'busqueda_mar', 'nivel_pulpo', 'nivel_ballena', 'nivel_estrellamar', 'nivel_ajolote', 'nivel_medusa',
+  'mapa_nubes', 'busqueda_nubes', 'nivel_nube', 'nivel_unicornio', 'nivel_estrellita', 'nivel_arcoiris', 'nivel_reina', 'final2',
 ];
 
 function cargarFondos(escena) {

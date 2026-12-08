@@ -8,8 +8,8 @@
 //     dedos a la vez (con más dedos se llena más rápido) mientras los
 //     amigos rescatados ayudan. ¡Y se vuelve bueno!
 // =====================================================================
-const FASE1_SEGUNDOS = 18;
-const FASE2_ESTRELLAS = 4;
+const FASE1_SEGUNDOS = 30;
+const FASE2_ESTRELLAS = 6;
 
 class EscenaJefe extends EscenaNivel {
   constructor() { super('jefe'); }
@@ -301,7 +301,7 @@ class EscenaJefe extends EscenaNivel {
   actualizarFase3(dt) {
     const W = this.W, H = this.H;
     const dedos = this.dedosEncima();
-    const velocidad = [0, 0.075, 0.19, 0.32][Math.min(dedos, 3)];
+    const velocidad = [0, 0.06, 0.15, 0.26][Math.min(dedos, 3)];
     this.apreton = Phaser.Math.Clamp(this.apreton + (dedos ? velocidad : -0.04) * dt, 0, 1);
     this.textoDedos.setText(dedos === 0 ? '' : dedos === 1 ? '¡1 dedo! ¡Poné más!' : dedos === 2 ? '¡2 dedos! ¡Más fuerte!' : '¡' + dedos + ' dedos! ¡SÚPER!');
     if (dedos >= 2 && this.time.now - (this._vib || 0) > 350) { this._vib = this.time.now; Vibrar.v(40); }

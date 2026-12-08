@@ -3,9 +3,11 @@
 // Está envuelto en vendas. Hay que agarrar la puntita de cada venda y
 // arrastrarla a lo largo para desenrollarla. Después aparecen arañitas:
 // si el dedo toca una mientras desenrolla, la venda se vuelve a enrollar
-// un poco. Desde la mitad, la momia se mueve de lado a lado.
+// un poco. Desde la mitad, la momia se mueve de lado a lado. Cuando le
+// sacás las 6 primeras, ¡se vuelve a envolver con 4 vendas más!
 // =====================================================================
-const VENDAS_DUMPLING = 6;
+const VENDAS_DUMPLING = 10;
+const TANDAS_DUMPLING = [[-45, -95, -145, -190, -235, -275], [-60, -130, -200, -262]];
 const ESCALA_DUMPLING = 1.15;
 
 class EscenaDumpling extends EscenaNivel {
@@ -18,7 +20,8 @@ class EscenaDumpling extends EscenaNivel {
     this.squishy = new Squishy(this, W / 2, this.baseY, 'dumpling_halloween', ESCALA_DUMPLING);
     this.squishy.habilitado = false; // en este nivel se tocan las vendas, no el squishy
 
-    this.crearVendas();
+    this.tanda = 0; this.hechas = 0;
+    this.crearVendas(TANDAS_DUMPLING[0]);
     this.gVendas = this.add.graphics().setDepth(8);
     this.gArrastre = this.add.graphics().setDepth(9);
     this.aranas = [];
@@ -35,14 +38,13 @@ class EscenaDumpling extends EscenaNivel {
   }
 
   // ---------- Vendas ----------
-  crearVendas() {
+  crearVendas(alturas) {
     // Medio ancho del dumpling a una altura y (relativa a la base, sin escala)
     const medioAncho = (y) => {
       const c = -85;
       if (y < c) return 200 * Math.sqrt(Math.max(0, 1 - ((y - c) / 190) ** 2));
       return 200 * Math.pow(Math.max(0, 1 - Math.abs((y - c) / 85) ** 3.5), 1 / 3.5);
     };
-    const alturas = [-45, -95, -145, -190, -235, -275].slice(0, VENDAS_DUMPLING);
     this.vendas = alturas.map((y, i) => {
       const ang = (i % 2 ? 1 : -1) * 0.2;
       const hw = Math.max(80, medioAncho(y)) * ESCALA_DUMPLING * 1.02;
@@ -103,10 +105,28 @@ class EscenaDumpling extends EscenaNivel {
     this.squishy.sacudir(0.6);
     const completo = this.llenarCorazon();
     if (completo) { this.transformar(); return; }
-    const hechas = this.vendas.filter((x) => x.hecha).length;
+    const hechas = ++this.hechas;
+    if (this.vendas.every((x) => x.hecha)) { this.reenvolver(); return; }
     if (hechas === 2) this.globo.decir('¡Cuidado con las arañitas!\nNo las toques', 2400);
     else if (hechas === 3) { this.globo.decir('¡Ahora se mueve!', 1800); this.empezarAMoverse(); }
     else this.globo.decir(Phaser.Utils.Array.GetRandom(['¡Bien!', '¡Una menos!', '¡Eso!']), 1200);
+  }
+
+  // ¡La momia se vuelve a envolver! Las vendas nuevas se enrollan solas
+  reenvolver() {
+    this.ocupado = true;
+    this.globo.decir('¡Uy! ¡Se está\nvolviendo a envolver!', 2200);
+    this.roma.sorprenderse();
+    Sonido.risaMalvada();
+    this.time.delayedCall(700, () => {
+      this.tanda++;
+      this.crearVendas(TANDAS_DUMPLING[1]);
+      this.vendas.forEach((v, i) => {
+        v.r = 0;
+        this.tweens.add({ targets: v, r: 1, duration: 500, delay: i * 220, ease: 'Quad.Out', onStart: () => { Sonido.tono({ tipo: 'sine', de: 300, a: 600, dur: 0.15, vol: 0.12 }); this.squishy.sacudir(0.4); } });
+      });
+      this.time.delayedCall(4 * 220 + 600, () => { this.ocupado = false; this.globo.decir('¡4 más! Y las arañas\nandan más rápido', 2000); });
+    });
   }
 
   empezarAMoverse() {
@@ -116,8 +136,8 @@ class EscenaDumpling extends EscenaNivel {
 
   // ---------- Arañitas ----------
   cuantasAranas() {
-    const hechas = this.vendas.filter((v) => v.hecha).length;
-    return hechas >= 4 ? 2 : hechas >= 2 ? 1 : 0;
+    const hechas = this.hechas;
+    return hechas >= 7 ? 3 : hechas >= 4 ? 2 : hechas >= 2 ? 1 : 0;
   }
 
   nuevaArana() {
@@ -197,7 +217,7 @@ class EscenaDumpling extends EscenaNivel {
 
     // arañitas
     while (this.aranas.length < this.cuantasAranas()) this.nuevaArana();
-    const rapidez = (this.vendas.filter((v) => v.hecha).length >= 4 ? 300 : 210) * dif().vel;
+    const rapidez = (this.hechas >= 6 ? 340 : this.hechas >= 4 ? 300 : 210) * dif().vel;
     for (const a of this.aranas) {
       a.fase += dt * 8; a.frio = Math.max(0, a.frio - dt);
       const dx = a.tx - a.x, dy = a.ty - a.y, d = Math.hypot(dx, dy);

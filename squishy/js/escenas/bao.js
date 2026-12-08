@@ -5,7 +5,8 @@
 // pasa de arriba: el fantasma se escapa y aparece en otro lado.
 // Cada acierto llena un corazón; con 5 se desembruja.
 // Se pone más difícil: barra más rápida, zona más chica, y después el
-// fantasma se mueve y se vuelve invisible un ratito.
+// fantasma se mueve, se vuelve invisible un ratito, y al final hasta la
+// zona verde se mueve. 8 corazones.
 // =====================================================================
 
 // Una fila por corazón: segundos que tarda la barra en llenarse, tamaño de la
@@ -15,14 +16,18 @@ const RONDAS_BAO = [
   { llenado: 1.45, zona: 0.2, mueve: 0, invisible: false },
   { llenado: 1.25, zona: 0.17, mueve: 1, invisible: false },
   { llenado: 1.1, zona: 0.15, mueve: 1.3, invisible: true },
-  { llenado: 0.95, zona: 0.13, mueve: 1.6, invisible: true },
+  { llenado: 1.05, zona: 0.14, mueve: 1.4, invisible: true },
+  { llenado: 1.3, zona: 0.18, mueve: 0, invisible: false, zonaMueve: 0.7 },
+  { llenado: 1.2, zona: 0.16, mueve: 1, invisible: false, zonaMueve: 0.9 },
+  { llenado: 1.1, zona: 0.15, mueve: 1.3, invisible: true, zonaMueve: 1.1 },
 ];
+// zonaMueve: la zona verde sube y baja mientras apretás (vueltas por segundo)
 
 class EscenaBao extends EscenaNivel {
   constructor() { super('bao'); }
 
   create() {
-    this.montar({ nivelId: 'bao', numero: 1 });
+    this.montar({ nivelId: 'bao', numero: 1, corazones: 8 });
     this.ronda = 0;
     const W = this.W, H = this.H;
 
@@ -55,6 +60,7 @@ class EscenaBao extends EscenaNivel {
     const tam = Math.min(0.35, r.zona * dif().tiempo);   // dificultad: zona verde más grande o más chica
     const desde = Phaser.Math.FloatBetween(0.42, 0.9 - tam);
     this.zona = { desde, hasta: desde + tam };
+    this.tamZona = tam; this.tZona = 0;
     this.presion = 0;
     this.dibujarBarra();
 
@@ -90,6 +96,13 @@ class EscenaBao extends EscenaNivel {
   actualizar() {
     const s = this.squishy;
     if (this.ganado || this.ocupado) return;
+    const r = RONDAS_BAO[this.ronda];
+    if (r.zonaMueve) {
+      // la zona verde sube y baja entre 0.35 y 0.95
+      this.tZona += this.game.loop.delta / 1000;
+      const medio = 0.65 + Math.sin(this.tZona * Math.PI * 2 * r.zonaMueve * 0.5 * dif().vel) * (0.3 - this.tamZona / 2);
+      this.zona = { desde: medio - this.tamZona / 2, hasta: medio + this.tamZona / 2 };
+    }
     if (s.mientrasApreto) {
       this.presion = (performance.now() - s.tInicio) / 1000 / (RONDAS_BAO[this.ronda].llenado * dif().tiempo);
       if (this.presion >= 1) {
@@ -125,8 +138,9 @@ class EscenaBao extends EscenaNivel {
     const completo = this.llenarCorazon();
     brillitos(this, this.barra.x, this.barra.y0 - (this.zona.desde + this.zona.hasta) / 2 * (this.barra.y0 - this.barra.y1), 10, [0x7dff9a, 0xffffff]);
     if (completo) { this.transformar(); return; }
-    const frases = ['¡Justo!', '¡Perfecto!', '¡Ahora se mueve!\n¡Atrapalo!', '¡Cuidado, se vuelve\ninvisible!'];
+    const frases = ['¡Justo!', '¡Perfecto!', '¡Ahora se mueve!\n¡Atrapalo!', '¡Cuidado, se vuelve\ninvisible!', '¡Muy bien!', '¡Ojo! Ahora la zona\nverde también se mueve', '¡Genial!', '¡El último!\n¡Todo junto!'];
     this.globo.decir(frases[this.ronda - 1], 1900);
+    if (this.ronda === 5) this.roma.sorprenderse();
     if (this.ronda === 2) this.roma.sorprenderse();
     this.ocupado = true;
     this.time.delayedCall(500, () => { this.ocupado = false; this.prepararRonda(); });

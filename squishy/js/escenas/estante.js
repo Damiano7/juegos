@@ -4,8 +4,13 @@
 // (Se muestran como fotos fijas; al tocar uno se vuelve "vivo" mientras
 // lo apretás, así no se gasta batería.)
 // =====================================================================
+// Páginas del estante: la Temporada 1, y dos páginas más para la Temporada 2
+const PAGINAS_ESTANTE = [[0, 9], [9, 19], [19, 29]];
+
 class EscenaEstante extends Phaser.Scene {
   constructor() { super('estante'); }
+
+  init(datos) { this.pagina = (datos && datos.pagina) || 0; }
 
   create() {
     const W = this.scale.width, H = this.scale.height;
@@ -30,30 +35,38 @@ class EscenaEstante extends Phaser.Scene {
 
     this.add.text(W * 0.32, H * 0.085, 'El estante\nde Roma', estiloTexto(76, COLORES.amarillo, '#5a1f00', { lineSpacing: -10 })).setOrigin(0.5);
 
-    // ----- Estantes: 3 filas de 3 -----
+    // ----- Estantes: 3 filas de 3 (o de 4 en las páginas de la Temporada 2) -----
+    const [desde, hasta] = PAGINAS_ESTANTE[this.pagina];
+    const lista = NIVELES.slice(desde, hasta);
+    const porFila = lista.length > 9 ? 4 : 3;
     const filas = [H * 0.36, H * 0.53, H * 0.7];
-    const cols = [W * 0.2, W * 0.5, W * 0.8];
+    const cols = porFila === 4 ? [W * 0.14, W * 0.38, W * 0.62, W * 0.86] : [W * 0.2, W * 0.5, W * 0.8];
     for (const y of filas) {
       g.fillStyle(0x5a3520, 1); g.fillRect(W * 0.04, y + 6, W * 0.92, 34);
       g.fillStyle(0x8a5a3b, 1); g.fillRect(W * 0.04, y, W * 0.92, 22);
     }
-    this.lugares = NIVELES.map((n, i) => {
-      const x = cols[i % 3], y = filas[Math.floor(i / 3)];
-      const rescatado = Guardado.estaRescatado(n.id);
-      const escala = n.jefe ? 0.6 : 0.55;
+    this.lugares = lista.map((n, i) => {
+      const x = cols[i % porFila], y = filas[Math.floor(i / porFila)];
+      const rescatado = Guardado.estaRescatado(n.id) && !!n.buena;
+      const escala = (n.jefe ? 0.6 : 0.55) * (porFila === 4 ? 0.8 : 1);
       const img = this.add.image(x, y + 4, fotoSquishy(this, rescatado ? n.buena : 'misterio')).setOrigin(...ORIGEN_SQUISHY).setScale(escala);
       if (!rescatado) img.setAlpha(0.35);
-      const nombre = this.add.text(x, y + 50, rescatado ? n.nombre : '¿?', estiloTexto(34, '#ffffff', COLORES.tinta, { wordWrap: { width: 300 } })).setOrigin(0.5, 0);
+      const nombre = this.add.text(x, y + 50, rescatado ? n.nombre : '¿?', estiloTexto(porFila === 4 ? 30 : 34, '#ffffff', COLORES.tinta, { wordWrap: { width: porFila === 4 ? 240 : 300 }, align: 'center' })).setOrigin(0.5, 0);
       return { n, x, y: y + 4, escala, img, rescatado, nombre };
     });
 
     // ----- Roma -----
     this.roma = new Roma(this, W * 0.16, H * 0.99, 0.55);
     this.globo = new Globo(this, W * 0.58, H * 0.83, 700, true);
-    const cuantos = this.lugares.filter((l) => l.rescatado).length;
+    const cuantos = Guardado.datos.rescatados.length;
     this.time.delayedCall(450, () => this.globo.decir(cuantos ? '¡Apretalos todo\nlo que quieras!' : 'Todavía no rescataste\na ningún squishy', 2800));
 
     iconoCasa(this, 90, 90, () => irAEscena(this, 'mapa'));
+    // flechas para cambiar de página
+    const pag = this.pagina, total = PAGINAS_ESTANTE.length;
+    this.add.text(W * 0.775, H * 0.2, (pag + 1) + ' / ' + total, estiloTexto(40)).setOrigin(0.5);
+    if (pag > 0) boton(this, W * 0.66, H * 0.2, '◀', () => irAEscena(this, 'estante', { pagina: pag - 1 }), { ancho: 130, alto: 110, tam: 54, color: 0x9be7ff, borde: 0x2d6f9c });
+    if (pag < total - 1) boton(this, W * 0.89, H * 0.2, '▶', () => irAEscena(this, 'estante', { pagina: pag + 1 }), { ancho: 130, alto: 110, tam: 54, color: 0x9be7ff, borde: 0x2d6f9c });
     iconoSonido(this, 90, 240);
 
     this.input.on('pointerdown', (p) => this.tocar(p));
@@ -185,6 +198,11 @@ const PERSONALIDADES = {
   gelatina: { anim: 'derretir', tono: 360, frases: ['¡Bloop!', '¡Soy de frutilla!', '¡Tiemblo de alegría!', 'Wobble wobble'] },
   arana: { anim: 'rebotes', tono: 760, frases: ['¡Te tejo un corazón!', '¡Ocho abrazos!', '¡Qué lindo moño!', '¡Hola, Roma!'] },
   caramelo: { anim: 'girar', tono: 1100, frases: ['¡Soy re dulce!', '¡No me comas!', 'Crunch, crunch', '¡Sabor frutilla!'] },
+  dona: { anim: 'girar', tono: 560, frases: ['¡Tengo granitas!', '¡Bailá conmigo!', '¡Soy re esponjosa!', '¡Ya no estoy pegajosa!'] },
+  cupcake: { anim: 'estirar', tono: 880, frases: ['¡Mirá mi cereza!', '¡Feliz cumple!', '¡Soy de frutilla!', '¡Decorame!'] },
+  malvavisco: { anim: 'derretir', tono: 470, frases: ['¡Soy re suavecito!', '¡No me tuestes!', '¡Puf, puf!', 'Mmm, chocolate'] },
+  osito: { anim: 'rebotes', tono: 680, frases: ['¡Boing de gomita!', '¡Salí del laberinto!', '¡Soy de frutilla!', '¡Abrazo de oso!'] },
+  galletita: { anim: 'girar', tono: 760, frases: ['¡Ya estoy enterita!', '¡Crunch!', '¡Con chispas!', '¡Gracias, Roma!'] },
   calabazon: { anim: 'rebotes', tono: 330, frases: ['¡Gracias por apretarme!', '¡Ahora soy bueno!', '¡Abrazo de calabaza!', '¡Somos amigos!'] },
   otro: { anim: 'girar', tono: 600, frases: ['¡Hola, Roma!', '¡Gracias!'] },
 };

@@ -1,6 +1,7 @@
 ROMA Y LOS SQUISHIES
 ====================
-Juego para celular (Android), en vertical. ¡Completo! Fases 1, 2 y 3: los 8 squishies, la pelea final con Calabazón y el final.
+Juego para celular (Android), en vertical. Temporada 1 completa (8 squishies, Calabazón y el final).
+Temporada 2 (La Reina Chicle) en camino: ya está el Pueblo Dulce (niveles 10 a 14).
 
 CÓMO ABRIRLO
 - En la PC con XAMPP: http://localhost/juegos/squishy/
@@ -19,7 +20,7 @@ CÓMO SE JUEGA
 - Opciones (engranaje arriba a la izquierda del título): música, sonidos, vibración,
   DIFICULTAD (Fácil / Normal / Difícil: cambia los tiempos y velocidades de todos los niveles),
   ver la historia, créditos y borrar el progreso (pide tocar dos veces).
-- Al terminar todo, en el título aparece "¡Juego completado!" con las estrellas juntadas (de 27).
+- Al terminar todo, en el título aparece "¡Juego completado!" con las estrellas juntadas (de 27; al terminar la Temporada 2, de todas).
 - Pantalla de título: tocar a Roma (festeja), apretar a Calabazón (se ríe), ¡JUGAR!
 - Mapa: deslizar para arriba y abajo. Tocar un squishy embrujado: Roma camina hasta ahí.
   Los que ya rescataste se pueden volver a jugar (van directo al juego, sin linterna).
@@ -30,31 +31,51 @@ CÓMO SE JUEGA
 - Nivel 1, Bao Fantasma ("Apretón justo"): mantener apretado al fantasma hace subir la
   barra de fuerza. Hay que SOLTAR cuando está en la zona verde.
   Antes de lo verde = muy flojito. Si la barra llega arriba = se escapa y aparece en otro lado.
-  Cada acierto llena un corazón; con 5 se desembruja. Cada vez es más difícil:
-  barra más rápida, zona verde más chica, después se mueve y al final se vuelve invisible.
+  Cada acierto llena un corazón; con 8 se desembruja. Cada vez es más difícil:
+  barra más rápida, zona verde más chica, después se mueve, se vuelve invisible, y en las
+  últimas 3 la zona verde sube y baja.
   Estrellas: 0-1 errores = 3, 2-4 errores = 2, más = 1 (igual en todos los niveles).
 - Nivel 2, Dumpling Momia ("Desvendar"): agarrar la puntita brillante de cada venda y
   arrastrarla a lo largo para desenrollarla. Después aparecen arañitas: si el dedo toca una,
-  la venda se enrolla de nuevo un poco. Desde la mitad, la momia se mueve.
+  la venda se enrolla de nuevo un poco. Desde la mitad, la momia se mueve. Cuando le sacás las 6
+  primeras, se vuelve a envolver con 4 más (10 en total).
 - Nivel 3, Manteca Derretida ("Untar tostadas"): frotar la tostada con el dedo hasta llenar
   la barra "untada" antes de que el termómetro se ponga azul. La Manteca escupe baba violeta:
-  donde cae hay que volver a untar. Cada tostada lista llena un corazón.
+  donde cae hay que volver a untar. Cada tostada lista llena un corazón (8 tostadas; en las
+  últimas 3 el cuchillo unta más finito).
 - Nivel 4, Gatito Vampiro ("Memoria de colores"): se prenden almohadones de colores en un orden;
-  tocarlos igual. Cada vez más largo y rápido. En la última, los almohadones se mezclan.
+  tocarlos igual. Cada vez más largo y rápido (8 rondas, hasta 8 colores). En 2 rondas se mezclan.
 - Nivel 5, Murciélago Squish ("Lazo"): dibujar con el dedo una vuelta alrededor del murciélago.
-  Vuela cada vez más rápido y al final hace piques.
+  Vuela cada vez más rápido y hace piques. Desde la ronda 6 vuela también un murciélago BUENO
+  (clarito): si lo atrapás a él, es un error. 8 lazos.
 - Nivel 6, Gelatina Zombi ("Revienta-burbujas"): tocar las gelatinitas verdes que salen de las
-  tumbas antes de que se escondan. Desde la mitad salen amigos rescatados: ¡a ellos no!
+  tumbas antes de que se escondan (7 por corazón). Desde la mitad salen amigos rescatados: ¡a ellos no!
 - Nivel 7, Arañita Blandita ("Telaraña"): pasar el dedo por los hilos para cortarlos y liberar a
-  los 5 amigos de los capullos. La araña vuelve a tejer; si el dedo la toca, teje uno al toque.
+  8 amigos (de a 4) de capullos con 4 hilos. La araña vuelve a tejer; si el dedo la toca, teje uno
+  al toque. Los capullos se hamacan (más en la segunda tanda) y la araña se apura.
 - Nivel 8, Fantasmita de Caramelo ("Gomera"): tirar el caramelo para atrás, apuntar y soltar.
-  Primero está quieto, después se mueve, y al final se pone transparente de a ratos.
+  Primero está quieto, después se mueve, se pone transparente de a ratos, y en los últimos 3
+  aparecen fantasmitas grises con "?" de mentira: pegarles es un error. 8 golpes.
 - PELEA FINAL con Calabazón (3 corazones, uno por fase):
-  1) Esquivar la lluvia de baba moviendo a Roma con el dedo (18 s). Escudo del Bao: 3 usos.
-  2) Con la gomera, pegarle 4 veces a la estrella que brilla en Calabazón. El Murciélago muestra
+  1) Esquivar la lluvia de baba moviendo a Roma con el dedo (30 s). Escudo del Bao: 3 usos.
+  2) Con la gomera, pegarle 6 veces a la estrella que brilla en Calabazón. El Murciélago muestra
      la puntería completa.
   3) Súper apretón: apretarlo con varios dedos a la vez (con más dedos, más rápido) hasta llenar la barra.
   Después: "¡Ver el final!" con la foto de grupo y la dedicatoria para Roma.
+- TEMPORADA 2 (después de Calabazón): la primera vez aparece la historia de la Reina Chicle.
+  El mapa sigue para arriba: Pueblo Dulce, Polo Squishy, Mar Burbuja, Reino de las Nubes.
+  Los squishies de la Temporada 2 están "pegajosos" (con chicle rosa) en vez de embrujados.
+- Nivel 10, Dona Pegajosa ("Ritmo"): tocar cada círculo justo cuando el aro llega al borde.
+  Cada toque a tiempo toca una nota. 8 por corazón; se acelera y al final salen de a dos.
+- Nivel 11, Cupcake ("La receta"): mirar los adornos que pide y arrastrarlos al cupcake en el
+  mismo orden. De 3 a 6 adornos. Desde la cuarta receta la bandeja se mezcla.
+- Nivel 12, Malvavisco ("Atrapar"): mover la taza con el dedo para atrapar chispas de chocolate
+  (10 por corazón). Si cae chicle en la taza: se pone lenta y se pierden 2.
+- Nivel 13, Osito de Gomita ("Laberinto"): arrastrar el corazón hasta el Osito sin tocar las
+  paredes de chicle (si las tocás, se pega y vuelve al pasillo). 5 laberintos cada vez más grandes.
+- Nivel 14, Galletita ("Rompecabezas"): arrastrar cada pedazo a su lugar (4, 6, 6 y 9 pedazos).
+  En las últimas 2, algunos vienen girados: tocalos para girarlos.
+- Mi estante: ahora tiene 3 páginas (flechas arriba a la derecha).
 - Música: cada zona tiene su melodía (js/sonido.js, Musica). Se apaga con el botón de sonido.
 - El progreso se guarda solo en el celular.
 
@@ -79,6 +100,7 @@ PARA TOCAR COSAS (carpeta js/)
 - escenas/manteca.js  : RONDAS_MANTECA (segundos por tostada y gotas de baba), META_UNTADA.
 - escenas/gatito.js, murcielago.js, gelatina.js, arana.js : niveles 4 a 7 (la dificultad está
                  arriba de cada archivo: RONDAS_GATITO, RONDAS_MURCIELAGO, RONDAS_GELATINA...).
+- escenas/dona.js, cupcake.js, malvavisco.js, osito.js, galletita.js : niveles 10 a 14 (RONDAS_... arriba de cada uno).
 - escenas/caramelo.js, jefe.js, final.js : nivel 8, la pelea final (FASE1_SEGUNDOS, FASE2_ESTRELLAS) y el final.
 - gomera.js    : la gomera (GRAVEDAD_GOMERA, FUERZA_GOMERA).
 - escenas/mapa.js, busqueda.js, estante.js : el mapa, la linterna (LUGARES_BUSQUEDA por zona) y el cuarto.
@@ -89,9 +111,10 @@ PARA TOCAR COSAS (carpeta js/)
                  mapa_cementerio, mapa_castillo, busqueda_pueblo/bosque/cementerio, nivel_bao,
                  nivel_dumpling, nivel_manteca, nivel_gatito/murcielago/gelatina/arana, estante.
 - arte/GUIA_FONDOS_GEMINI.md : cómo pedirle los fondos a Gemini (con arte/referencias/ de ejemplo).
+- arte/GUIA_FONDOS_GEMINI_T2.md : los fondos de la Temporada 2 (5 tandas).
 - guardado.js  : progreso guardado y DIFICULTADES (cuánto cambia cada nivel en Fácil/Difícil).
                  Para empezar de cero: Opciones → Borrar progreso.
-- escenas/historia.js, opciones.js : la historia (VINETAS), opciones y créditos (CREDITOS).
+- escenas/historia.js, opciones.js : la historia (VINETAS y VINETAS2 de la Temporada 2), opciones y créditos (CREDITOS).
 - sonido.js    : VOCES = cómo suena cada squishy al soltarlo.
 
 LICENCIAS

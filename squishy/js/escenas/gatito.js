@@ -2,7 +2,7 @@
 // NIVEL 4 · GATITO VAMPIRO · "Memoria de colores"
 // El gatito ilumina almohadones de colores en un orden. Roma tiene que
 // tocarlos en el mismo orden. Cada vez la secuencia es más larga y rápida.
-// En la última ronda, después de mostrarla, ¡los almohadones se mezclan!
+// En dos rondas (la 5 y la última), después de mostrarla, ¡los almohadones se mezclan!
 // (importa el color, no el lugar)
 // =====================================================================
 const RONDAS_GATITO = [
@@ -11,6 +11,9 @@ const RONDAS_GATITO = [
   { largo: 5, ms: 540, mezcla: false },
   { largo: 6, ms: 480, mezcla: false },
   { largo: 5, ms: 520, mezcla: true },
+  { largo: 7, ms: 460, mezcla: false },
+  { largo: 8, ms: 440, mezcla: false },
+  { largo: 6, ms: 480, mezcla: true },
 ];
 const COLORES_GATITO = [
   { nombre: 'rosa', color: 0xff7eb6, borde: 0xa33a6a, nota: 523 },
@@ -23,7 +26,7 @@ class EscenaGatito extends EscenaNivel {
   constructor() { super('gatito'); }
 
   create() {
-    this.montar({ nivelId: 'gatito', numero: 4 });
+    this.montar({ nivelId: 'gatito', numero: 4, corazones: 8 });
     const W = this.W, H = this.H;
     this.ronda = 0;
     this.baseY = H * 0.52;

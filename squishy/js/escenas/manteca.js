@@ -5,23 +5,26 @@
 // La Manteca escupe baba violeta: donde cae, hay que volver a untar.
 // Cada tostada lista sale volando hacia la Manteca y llena un corazón.
 // =====================================================================
+// pincel: qué tan ancho unta el dedo (en las últimas, el cuchillo es más finito)
 const RONDAS_MANTECA = [
-  { tiempo: 11, gotas: 0 },
-  { tiempo: 10, gotas: 1 },
-  { tiempo: 9.5, gotas: 2 },
-  { tiempo: 9, gotas: 3 },
-  { tiempo: 8.5, gotas: 4 },
+  { tiempo: 11, gotas: 0, pincel: 52 },
+  { tiempo: 10, gotas: 1, pincel: 52 },
+  { tiempo: 9.5, gotas: 2, pincel: 52 },
+  { tiempo: 9, gotas: 3, pincel: 52 },
+  { tiempo: 8.5, gotas: 4, pincel: 52 },
+  { tiempo: 10, gotas: 3, pincel: 42 },
+  { tiempo: 10, gotas: 4, pincel: 40 },
+  { tiempo: 10.5, gotas: 5, pincel: 38 },
 ];
 const META_UNTADA = 0.8;   // cuánto hay que untar (0 a 1)
 const T_TOSTADA = 560;     // tamaño del dibujo de la tostada
 const CELDA = 20;          // la tostada se divide en cuadraditos para medir cuánto se untó
-const PINCEL = 52;         // tamaño del dedo untando
 
 class EscenaManteca extends EscenaNivel {
   constructor() { super('manteca'); }
 
   create() {
-    this.montar({ nivelId: 'manteca', numero: 3 });
+    this.montar({ nivelId: 'manteca', numero: 3, corazones: 8 });
     const W = this.W, H = this.H;
     this.ronda = 0;
     this.globo.cont.setPosition(W * 0.55, H * 0.315);
@@ -96,6 +99,8 @@ class EscenaManteca extends EscenaNivel {
   // ---------- Rondas ----------
   nuevaTostada(primera = false) {
     const r = RONDAS_MANTECA[this.ronda];
+    this.pincel = r.pincel;
+    if (this.ronda === 5) this.time.delayedCall(500, () => this.globo.decir('¡Ahora el cuchillo\nes más finito!\nFrotá bien', 2200));
     const c = this.capa.getContext();
     c.clearRect(0, 0, T_TOSTADA, T_TOSTADA); this.capa.refresh();
     this.celdas.forEach((q) => { q.ok = false; });
@@ -124,6 +129,7 @@ class EscenaManteca extends EscenaNivel {
     c.save(); c.clip(this.formaMiga);
     for (let k = 1; k <= pasos; k++) {
       const x = desde.x + (q.x - desde.x) * (k / pasos), y = desde.y + (q.y - desde.y) * (k / pasos);
+      const PINCEL = this.pincel;
       const g = c.createRadialGradient(x - 10, y - 10, 4, x, y, PINCEL);
       g.addColorStop(0, '#fff6c4'); g.addColorStop(0.5, '#ffe37a'); g.addColorStop(1, 'rgba(255,214,70,0.85)');
       c.fillStyle = g; c.beginPath(); c.arc(x, y, PINCEL, 0, Math.PI * 2); c.fill();

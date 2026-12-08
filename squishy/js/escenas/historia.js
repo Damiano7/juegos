@@ -10,15 +10,31 @@ const VINETAS = [
   'Pero Roma, la mejor\napretadora de squishies,\n¡los va a rescatar a todos!',
 ];
 
+// Temporada 2: se ve la primera vez que se llega al Pueblo Dulce
+const VINETAS2 = [
+  'Calabazón ahora es bueno\ny todos los squishies hicieron\nuna fiesta en el castillo.',
+  'Pero desde las nubes bajó\nla Reina Chicle, que quería\ntodos los squishies para ella.',
+  'Con su chicle rosa pegajoso\natrapó a los squishies dulces\ny se los llevó lejos.',
+  '¡Roma y Calabazón\nvan juntos al rescate!',
+];
+
 class EscenaHistoria extends Phaser.Scene {
   constructor() { super('historia'); }
+
+  init(datos) {
+    this.temporada = (datos && datos.temporada) || 1;
+    this.textos = this.temporada === 2 ? VINETAS2 : VINETAS;
+    this.dibujos = this.temporada === 2
+      ? [this.dibujarFiesta, this.dibujarReina, this.dibujarChicle, this.dibujarEquipo]
+      : [this.dibujarPueblo, this.dibujarCalabazon, this.dibujarEmbrujo, this.dibujarRoma];
+  }
 
   create() {
     const W = this.scale.width, H = this.scale.height;
     this.W = W; this.H = H;
     this.paso = -1;
     fondoNoche(this, { imagen: 'titulo' });
-    Musica.tocar('pueblo');
+    Musica.tocar(this.temporada === 2 ? 'dulce' : 'pueblo');
     this.capa = this.add.container(0, 0);
     this.texto = this.add.text(W / 2, H * 0.2, '', estiloTexto(62, '#ffffff', COLORES.tinta, { lineSpacing: 6 })).setOrigin(0.5).setDepth(20);
     this.puntos = [0, 1, 2, 3].map((i) => this.add.circle(W / 2 + (i - 1.5) * 50, H * 0.31, 12, 0xffffff, 0.35).setDepth(20));
@@ -33,7 +49,7 @@ class EscenaHistoria extends Phaser.Scene {
   siguiente() {
     if (this._cambiando) return;
     this.paso++;
-    if (this.paso >= VINETAS.length) { this.terminar(); return; }
+    if (this.paso >= this.textos.length) { this.terminar(); return; }
     // se borra la viñeta anterior (dibujos y animaciones)
     this.time.removeAllEvents();
     this.capa.removeAll(true);
@@ -41,10 +57,10 @@ class EscenaHistoria extends Phaser.Scene {
     this.time.delayedCall(400, () => { this._cambiando = false; });
     Sonido.boton();
     this.puntos.forEach((p, i) => p.setFillStyle(0xffffff, i === this.paso ? 1 : 0.35));
-    this.texto.setText(VINETAS[this.paso]).setScale(0.8).setAlpha(0);
+    this.texto.setText(this.textos[this.paso]).setScale(0.8).setAlpha(0);
     this.tweens.add({ targets: this.texto, scale: 1, alpha: 1, duration: 350, ease: 'Back.Out' });
-    [this.dibujarPueblo, this.dibujarCalabazon, this.dibujarEmbrujo, this.dibujarRoma][this.paso].call(this);
-    if (this.paso === VINETAS.length - 1) this.aviso.setText('Tocá para empezar');
+    this.dibujos[this.paso].call(this);
+    if (this.paso === this.textos.length - 1) this.aviso.setText('Tocá para empezar');
   }
 
   foto(apariencia, x, y, escala) {
@@ -103,7 +119,62 @@ class EscenaHistoria extends Phaser.Scene {
     this.time.addEvent({ delay: 500, loop: true, callback: () => brillitos(this, Phaser.Math.Between(100, W - 100), Phaser.Math.Between(H * 0.4, H * 0.6), 10) });
   }
 
+  // ----- Temporada 2 -----
+  // 1) fiesta en el castillo con Calabazón bueno
+  dibujarFiesta() {
+    const W = this.W, H = this.H;
+    const c = this.foto('calabazon_bueno', W / 2, H * 0.8, 0.62);
+    this.tweens.add({ targets: c, scaleY: 0.56, scaleX: 0.68, duration: 260, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+    ['bao_normal', 'gatito_normal', 'caramelo_normal', 'arana_normal'].forEach((a, i) => {
+      const im = this.foto(a, W * [0.12, 0.3, 0.7, 0.88][i], H * 0.9, 0.3);
+      this.tweens.add({ targets: im, y: im.y - 70, duration: 280, yoyo: true, repeat: -1, delay: i * 140, ease: 'Quad.Out' });
+    });
+    this.time.addEvent({ delay: 400, loop: true, callback: () => brillitos(this, Phaser.Math.Between(100, W - 100), Phaser.Math.Between(H * 0.4, H * 0.6), 8, [0xff7eb6, 0xffe14d, 0x7fd3ee]) });
+  }
+
+  // 2) baja la Reina Chicle desde las nubes
+  dibujarReina() {
+    const W = this.W, H = this.H;
+    const sombra = this.add.rectangle(0, 0, W, H, 0x3a0b2a, 0).setOrigin(0);
+    this.capa.add(sombra);
+    this.tweens.add({ targets: sombra, fillAlpha: 0.45, duration: 800 });
+    const r = this.foto('reina', W / 2, -200, 0.8);
+    this.tweens.add({ targets: r, y: H * 0.78, duration: 1200, ease: 'Bounce.Out', onComplete: () => { Sonido.risaMalvada(); sacudirPantalla(this, 400, 14); } });
+    this.tweens.add({ targets: r, angle: { from: -5, to: 5 }, duration: 700, yoyo: true, repeat: -1 });
+  }
+
+  // 3) el chicle atrapa a los squishies dulces
+  dibujarChicle() {
+    const W = this.W, H = this.H;
+    [['dona', 0.18], ['cupcake', 0.5], ['galletita', 0.82]].forEach(([n, fx], i) => {
+      const im = this.foto(n + '_normal', W * fx, H * 0.8, 0.38);
+      this.time.delayedCall(600 + i * 500, () => {
+        const gota = this.add.circle(W * fx, H * 0.35, 34, 0xff6fb5).setStrokeStyle(5, 0xb8236f);
+        this.capa.add(gota);
+        this.tweens.add({ targets: gota, y: H * 0.7, duration: 400, ease: 'Quad.In', onComplete: () => {
+          gota.destroy();
+          im.setTexture(fotoSquishy(this, n + '_chicle'));
+          brillitos(this, im.x, im.y - 80, 14, [0xff6fb5, 0xffd0ea]);
+          Sonido.plop();
+          this.tweens.add({ targets: im, y: im.y - 600, duration: 900, delay: 500, ease: 'Quad.In' });
+        } });
+      });
+    });
+  }
+
+  // 4) Roma y Calabazón, ¡en equipo!
+  dibujarEquipo() {
+    const W = this.W, H = this.H;
+    const roma = new Roma(this, W * 0.34, H * 0.95, 0.8);
+    this.capa.add(roma.spr);
+    const c = this.foto('calabazon_bueno', W * 0.74, H * 0.9, 0.5);
+    this.tweens.add({ targets: c, y: c.y - 50, duration: 300, yoyo: true, repeat: -1, ease: 'Quad.Out' });
+    this.time.delayedCall(300, () => { Sonido.festejo(); roma.festejar(3); });
+    this.time.addEvent({ delay: 500, loop: true, callback: () => brillitos(this, Phaser.Math.Between(100, W - 100), Phaser.Math.Between(H * 0.4, H * 0.6), 10) });
+  }
+
   terminar() {
+    if (this.temporada === 2) { Guardado.cambiar('vioHistoria2', true); irAEscena(this, 'mapa'); return; }
     Guardado.cambiar('vioHistoria', true);
     irAEscena(this, 'mapa');
   }

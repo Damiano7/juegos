@@ -1,6 +1,7 @@
 // =====================================================================
 // MAPA: un camino de abajo hacia arriba.
-// Pueblo Blandito → Bosque → Cementerio → Castillo de Calabazón.
+// Pueblo Blandito → Bosque → Cementerio → Castillo de Calabazón →
+// (Temporada 2) Pueblo Dulce → Polo Squishy → Mar Burbuja → Reino de las Nubes.
 // Se desliza con el dedo. Tocar un squishy embrujado: Roma camina hasta
 // ahí y empieza la búsqueda con linterna.
 // =====================================================================
@@ -12,17 +13,24 @@ class EscenaMapa extends Phaser.Scene {
   create() {
     const W = this.scale.width, H = this.scale.height;
     this.W = W; this.H = H;
-    // El mapa son 4 zonas de igual alto, de abajo hacia arriba: Pueblo, Bosque, Cementerio, Castillo
+    // La primera vez que se llega a la Temporada 2: la historia de la Reina Chicle
+    if (indiceDisponible() >= PRIMERO_T2 && !Guardado.datos.vioHistoria2) {
+      this.time.delayedCall(10, () => this.scene.start('historia', { temporada: 2 }));
+      return;
+    }
+    // El mapa son 8 zonas de igual alto, de abajo hacia arriba (ver ZONAS_MAPA)
     const Z = Math.round(W * 1920 / 1080);
-    const ALTO = 4 * Z;
+    const ALTO = ZONAS_MAPA.length * Z;
     this.Z = Z; this.ALTO = ALTO;
     this.cameras.main.setBounds(0, 0, W, ALTO);
 
     this.dibujarFondo(W, ALTO);
 
     // ----- Paradas del camino (de abajo hacia arriba, en zigzag) -----
-    const xs = [0.3, 0.7, 0.32, 0.7, 0.3, 0.7, 0.32, 0.68, 0.5];
-    const ys = [0.3, 0.58, 0.86, 1.3, 1.7, 2.3, 2.7, 3.25, 3.62];   // en "zonas" desde abajo
+    const xs = [0.3, 0.7, 0.32, 0.7, 0.3, 0.7, 0.32, 0.68, 0.5,
+      0.3, 0.7, 0.3, 0.7, 0.32,  0.7, 0.3, 0.7, 0.3, 0.68,  0.32, 0.7, 0.3, 0.7, 0.32,  0.7, 0.3, 0.7, 0.32, 0.5];
+    const ys = [0.3, 0.58, 0.86, 1.3, 1.7, 2.3, 2.7, 3.25, 3.62,   // en "zonas" desde abajo
+      4.15, 4.33, 4.51, 4.69, 4.87,  5.15, 5.33, 5.51, 5.69, 5.87,  6.15, 6.33, 6.51, 6.69, 6.87,  7.13, 7.31, 7.49, 7.67, 7.86];
     this.paradas = NIVELES.map((n, i) => ({
       nivel: n, i, x: W * xs[i], y: ALTO - ys[i] * Z,
     }));
@@ -63,6 +71,51 @@ class EscenaMapa extends Phaser.Scene {
     this.cartel(W * 0.28, A - Z * 2.98, 'Castillo de Calabazón');
   }
 
+  carteles2() {
+    const W = this.W, Z = this.Z, A = this.ALTO;
+    ['Pueblo Dulce', 'Polo Squishy', 'Mar Burbuja', 'Reino de las Nubes'].forEach((t, k) => this.cartel(W * 0.5, A - Z * (4.04 + k), t));
+  }
+
+  // Zonas de la Temporada 2: la imagen de Gemini si está; si no, un dibujo simple
+  dibujarZonas2() {
+    const W = this.W, Z = this.Z, A = this.ALTO;
+    const estilos = {
+      dulce: { arriba: 0x5a2a6e, abajo: 0x2d1450 },
+      polo: { arriba: 0x1d3f74, abajo: 0x24215a },
+      mar: { arriba: 0x0d4a6e, abajo: 0x13305e },
+      nubes: { arriba: 0x8a6fd0, abajo: 0x3d2a7a },
+    };
+    ZONAS_MAPA.forEach((z, i) => {
+      if (i < 4) return;
+      const y0 = A - Z * (i + 1);
+      if (ponerFondo(this, 'mapa_' + z, { y: y0, alto: Z })) return;
+      const e = estilos[z], g = this.add.graphics();
+      g.fillGradientStyle(e.arriba, e.arriba, e.abajo, e.abajo, 1); g.fillRect(0, y0, W, Z);
+      const rnd = new Phaser.Math.RandomDataGenerator([z]);
+      for (let k = 0; k < 10; k++) {
+        const x = (k % 2 ? rnd.realInRange(0.04, 0.14) : rnd.realInRange(0.86, 0.96)) * W, y = y0 + Z * (0.08 + k * 0.088);
+        if (z === 'dulce') {          // chupetines
+          g.fillStyle(0xf3e7cf, 1); g.fillRect(x - 6, y, 12, 110);
+          g.fillStyle([0xff7eb6, 0x7fd3ee, 0xffe14d][k % 3], 1); g.fillCircle(x, y, 46);
+          g.lineStyle(6, 0xffffff, 0.8); g.beginPath(); g.arc(x, y, 26, 0, 4.5); g.strokePath();
+        } else if (z === 'polo') {    // montañitas de hielo
+          g.fillStyle(0xd8f0ff, 1); g.fillTriangle(x - 80, y + 90, x + 80, y + 90, x, y - 60);
+          g.fillStyle(0x9fd0f0, 1); g.fillTriangle(x, y - 60, x + 80, y + 90, x + 20, y + 90);
+        } else if (z === 'mar') {     // burbujas y algas
+          g.fillStyle(0x2f9a6a, 1); g.fillEllipse(x, y + 40, 30, 150);
+          g.lineStyle(5, 0xbfefff, 0.7); g.strokeCircle(x + 50, y - 40, 22); g.strokeCircle(x + 30, y - 100, 12);
+        } else {                      // nubes
+          g.fillStyle(0xffffff, 0.85); g.fillCircle(x - 40, y, 45); g.fillCircle(x + 10, y - 20, 60); g.fillCircle(x + 60, y, 42);
+        }
+      }
+    });
+    // empalme con el castillo: una franja que se funde
+    const g = this.add.graphics(), yE = A - Z * 4;
+    g.fillGradientStyle(0x24104a, 0x24104a, 0x24104a, 0x24104a, 0, 0, 1, 1); g.fillRect(0, yE - 140, W, 140);
+    g.fillGradientStyle(0x24104a, 0x24104a, 0x24104a, 0x24104a, 1, 1, 0, 0); g.fillRect(0, yE, W, 140);
+    this.carteles2();
+  }
+
   dibujarFondo(W, ALTO) {
     const H = this.Z;  // en el fondo dibujado, las medidas van por zona
     // Si están las 4 imágenes de zonas, se apilan de abajo hacia arriba (cada una 1080 x 1920)
@@ -71,6 +124,7 @@ class EscenaMapa extends Phaser.Scene {
       const altoZona = W * 1920 / 1080;
       zonas.forEach((z, i) => ponerFondo(this, z, { y: ALTO - altoZona * (i + 1), alto: altoZona }));
       this.carteles();
+      this.dibujarZonas2();
       return;
     }
     this.add.image(0, 0, 'cielo').setOrigin(0).setDisplaySize(W, ALTO);
@@ -105,7 +159,7 @@ class EscenaMapa extends Phaser.Scene {
       g.fillStyle(0x4a4466, 1); g.fillRect(x - 6, y - 70, 12, 46); g.fillRect(x - 20, y - 58, 40, 12);
     }
     // Castillo de Calabazón (arriba)
-    const cx = W / 2, cy = ALTO - H * 3.62 - 150;
+    const cx = W / 2, cy = ALTO - H * 3.62 - 150;   // (en este dibujo de repuesto, ALTO incluye las zonas de arriba)
     g.fillStyle(0x1a0b3a, 1);
     g.fillRect(cx - 260, cy - 120, 520, 260);
     for (const dx of [-260, 180]) { g.fillRect(cx + dx, cy - 300, 80, 440); g.fillTriangle(cx + dx - 20, cy - 300, cx + dx + 100, cy - 300, cx + dx + 40, cy - 420); }
@@ -114,6 +168,7 @@ class EscenaMapa extends Phaser.Scene {
     for (const [dx, dy] of [[-200, -40], [140, -40], [-20, -260], [-230, -230], [210, -230]]) g.fillRect(cx + dx, cy + dy, 36, 50);
     g.fillStyle(0x8b3fd0, 1); g.fillTriangle(cx, cy - 520, cx + 70, cy - 500, cx, cy - 480);
     this.carteles();
+    this.dibujarZonas2();
   }
 
   casita(g, x, y, s) {

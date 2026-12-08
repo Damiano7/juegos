@@ -72,11 +72,14 @@ class EscenaTitulo extends Phaser.Scene {
     iconoOpciones(this, 90, 90, () => irAEscena(this, 'opciones'));
     // ¿ya rescató a todos? medalla de juego completado
     if (Guardado.estaRescatado('calabazon')) {
-      const total = Object.values(Guardado.datos.estrellas).reduce((a, b) => a + b, 0);
+      const todo = Guardado.estaRescatado('reina');
+      const ids = (todo ? NIVELES : NIVELES.slice(0, PRIMERO_T2)).map((n) => n.id);
+      const total = ids.reduce((a, id) => a + (Guardado.datos.estrellas[id] || 0), 0);
+      const texto = (todo ? '¡Juego completado!  ' : '¡Temporada 1 lista!  ') + total + '/' + ids.length * 3;
       const medalla = this.add.container(W / 2, H * 0.365);
       const g = this.add.graphics();
       g.fillStyle(0x2a0f4f, 0.85); g.fillRoundedRect(-340, -50, 680, 100, 50);
-      medalla.add([g, this.add.text(25, 0, '¡Juego completado!  ' + total + '/27', estiloTexto(44, COLORES.amarillo)).setOrigin(0.5)]);
+      medalla.add([g, this.add.text(25, 0, texto, estiloTexto(44, COLORES.amarillo)).setOrigin(0.5)]);
       const c = this.add.image(-290, 0, 'chispa').setTint(0xffe14d).setScale(0.9); medalla.add(c);
       this.tweens.add({ targets: c, angle: 360, duration: 3000, repeat: -1 });
     }

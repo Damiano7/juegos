@@ -1,6 +1,8 @@
 // =====================================================================
 // NIVELES: el orden del camino en el mapa.
 // listo: true = ya se puede jugar. Los demás aparecen como "¿?" (próximamente).
+// Zonas del mapa, de abajo hacia arriba.
+const ZONAS_MAPA = ['pueblo', 'bosque', 'cementerio', 'castillo', 'dulce', 'polo', 'mar', 'nubes'];
 // =====================================================================
 const NIVELES = [
   { id: 'bao', nombre: 'Bao Fantasma', zona: 'pueblo', escena: 'bao', mala: 'bao_halloween', buena: 'bao_normal', listo: true },
@@ -12,7 +14,29 @@ const NIVELES = [
   { id: 'arana', nombre: 'Arañita Blandita', zona: 'cementerio', escena: 'arana', mala: 'arana_halloween', buena: 'arana_normal', listo: true },
   { id: 'caramelo', nombre: 'Fantasmita de Caramelo', zona: 'castillo', escena: 'caramelo', mala: 'caramelo_halloween', buena: 'caramelo_normal', listo: true },
   { id: 'calabazon', nombre: 'Calabazón', zona: 'castillo', escena: 'jefe', mala: 'calabazon', buena: 'calabazon_bueno', listo: true, jefe: true },
+  // ---------- Temporada 2: la Reina Chicle ----------
+  { id: 'dona', nombre: 'Dona Pegajosa', zona: 'dulce', escena: 'dona', mala: 'dona_chicle', buena: 'dona_normal', listo: true },
+  { id: 'cupcake', nombre: 'Cupcake', zona: 'dulce', escena: 'cupcake', mala: 'cupcake_chicle', buena: 'cupcake_normal', listo: true },
+  { id: 'malvavisco', nombre: 'Malvavisco', zona: 'dulce', escena: 'malvavisco', mala: 'malvavisco_chicle', buena: 'malvavisco_normal', listo: true },
+  { id: 'osito', nombre: 'Osito de Gomita', zona: 'dulce', escena: 'osito', mala: 'osito_chicle', buena: 'osito_normal', listo: true },
+  { id: 'galletita', nombre: 'Galletita', zona: 'dulce', escena: 'galletita', mala: 'galletita_chicle', buena: 'galletita_normal', listo: true },
+  { id: 'pinguino', nombre: 'Pingüino', zona: 'polo' },
+  { id: 'helado', nombre: 'Helado', zona: 'polo' },
+  { id: 'foca', nombre: 'Foquita', zona: 'polo' },
+  { id: 'nieve', nombre: 'Muñequito de Nieve', zona: 'polo' },
+  { id: 'oso', nombre: 'Oso Polar', zona: 'polo' },
+  { id: 'pulpo', nombre: 'Pulpo', zona: 'mar' },
+  { id: 'ballena', nombre: 'Ballena', zona: 'mar' },
+  { id: 'estrellamar', nombre: 'Estrella de Mar', zona: 'mar' },
+  { id: 'ajolote', nombre: 'Ajolote', zona: 'mar' },
+  { id: 'medusa', nombre: 'Medusa', zona: 'mar' },
+  { id: 'nube', nombre: 'Nubecita', zona: 'nubes' },
+  { id: 'unicornio', nombre: 'Unicornio', zona: 'nubes' },
+  { id: 'estrellita', nombre: 'Estrellita', zona: 'nubes' },
+  { id: 'arcoiris', nombre: 'Arcoíris', zona: 'nubes' },
+  { id: 'reina', nombre: 'Reina Chicle', zona: 'nubes', jefe: true },
 ];
+const PRIMERO_T2 = 9;   // índice del primer nivel de la Temporada 2
 
 function nivelPorId(id) { return NIVELES.find((n) => n.id === id); }
 
